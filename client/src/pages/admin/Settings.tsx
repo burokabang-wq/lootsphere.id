@@ -22,6 +22,7 @@ export default function AdminSettings() {
   const [digiflazzBalance, setDigiflazzBalance] = useState<number | null>(null);
   const [loadingBalance, setLoadingBalance] = useState(false);
   const [discordWebhookUrl, setDiscordWebhookUrl] = useState("");
+  const [whatsappNumber, setWhatsappNumber] = useState("");
 
   const settingsQuery = trpc.settings.getAll.useQuery();
   const updateSettingMutation = trpc.settings.update.useMutation();
@@ -42,6 +43,7 @@ export default function AdminSettings() {
       setDigiflazzCallback(settings.find(s => s.key === 'digiflazz_callback_url')?.value || '');
       setTokopayCallback(settings.find(s => s.key === 'tokopay_callback_url')?.value || '');
       setDiscordWebhookUrl(settings.find(s => s.key === 'discord_webhook_url')?.value || '');
+      setWhatsappNumber(settings.find(s => s.key === 'whatsapp_number')?.value || '');
     }
   }, [settingsQuery.data]);
 
@@ -321,6 +323,36 @@ export default function AdminSettings() {
               </Button>
               <p className="text-sm text-muted-foreground mt-2">
                 Click to send a test notification to verify your webhook is working
+              </p>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* WhatsApp Configuration */}
+        <Card>
+          <CardHeader>
+            <CardTitle>WhatsApp Customer Support</CardTitle>
+            <CardDescription>Configure WhatsApp for customer support</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div>
+              <Label htmlFor="whatsapp_number">WhatsApp Number</Label>
+              <Input
+                id="whatsapp_number"
+                value={whatsappNumber}
+                onChange={(e) => setWhatsappNumber(e.target.value)}
+                onBlur={() => handleSaveSetting('whatsapp_number', whatsappNumber)}
+                placeholder="628123456789 (without + or spaces)"
+                className="font-mono text-sm"
+              />
+              <p className="text-sm text-muted-foreground mt-2">
+                Enter WhatsApp number in international format without + sign
+              </p>
+              <p className="text-sm text-muted-foreground mt-1">
+                Example: 628123456789 for Indonesian number +62 812-3456-789
+              </p>
+              <p className="text-sm text-muted-foreground mt-1">
+                A floating WhatsApp button will appear on homepage for customers to contact you
               </p>
             </div>
           </CardContent>

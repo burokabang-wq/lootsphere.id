@@ -152,3 +152,9 @@
 - [x] Add test notification button in Settings page
 - [x] Create test notification endpoint in router
 - [x] Send sample notification to verify webhook
+
+## Phase 9 - WhatsApp Integration
+- [x] Add WhatsApp phone number setting in admin panel
+- [x] Create WhatsApp floating button component
+- [x] Add floating button to homepage
+- [x] Configure WhatsApp message template
