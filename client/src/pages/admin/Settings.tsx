@@ -40,6 +40,7 @@ export default function AdminSettings() {
   const [emailOrderCompleted, setEmailOrderCompleted] = useState(true);
   const [websiteUrl, setWebsiteUrl] = useState("");
   const [discordChatLinkUrl, setDiscordChatLinkUrl] = useState("");
+  const [logoUrl, setLogoUrl] = useState("");
 
   const settingsQuery = trpc.settings.getAll.useQuery();
   const updateSettingMutation = trpc.settings.update.useMutation();
@@ -76,6 +77,7 @@ export default function AdminSettings() {
       setEmailOrderCompleted(settings.find(s => s.key === 'email_order_completed')?.value !== 'false');
       setWebsiteUrl(settings.find(s => s.key === 'website_url')?.value || '');
       setDiscordChatLinkUrl(settings.find(s => s.key === 'discord_chat_link_url')?.value || '');
+      setLogoUrl(settings.find(s => s.key === 'logo_url')?.value || '');
     }
   }, [settingsQuery.data]);
 
@@ -197,6 +199,19 @@ export default function AdminSettings() {
                   />
                   <p className="text-xs text-muted-foreground mt-1">
                     URL website Anda (digunakan untuk link di Discord notification)
+                  </p>
+                </div>
+                <div>
+                  <Label htmlFor="logo_url">Logo URL</Label>
+                  <Input
+                    id="logo_url"
+                    value={logoUrl}
+                    onChange={(e) => setLogoUrl(e.target.value)}
+                    onBlur={() => handleSaveSetting('logo_url', logoUrl)}
+                    placeholder="https://your-cdn.com/logo.png"
+                  />
+                  <p className="text-xs text-muted-foreground mt-1">
+                    URL gambar logo untuk homepage (kosongkan untuk menggunakan logo default "L")
                   </p>
                 </div>
               </CardContent>

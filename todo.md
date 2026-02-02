@@ -275,3 +275,9 @@
 - [x] Add clear dashboard statistics button
 - [x] Add confirmation dialog for delete actions
 - [x] Test delete functionality
+
+## Phase 28 - Custom Logo Feature
+- [x] Add logo URL field in admin Settings (General tab)
+- [x] Store logo URL in settings table
+- [x] Update homepage header to use custom logo
+- [x] Test logo customization with different image URLs

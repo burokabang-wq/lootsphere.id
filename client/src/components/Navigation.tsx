@@ -9,10 +9,13 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Search, Calculator, Menu, X } from "lucide-react";
+import { trpc } from "@/lib/trpc";
 
 export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const { data: settings } = trpc.settings.getAll.useQuery();
+  const logoUrl = settings?.find(s => s.key === 'logo_url')?.value || '';
 
   return (
     <nav className="bg-card border-b border-border sticky top-0 z-50">
@@ -21,9 +24,13 @@ export default function Navigation() {
           {/* Logo */}
           <Link href="/">
             <a className="flex items-center space-x-2">
-              <div className="w-10 h-10 gaming-gradient rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-xl">L</span>
-              </div>
+              {logoUrl ? (
+                <img src={logoUrl} alt="Logo" className="w-10 h-10 rounded-lg object-cover" />
+              ) : (
+                <div className="w-10 h-10 gaming-gradient rounded-lg flex items-center justify-center">
+                  <span className="text-white font-bold text-xl">L</span>
+                </div>
+              )}
               <span className="text-xl font-bold text-foreground hidden sm:inline">
                 Lootsphere ID
               </span>
