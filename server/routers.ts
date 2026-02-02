@@ -7,6 +7,7 @@ import * as db from "./db";
 import { TRPCError } from "@trpc/server";
 import { paymentRouter } from "./routers/payment";
 import { digiflazzRouter } from "./routers/digiflazz";
+import { generateOrderId } from "./utils/orderIdGenerator";
 
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
   if (ctx.user.role !== 'admin') {
@@ -199,7 +200,8 @@ export const appRouter = router({
           throw new TRPCError({ code: 'NOT_FOUND', message: 'Product not found' });
         }
         
-        const orderNumber = `ORD-${Date.now()}-${Math.random().toString(36).substr(2, 9).toUpperCase()}`;
+        // Generate order ID in format: LSID-ProductCode-RandomNumber
+        const orderNumber = generateOrderId(product.name);
         
         const order = await db.createOrder({
           orderNumber,
