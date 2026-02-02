@@ -222,6 +222,18 @@ export async function updateProduct(id: number, updates: Partial<InsertProduct>)
   await db.update(products).set(updates).where(eq(products.id, id));
 }
 
+export async function deleteProduct(id: number): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.delete(products).where(eq(products.id, id));
+}
+
+export async function deleteAllProducts(): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.delete(products);
+}
+
 export async function upsertProductBySku(sku: string, productData: InsertProduct): Promise<void> {
   const db = await getDb();
   if (!db) throw new Error("Database not available");

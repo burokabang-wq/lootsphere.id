@@ -39,17 +39,35 @@ export const appRouter = router({
       .query(async ({ input }) => {
         return await db.getCategoryBySlug(input.slug);
       }),
-    
-    create: adminProcedure
+  }),
+
+  products: router({
+    list: publicProcedure
       .input(z.object({
-        name: z.string(),
-        slug: z.string(),
-        description: z.string().optional(),
-        icon: z.string().optional(),
-        displayOrder: z.number().optional(),
-      }))
+        brandId: z.number().optional(),
+        search: z.string().optional(),
+      }).optional())
+      .query(async ({ input }) => {
+        return await db.getAllProducts(input);
+      }),
+    
+    delete: adminProcedure
+      .input(z.object({ id: z.number() }))
       .mutation(async ({ input }) => {
-        return await db.createCategory(input);
+        await db.deleteProduct(input.id);
+        return { success: true };
+      }),
+    
+    deleteAll: adminProcedure
+      .mutation(async () => {
+        await db.deleteAllProducts();
+        return { success: true };
+      }),
+    
+    getBySlug: publicProcedure
+      .input(z.object({ slug: z.string() }))
+      .query(async ({ input }) => {
+        return await db.getProductBySlug(input.slug);
       }),
   }),
 
@@ -108,7 +126,7 @@ export const appRouter = router({
       }),
   }),
 
-  products: router({
+  productsOld: router({
     list: publicProcedure
       .input(z.object({
         brandId: z.number().optional(),
