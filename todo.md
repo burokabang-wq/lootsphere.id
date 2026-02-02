@@ -268,3 +268,10 @@
 ## Phase 26 - Email Sender Display Name
 - [x] Update email configuration to use "Lootsphere ID" as sender name
 - [x] Test email notification with new sender format
+
+## Phase 27 - Delete Order History & Dashboard Reports
+- [x] Add bulk delete all orders button in admin Orders page
+- [x] Add individual delete order button for each order
+- [x] Add clear dashboard statistics button
+- [x] Add confirmation dialog for delete actions
+- [x] Test delete functionality

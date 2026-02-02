@@ -308,6 +308,18 @@ export async function getOrderStats(): Promise<{ totalOrders: number; totalSales
   return stats[0] || { totalOrders: 0, totalSales: "0", completedOrders: 0 };
 }
 
+export async function deleteOrder(id: number): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.delete(orders).where(eq(orders.id, id));
+}
+
+export async function deleteAllOrders(): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.delete(orders);
+}
+
 // ============= TRANSACTION FUNCTIONS =============
 export async function createTransaction(transaction: InsertTransaction): Promise<Transaction> {
   const db = await getDb();

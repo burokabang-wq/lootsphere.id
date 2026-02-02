@@ -290,6 +290,19 @@ export const appRouter = router({
         await db.updateOrder(id, updates);
         return { success: true };
       }),
+    
+    delete: adminProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        await db.deleteOrder(input.id);
+        return { success: true };
+      }),
+    
+    deleteAll: adminProcedure
+      .mutation(async () => {
+        await db.deleteAllOrders();
+        return { success: true };
+      }),
   }),
 
   transactions: router({

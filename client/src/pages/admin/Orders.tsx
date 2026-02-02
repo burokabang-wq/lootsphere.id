@@ -4,15 +4,30 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { trpc } from "@/lib/trpc";
-import { Loader2, Package, Clock, CheckCircle, XCircle } from "lucide-react";
+import { Loader2, Package, Clock, CheckCircle, XCircle, Trash2 } from "lucide-react";
 import { useState } from "react";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 type OrderStatus = 'all' | 'pending' | 'processing' | 'completed' | 'failed';
 
 export default function AdminOrders() {
   const { user, loading } = useAuth();
   const [statusFilter, setStatusFilter] = useState<OrderStatus>('all');
-  const { data: allOrders, isLoading } = trpc.orders.list.useQuery({ limit: 100 });
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const [deleteAllDialogOpen, setDeleteAllDialogOpen] = useState(false);
+  const [orderToDelete, setOrderToDelete] = useState<number | null>(null);
+  const { data: allOrders, isLoading, refetch } = trpc.orders.list.useQuery({ limit: 100 });
+  const deleteOrderMutation = trpc.orders.delete.useMutation();
+  const deleteAllOrdersMutation = trpc.orders.deleteAll.useMutation();
   
   const orders = allOrders?.filter(order => 
     statusFilter === 'all' || order.status === statusFilter
@@ -51,7 +66,8 @@ export default function AdminOrders() {
           <p className="text-muted-foreground">Manage customer orders and transactions</p>
         </div>
 
-        <div className="flex gap-2 flex-wrap">
+        <div className="flex justify-between items-center gap-4">
+          <div className="flex gap-2 flex-wrap">
           <Button 
             variant={statusFilter === 'all' ? 'default' : 'outline'}
             size="sm"
@@ -86,6 +102,16 @@ export default function AdminOrders() {
             onClick={() => setStatusFilter('failed')}
           >
             Failed
+          </Button>
+          </div>
+          <Button 
+            variant="destructive"
+            size="sm"
+            onClick={() => setDeleteAllDialogOpen(true)}
+            disabled={!orders || orders.length === 0}
+          >
+            <Trash2 className="h-4 w-4 mr-2" />
+            Delete All Orders
           </Button>
         </div>
 
@@ -134,6 +160,19 @@ export default function AdminOrders() {
                         Rp {Number(order.totalAmount).toLocaleString('id-ID')}
                       </span>
                     </div>
+                    <div className="pt-2">
+                      <Button 
+                        variant="destructive"
+                        size="sm"
+                        onClick={() => {
+                          setOrderToDelete(order.id);
+                          setDeleteDialogOpen(true);
+                        }}
+                      >
+                        <Trash2 className="h-4 w-4 mr-2" />
+                        Delete Order
+                      </Button>
+                    </div>
                   </div>
                 </CardContent>
               </Card>
@@ -148,6 +187,60 @@ export default function AdminOrders() {
             </CardContent>
           </Card>
         )}
+        
+        {/* Delete Single Order Dialog */}
+        <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Delete Order</AlertDialogTitle>
+              <AlertDialogDescription>
+                Are you sure you want to delete this order? This action cannot be undone.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogAction
+                onClick={async () => {
+                  if (orderToDelete) {
+                    await deleteOrderMutation.mutateAsync({ id: orderToDelete });
+                    await refetch();
+                    setDeleteDialogOpen(false);
+                    setOrderToDelete(null);
+                    alert('Order deleted successfully');
+                  }
+                }}
+              >
+                Delete
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+        
+        {/* Delete All Orders Dialog */}
+        <AlertDialog open={deleteAllDialogOpen} onOpenChange={setDeleteAllDialogOpen}>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Delete All Orders</AlertDialogTitle>
+              <AlertDialogDescription>
+                Are you sure you want to delete ALL orders? This will permanently remove all order history and cannot be undone.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogAction
+                onClick={async () => {
+                  await deleteAllOrdersMutation.mutateAsync();
+                  await refetch();
+                  setDeleteAllDialogOpen(false);
+                  alert('All orders deleted successfully');
+                }}
+                className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              >
+                Delete All
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
       </div>
     </DashboardLayout>
   );
