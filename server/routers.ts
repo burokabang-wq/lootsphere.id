@@ -153,6 +153,17 @@ export const appRouter = router({
         await db.deleteBrand(input.id);
         return { success: true };
       }),
+    
+    fetchLogo: adminProcedure
+      .input(z.object({
+        appName: z.string(),
+        country: z.string().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        const { fetchAppLogo } = await import('./services/logoFetcher');
+        const result = await fetchAppLogo(input.appName, input.country);
+        return result;
+      }),
   }),
 
   productsOld: router({

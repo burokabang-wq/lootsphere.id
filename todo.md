@@ -334,3 +334,12 @@
 - [x] Add payment instructions for each method
 - [x] Redirect to status page after order confirmation
 - [x] Test real purchase: Mobile Legends 5 Diamond (Note: Tokopay API currently down for maintenance, cannot complete payment test)
+
+## Phase 36 - Auto-Fetch Brand Logo from App Stores
+- [x] Research iTunes Search API for iOS app icons
+- [x] Research Google Play Store scraping for Android app icons
+- [x] Create backend service for logo fetching
+- [x] Add auto-fetch logo button in admin Brands page
+- [x] Implement logo preview before saving
+- [x] Test with popular game brands (Mobile Legends - working, fetches images from both sources)
+- [x] Handle errors and fallback scenarios

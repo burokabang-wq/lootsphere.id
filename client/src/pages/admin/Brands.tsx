@@ -23,12 +23,15 @@ export default function AdminBrands() {
   const [logoUrl, setLogoUrl] = useState("");
   const [logoFile, setLogoFile] = useState<File | null>(null);
   const [logoPreview, setLogoPreview] = useState("");
-  const [uploadMethod, setUploadMethod] = useState<"url" | "file">("url");
+  const [uploadMethod, setUploadMethod] = useState<"url" | "file" | "auto">("url");
   const [deletingBrandId, setDeletingBrandId] = useState<number | null>(null);
+  const [autoFetchName, setAutoFetchName] = useState("");
+  const [isFetchingLogo, setIsFetchingLogo] = useState(false);
 
   const brandsQuery = trpc.brands.list.useQuery();
   const updateBrandMutation = trpc.brands.update.useMutation();
   const deleteBrandMutation = trpc.brands.delete.useMutation();
+  const fetchLogoMutation = trpc.brands.fetchLogo.useMutation();
 
   const handleEditBrand = (brand: any) => {
     setEditingBrand(brand);
@@ -38,6 +41,7 @@ export default function AdminBrands() {
     setLogoPreview(brand.logoUrl || "");
     setLogoFile(null);
     setUploadMethod("url");
+    setAutoFetchName(brand.name || "");
   };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -56,6 +60,33 @@ export default function AdminBrands() {
   const handleUrlChange = (url: string) => {
     setLogoUrl(url);
     setLogoPreview(url);
+  };
+
+  const handleAutoFetchLogo = async () => {
+    if (!autoFetchName.trim()) {
+      toast.error("Please enter app name to search");
+      return;
+    }
+
+    setIsFetchingLogo(true);
+    try {
+      const result = await fetchLogoMutation.mutateAsync({
+        appName: autoFetchName,
+        country: "us",
+      });
+
+      if (result.success && result.logoUrl) {
+        setLogoUrl(result.logoUrl);
+        setLogoPreview(result.logoUrl);
+        toast.success(`Logo found from ${result.source === 'itunes' ? 'App Store' : 'Google Play'}!`);
+      } else {
+        toast.error(result.error || "Failed to fetch logo");
+      }
+    } catch (error: any) {
+      toast.error(error.message || "Failed to fetch logo");
+    } finally {
+      setIsFetchingLogo(false);
+    }
   };
 
   const handleSaveLogo = async () => {
@@ -202,8 +233,8 @@ export default function AdminBrands() {
               </div>
             </div>
 
-            <Tabs value={uploadMethod} onValueChange={(v) => setUploadMethod(v as "url" | "file")}>
-              <TabsList className="grid w-full grid-cols-2">
+            <Tabs value={uploadMethod} onValueChange={(v) => setUploadMethod(v as "url" | "file" | "auto")}>
+              <TabsList className="grid w-full grid-cols-3">
                 <TabsTrigger value="url" className="gap-2">
                   <LinkIcon className="h-4 w-4" />
                   URL
@@ -211,6 +242,10 @@ export default function AdminBrands() {
                 <TabsTrigger value="file" className="gap-2">
                   <Upload className="h-4 w-4" />
                   Upload File
+                </TabsTrigger>
+                <TabsTrigger value="auto" className="gap-2">
+                  <ImageIcon className="h-4 w-4" />
+                  Auto-Fetch
                 </TabsTrigger>
               </TabsList>
 
@@ -244,6 +279,29 @@ export default function AdminBrands() {
                     Select an image file from your computer (PNG, JPG, etc.)
                   </p>
                 </div>
+              </TabsContent>
+
+              <TabsContent value="auto" className="space-y-4">
+                <div>
+                  <Label htmlFor="autoFetchName">App Name</Label>
+                  <Input
+                    id="autoFetchName"
+                    value={autoFetchName}
+                    onChange={(e) => setAutoFetchName(e.target.value)}
+                    placeholder="e.g., Mobile Legends, Free Fire, PUBG"
+                    className="mt-2"
+                  />
+                  <p className="text-sm text-muted-foreground mt-2">
+                    Enter the app name to search on App Store and Google Play
+                  </p>
+                </div>
+                <Button
+                  onClick={handleAutoFetchLogo}
+                  disabled={isFetchingLogo || !autoFetchName.trim()}
+                  className="w-full"
+                >
+                  {isFetchingLogo ? "Fetching..." : "Fetch Logo"}
+                </Button>
               </TabsContent>
             </Tabs>
 
