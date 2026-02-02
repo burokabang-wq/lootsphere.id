@@ -349,3 +349,9 @@
 - [x] Add store logo URL to email header
 - [x] Update email styling for professional appearance
 - [x] Test email notification with logo (Logo added to all 3 email templates)
+
+## Phase 38 - Fix Calculator Formulas
+- [x] Update Magic Wheel Calculator: 200 spins total, 60 diamonds per spin
+- [x] Update Zodiac Skin Calculator: 100 spins total, 20 diamonds per spin
+- [x] Fix calculation logic: show remaining diamonds needed based on current spin count
+- [x] Test both calculators with various inputs
