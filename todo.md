@@ -250,3 +250,21 @@
 - [x] Update product detail page to display logo on left side
 - [x] Add auto-generated description below logo
 - [x] Test with existing products (Mobile Legends, Free Fire, etc)
+
+## Phase 24 - Fix Order Status Pending Issue
+- [ ] Check admin panel orders to see pending status
+- [ ] Review order processing flow
+- [ ] Check Digiflazz integration and balance handling
+- [ ] Fix order status logic
+- [ ] Test order flow with proper status updates
+
+## Phase 25 - Test Email SMTP Notifications
+- [ ] Check email SMTP configuration in admin settings
+- [ ] Send test email to burokabang@gmail.com
+- [ ] Verify email delivery
+- [ ] Test order confirmation email
+- [ ] Test payment notification email
+
+## Phase 26 - Email Sender Display Name
+- [x] Update email configuration to use "Lootsphere ID" as sender name
+- [x] Test email notification with new sender format

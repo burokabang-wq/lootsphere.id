@@ -42,9 +42,10 @@ export async function sendEmail(options: EmailOptions): Promise<boolean> {
       },
     });
 
-    // Send email
+    // Send email with display name
+    const fromEmail = smtpFrom?.value || smtpUser.value;
     await transporter.sendMail({
-      from: smtpFrom?.value || smtpUser.value,
+      from: `"Lootsphere ID" <${fromEmail}>`,
       to: options.to,
       subject: options.subject,
       html: options.html,

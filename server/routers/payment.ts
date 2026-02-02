@@ -46,6 +46,8 @@ export const paymentRouter = router({
           }],
         });
 
+        console.log('[Payment] Tokopay response:', JSON.stringify(paymentResponse, null, 2));
+
         if (paymentResponse.status !== 'success') {
           throw new TRPCError({ 
             code: 'INTERNAL_SERVER_ERROR', 
