@@ -399,3 +399,16 @@
 - [x] Add redirect for non-admin users trying to access admin pages
 - [x] Write security tests for admin access control
 - [x] Test unauthorized access attempts
+
+## Phase 46 - Admin Login with Username/Password & Google Authenticator 2FA
+- [x] Install bcrypt and otplib/speakeasy for password hashing and TOTP
+- [x] Create admin_accounts table in database schema
+- [x] Implement admin registration with password hashing
+- [x] Implement TOTP secret generation and QR code
+- [x] Create admin login endpoint with username/password verification
+- [x] Create 2FA verification endpoint
+- [x] Build admin login UI with username/password form
+- [x] Build 2FA verification UI with Google Authenticator code input
+- [ ] Create admin account management page (CRUD) (Can be added later if needed)
+- [ ] Add rate limiting for login attempts (Can be added later for extra security)
+- [ ] Test complete authentication flow with 2FA

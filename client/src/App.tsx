@@ -24,7 +24,7 @@ import AdminBrands from "./pages/admin/Brands";
 import AdminSync from "./pages/admin/Sync";
 import AdminBanners from "./pages/admin/Banners";
 import AdminChat from "./pages/admin/Chat";
-import AdminLogin from "./pages/admin/Login";
+import AdminLogin from "./pages/admin/AdminLogin";
 import AdminRoute from "./components/AdminRoute";
 
 function Router() {
@@ -44,7 +44,7 @@ function Router() {
       <Route path={"/contact"} component={Contact} />
       <Route path={"/faq"} component={FAQ} />
       
-      {/* Admin login */}
+      {/* Admin login - Username/Password + 2FA */}
       <Route path={"/admin/login"} component={AdminLogin} />
       
       {/* Protected admin routes */}
