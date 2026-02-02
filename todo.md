@@ -372,3 +372,12 @@
 - [x] Find working logo URLs for Alfamart, BNI, Permata
 - [x] Update Footer component with fixed logo URLs
 - [x] Test all logos display correctly
+
+## Phase 42 - Footer Link Pages with Content
+- [x] Generate Terms & Conditions content for game top-up store
+- [x] Generate Privacy Policy content
+- [x] Create Contact Us page with WhatsApp button (085121037031)
+- [x] Add Instagram link (https://www.instagram.com/lootsphere.id/)
+- [x] Create FAQ page with common questions
+- [x] Register all routes in App.tsx
+- [x] Test all pages

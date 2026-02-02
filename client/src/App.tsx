@@ -12,6 +12,10 @@ import MagicWheelCalculator from "./pages/MagicWheelCalculator";
 import ZodiacCalculator from "./pages/ZodiacCalculator";
 import CheckTransaction from "./pages/CheckTransaction";
 import PaymentStatus from "./pages/PaymentStatus";
+import Terms from "./pages/Terms";
+import Privacy from "./pages/Privacy";
+import Contact from "./pages/Contact";
+import FAQ from "./pages/FAQ";
 import AdminDashboard from "./pages/admin/Dashboard";
 import AdminProducts from "./pages/admin/Products";
 import AdminOrders from "./pages/admin/Orders";
@@ -33,6 +37,10 @@ function Router() {
       <Route path={"/calculator/zodiac"} component={ZodiacCalculator} />
       <Route path={"/check-transaction"} component={CheckTransaction} />
       <Route path={"/payment/:orderNumber"} component={PaymentStatus} />
+      <Route path={"/terms"} component={Terms} />
+      <Route path={"/privacy"} component={Privacy} />
+      <Route path={"/contact"} component={Contact} />
+      <Route path={"/faq"} component={FAQ} />
       
       {/* Admin routes */}
       <Route path={"/admin"} component={AdminDashboard} />
