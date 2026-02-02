@@ -91,3 +91,14 @@
 - [ ] Test email notifications
 - [ ] Create deployment package
 - [ ] Write deployment instructions for cPanel hosting
+
+## Phase 2 - Payment & Auto-Sync Implementation
+- [x] Complete Tokopay payment flow integration
+- [x] Create payment request to Tokopay API
+- [x] Handle payment callback webhook
+- [x] Update order status after payment
+- [x] Implement Digiflazz product sync function
+- [x] Create manual sync trigger in admin panel
+- [ ] Create auto-sync scheduler (cron job - optional for future)
+- [ ] Add product logo upload/fetch functionality
+- [x] Test complete checkout to payment flow

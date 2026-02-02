@@ -15,6 +15,7 @@ import AdminDashboard from "./pages/admin/Dashboard";
 import AdminProducts from "./pages/admin/Products";
 import AdminOrders from "./pages/admin/Orders";
 import AdminSettings from "./pages/admin/Settings";
+import AdminSync from "./pages/admin/Sync";
 
 function Router() {
   return (
@@ -32,6 +33,7 @@ function Router() {
       <Route path={"/admin"} component={AdminDashboard} />
       <Route path={"/admin/products"} component={AdminProducts} />
       <Route path={"/admin/orders"} component={AdminOrders} />
+      <Route path={"/admin/sync"} component={AdminSync} />
       <Route path={"/admin/settings"} component={AdminSettings} />
       
       <Route path={"/404"} component={NotFound} />

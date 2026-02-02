@@ -5,6 +5,8 @@ import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import { z } from "zod";
 import * as db from "./db";
 import { TRPCError } from "@trpc/server";
+import { paymentRouter } from "./routers/payment";
+import { digiflazzRouter } from "./routers/digiflazz";
 
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
   if (ctx.user.role !== 'admin') {
@@ -15,6 +17,8 @@ const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
 
 export const appRouter = router({
   system: systemRouter,
+  payment: paymentRouter,
+  digiflazz: digiflazzRouter,
   
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),

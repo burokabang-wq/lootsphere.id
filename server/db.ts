@@ -256,6 +256,13 @@ export async function getOrderByNumber(orderNumber: string): Promise<Order | und
   return result[0];
 }
 
+export async function getOrderById(id: number): Promise<Order | undefined> {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(orders).where(eq(orders.id, id)).limit(1);
+  return result[0];
+}
+
 export async function updateOrder(id: number, updates: Partial<InsertOrder>): Promise<void> {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
@@ -296,6 +303,12 @@ export async function getTransactionByNumber(transactionNumber: string): Promise
   if (!db) return undefined;
   const result = await db.select().from(transactions).where(eq(transactions.transactionNumber, transactionNumber)).limit(1);
   return result[0];
+}
+
+export async function getTransactionsByOrderId(orderId: number): Promise<Transaction[]> {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(transactions).where(eq(transactions.orderId, orderId));
 }
 
 export async function updateTransaction(id: number, updates: Partial<InsertTransaction>): Promise<void> {
