@@ -1,8 +1,9 @@
 import { MessageCircle, Instagram, Mail, Clock } from "lucide-react";
 
 export default function Contact() {
-  const whatsappNumber = "085121037031";
-  const whatsappLink = `https://wa.me/${whatsappNumber}`;
+  const whatsappNumber = "6285121037031";
+  const whatsappMessage = "Halo Admin Lootsphere.id";
+  const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
   const instagramLink = "https://www.instagram.com/lootsphere.id/";
 
   return (
@@ -30,7 +31,7 @@ export default function Contact() {
                 <p className="text-sm text-muted-foreground">Chat langsung dengan kami</p>
               </div>
             </div>
-            <p className="text-foreground font-mono text-lg mb-2">{whatsappNumber}</p>
+            <p className="text-foreground font-mono text-lg mb-2">+{whatsappNumber}</p>
             <p className="text-sm text-muted-foreground">
               Klik untuk chat langsung via WhatsApp. Respon cepat dan ramah!
             </p>

@@ -381,3 +381,8 @@
 - [x] Create FAQ page with common questions
 - [x] Register all routes in App.tsx
 - [x] Test all pages
+
+## Phase 43 - Fix WhatsApp Link Format
+- [x] Update WhatsApp number format to +6285121037031
+- [x] Add pre-filled message "Halo Admin Lootsphere.id"
+- [x] Test WhatsApp link redirection
