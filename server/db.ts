@@ -9,7 +9,8 @@ import {
   transactions, InsertTransaction, Transaction,
   settings, InsertSetting, Setting,
   chatMessages, InsertChatMessage, ChatMessage,
-  syncLogs, InsertSyncLog, SyncLog
+  syncLogs, InsertSyncLog, SyncLog,
+  banners, InsertBanner, Banner
 } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
@@ -419,4 +420,45 @@ export async function updateSyncLog(id: number, updates: Partial<InsertSyncLog>)
   const db = await getDb();
   if (!db) throw new Error("Database not available");
   await db.update(syncLogs).set(updates).where(eq(syncLogs.id, id));
+}
+
+// ============= BANNER FUNCTIONS =============
+export async function getAllBanners(): Promise<Banner[]> {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(banners).orderBy(banners.displayOrder);
+}
+
+export async function getActiveBanners(): Promise<Banner[]> {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(banners).where(eq(banners.isActive, true)).orderBy(banners.displayOrder);
+}
+
+export async function getBannerById(id: number): Promise<Banner | undefined> {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(banners).where(eq(banners.id, id)).limit(1);
+  return result[0];
+}
+
+export async function createBanner(banner: InsertBanner): Promise<Banner> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(banners).values(banner);
+  const insertedId = Number(result[0].insertId);
+  const inserted = await db.select().from(banners).where(eq(banners.id, insertedId)).limit(1);
+  return inserted[0]!;
+}
+
+export async function updateBanner(id: number, updates: Partial<InsertBanner>): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(banners).set(updates).where(eq(banners.id, id));
+}
+
+export async function deleteBanner(id: number): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.delete(banners).where(eq(banners.id, id));
 }

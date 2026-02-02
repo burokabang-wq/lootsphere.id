@@ -177,3 +177,10 @@
 - [x] Add banner settings in admin (title, description, image, enabled)
 - [x] Implement localStorage to prevent repeated popup
 - [x] Add popup to homepage
+
+## Phase 13 - Custom Banner Carousel
+- [x] Create banners table in database schema
+- [x] Add banner CRUD operations in admin panel
+- [x] Create banner carousel component for homepage
+- [x] Replace hero section with banner carousel
+- [x] Remove "Lihat Produk" and "Cek Transaksi" buttons from hero

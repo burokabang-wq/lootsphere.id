@@ -3,6 +3,7 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import PopupBanner from "@/components/PopupBanner";
+import { BannerCarousel } from "@/components/BannerCarousel";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
@@ -20,27 +21,10 @@ export default function Home() {
       <PopupBanner />
 
       <main className="flex-1">
-        {/* Hero Section */}
-        <section className="gaming-gradient py-20">
-          <div className="container text-center">
-            <h1 className="text-4xl md:text-6xl font-bold text-white mb-4">
-              Lootsphere ID
-            </h1>
-            <p className="text-xl md:text-2xl text-white/90 mb-8">
-              Top Up All Games - Murah, Cepat, dan Aman
-            </p>
-            <div className="flex flex-wrap justify-center gap-4">
-              <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground">
-                Lihat Produk
-              </Button>
-              <Link href="/check-transaction">
-                <a>
-                  <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
-                    Cek Transaksi
-                  </Button>
-                </a>
-              </Link>
-            </div>
+        {/* Banner Carousel */}
+        <section className="py-8">
+          <div className="container">
+            <BannerCarousel />
           </div>
         </section>
 
