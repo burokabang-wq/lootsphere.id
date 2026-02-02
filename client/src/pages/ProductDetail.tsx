@@ -79,12 +79,8 @@ export default function ProductDetail() {
       toast.dismiss();
       toast.success("Order berhasil dibuat!");
 
-      // Redirect to payment URL
-      if (payment.paymentUrl) {
-        window.location.href = payment.paymentUrl;
-      } else {
-        setLocation(`/check-transaction?order=${order.orderNumber}`);
-      }
+      // Redirect to payment status page
+      setLocation(`/payment/${order.orderNumber}`);
     } catch (error: any) {
       toast.dismiss();
       toast.error(error.message || "Gagal membuat order");

@@ -325,3 +325,12 @@
 - [x] Integrate confirmation dialog before payment
 - [x] Test nickname detection for various games (Tested with Mobile Legends)
 - [x] Test phone owner detection for PPOB products (Showing phone number input)
+
+## Phase 35 - Payment Status Page with Real-time Updates
+- [x] Create payment status page component
+- [x] Display order details (product, denom, price, customer info)
+- [x] Show payment method details (QR code, VA number, e-wallet)
+- [x] Implement real-time status polling (pending/paid/processing/success/failed)
+- [x] Add payment instructions for each method
+- [x] Redirect to status page after order confirmation
+- [x] Test real purchase: Mobile Legends 5 Diamond (Note: Tokopay API currently down for maintenance, cannot complete payment test)

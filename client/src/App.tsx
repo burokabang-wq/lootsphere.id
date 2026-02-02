@@ -11,6 +11,7 @@ import WinRateCalculator from "./pages/WinRateCalculator";
 import MagicWheelCalculator from "./pages/MagicWheelCalculator";
 import ZodiacCalculator from "./pages/ZodiacCalculator";
 import CheckTransaction from "./pages/CheckTransaction";
+import PaymentStatus from "./pages/PaymentStatus";
 import AdminDashboard from "./pages/admin/Dashboard";
 import AdminProducts from "./pages/admin/Products";
 import AdminOrders from "./pages/admin/Orders";
@@ -31,6 +32,7 @@ function Router() {
       <Route path={"/calculator/magic-wheel"} component={MagicWheelCalculator} />
       <Route path={"/calculator/zodiac"} component={ZodiacCalculator} />
       <Route path={"/check-transaction"} component={CheckTransaction} />
+      <Route path={"/payment/:orderNumber"} component={PaymentStatus} />
       
       {/* Admin routes */}
       <Route path={"/admin"} component={AdminDashboard} />
