@@ -3,6 +3,7 @@ import { z } from "zod";
 import { TRPCError } from "@trpc/server";
 import * as db from "../db";
 import { createDigiflazzClient } from "../integrations/digiflazz";
+import { invokeLLM } from "../_core/llm";
 
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
   if (ctx.user.role !== 'admin') {
@@ -113,10 +114,43 @@ export const digiflazzRouter = router({
             // Check if product exists
             const existingProduct = await db.getProductBySlug(productSlug);
 
+            // Auto-generate description if needed
+            let productDescription = dgProduct.desc || `${dgProduct.product_name} - Proses otomatis`;
+            
+            // Generate description for new products or existing products without description
+            if (!existingProduct || !existingProduct.description || existingProduct.description.includes('Proses otomatis')) {
+              try {
+                console.log(`[Digiflazz Sync] Generating description for: ${dgProduct.product_name}`);
+                const llmResponse = await invokeLLM({
+                  messages: [
+                    {
+                      role: 'system',
+                      content: 'Kamu adalah asisten yang membantu membuat deskripsi produk untuk toko topup game dan voucher digital. Buat deskripsi yang menarik, informatif, dan profesional dalam bahasa Indonesia.'
+                    },
+                    {
+                      role: 'user',
+                      content: `Buatkan deskripsi produk untuk: ${dgProduct.product_name}\n\nBrand: ${brandName}\nKategori: ${dgProduct.category}\nHarga: Rp ${sellingPrice.toLocaleString('id-ID')}\n\nBuat deskripsi yang menjelaskan produk ini dengan menarik (2-3 kalimat), tanpa menyebutkan harga. Fokus pada manfaat dan kemudahan pembelian.`
+                    }
+                  ]
+                });
+                
+                const content = llmResponse.choices[0]?.message?.content;
+                const generatedDesc = typeof content === 'string' ? content.trim() : '';
+                if (generatedDesc && generatedDesc.length > 10) {
+                  productDescription = generatedDesc;
+                  console.log(`[Digiflazz Sync] Generated description: ${productDescription.substring(0, 50)}...`);
+                }
+              } catch (llmError) {
+                console.error(`[Digiflazz Sync] Failed to generate description:`, llmError);
+                // Keep default description on error
+              }
+            }
+
             if (existingProduct) {
               // Update existing product
               await db.updateProduct(existingProduct.id, {
                 name: dgProduct.product_name,
+                description: productDescription,
                 basePrice: basePrice.toString(),
                 sellingPrice: sellingPrice.toString(),
                 stock: dgProduct.unlimited_stock ? 999999 : dgProduct.stock,
@@ -132,7 +166,7 @@ export const digiflazzRouter = router({
                 brandId: brand.id,
                 name: dgProduct.product_name,
                 slug: productSlug,
-                description: dgProduct.desc || `${dgProduct.product_name} - Proses otomatis`,
+                description: productDescription,
                 basePrice: basePrice.toString(),
                 sellingPrice: sellingPrice.toString(),
                 stock: dgProduct.unlimited_stock ? 999999 : dgProduct.stock,

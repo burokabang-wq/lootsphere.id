@@ -299,3 +299,10 @@
 - [x] Verify markup percentage from admin settings is applied correctly
 - [x] Test product display order on frontend (cheapest to most expensive)
 - [x] Verify auto-sync applies markup to new products
+
+## Phase 32 - Brand Name Editing & Auto Product Description
+- [x] Add edit brand name functionality in admin Brands page
+- [x] Create brand update endpoint in backend
+- [x] Implement auto-generate product description during Digiflazz sync
+- [x] Test brand name editing
+- [x] Test auto-generated descriptions on sync

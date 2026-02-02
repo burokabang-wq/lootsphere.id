@@ -15,6 +15,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 export default function AdminBrands() {
   const { user, loading } = useAuth();
   const [editingBrand, setEditingBrand] = useState<any>(null);
+  const [brandName, setBrandName] = useState("");
   const [logoUrl, setLogoUrl] = useState("");
   const [logoFile, setLogoFile] = useState<File | null>(null);
   const [logoPreview, setLogoPreview] = useState("");
@@ -25,6 +26,7 @@ export default function AdminBrands() {
 
   const handleEditBrand = (brand: any) => {
     setEditingBrand(brand);
+    setBrandName(brand.name || "");
     setLogoUrl(brand.logoUrl || "");
     setLogoPreview(brand.logoUrl || "");
     setLogoFile(null);
@@ -62,12 +64,14 @@ export default function AdminBrands() {
 
       await updateBrandMutation.mutateAsync({
         id: editingBrand.id,
+        name: brandName,
         logoUrl: finalLogoUrl,
       });
 
-      toast.success("Logo updated successfully");
+      toast.success("Brand updated successfully");
       brandsQuery.refetch();
       setEditingBrand(null);
+      setBrandName("");
       setLogoUrl("");
       setLogoFile(null);
       setLogoPreview("");
@@ -118,7 +122,7 @@ export default function AdminBrands() {
                   variant="outline"
                 >
                   <Pencil className="h-4 w-4" />
-                  Edit Logo
+                  Edit Brand
                 </Button>
               </CardContent>
             </Card>
@@ -129,11 +133,24 @@ export default function AdminBrands() {
         <Dialog open={!!editingBrand} onOpenChange={(open) => !open && setEditingBrand(null)}>
           <DialogContent className="max-w-2xl">
             <DialogHeader>
-              <DialogTitle>Edit Brand Logo - {editingBrand?.name}</DialogTitle>
+              <DialogTitle>Edit Brand - {editingBrand?.name}</DialogTitle>
               <DialogDescription>
-                Upload a logo file or provide a URL to an image
+                Edit brand name and logo
               </DialogDescription>
             </DialogHeader>
+
+            <div className="space-y-4">
+              <div>
+                <Label htmlFor="brandName">Brand Name</Label>
+                <Input
+                  id="brandName"
+                  value={brandName}
+                  onChange={(e) => setBrandName(e.target.value)}
+                  placeholder="Enter brand name"
+                  className="mt-2"
+                />
+              </div>
+            </div>
 
             <Tabs value={uploadMethod} onValueChange={(v) => setUploadMethod(v as "url" | "file")}>
               <TabsList className="grid w-full grid-cols-2">
