@@ -288,3 +288,8 @@
 - [x] Move recent transactions section to Cek Transaksi page (not homepage)
 - [x] Display transaction details (date, product, denomination, censored order number)
 - [x] Test with real order data on Cek Transaksi page
+
+## Phase 30 - Update Recent Transactions Display
+- [x] Update RecentTransactions component to show brand/game name
+- [x] Format display as "Brand Name - Product Denomination"
+- [x] Test with different products

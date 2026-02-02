@@ -76,7 +76,7 @@ export function RecentTransactions() {
                       </span>
                     </div>
                     <div className="text-sm text-foreground font-medium">
-                      {order.productName}
+                      {order.brandName ? `${order.brandName} - ${order.productName}` : order.productName}
                     </div>
                   </div>
                   <div className="flex items-center gap-2">

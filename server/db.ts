@@ -1,4 +1,4 @@
-import { eq, desc, and, like, sql } from "drizzle-orm";
+import { eq, desc, and, like, sql, getTableColumns } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import { 
   InsertUser, users, 
@@ -295,13 +295,22 @@ export async function getAllOrders(limit = 100): Promise<Order[]> {
   return await db.select().from(orders).orderBy(desc(orders.createdAt)).limit(limit);
 }
 
-export async function getRecentCompletedOrders(limit = 10): Promise<Order[]> {
+export async function getRecentCompletedOrders(limit = 10): Promise<any[]> {
   const db = await getDb();
   if (!db) return [];
-  return await db.select().from(orders)
-    .where(eq(orders.status, 'completed'))
-    .orderBy(desc(orders.createdAt))
-    .limit(limit);
+  
+  const result = await db.select({
+    ...getTableColumns(orders),
+    brandName: brands.name
+  })
+  .from(orders)
+  .leftJoin(products, eq(orders.productId, products.id))
+  .leftJoin(brands, eq(products.brandId, brands.id))
+  .where(eq(orders.status, 'completed'))
+  .orderBy(desc(orders.createdAt))
+  .limit(limit);
+  
+  return result as (Order & { brandName?: string })[];
 }
 
 export async function getOrderStats(): Promise<{ totalOrders: number; totalSales: string; completedOrders: number }> {
