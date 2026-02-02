@@ -1,13 +1,14 @@
 import { useAuth } from "@/_core/hooks/useAuth";
 import DashboardLayout from "@/components/DashboardLayout";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { trpc } from "@/lib/trpc";
-import { useState, useEffect } from "react";
+import { Copy, RefreshCw } from "lucide-react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { Copy, RefreshCw, Server, Wallet } from "lucide-react";
 
 export default function AdminSettings() {
   const { user, loading } = useAuth();
@@ -23,12 +24,13 @@ export default function AdminSettings() {
   const [loadingBalance, setLoadingBalance] = useState(false);
   const [discordWebhookUrl, setDiscordWebhookUrl] = useState("");
   const [whatsappNumber, setWhatsappNumber] = useState("");
+  const [storeName, setStoreName] = useState("");
 
   const settingsQuery = trpc.settings.getAll.useQuery();
   const updateSettingMutation = trpc.settings.update.useMutation();
   const getServerInfoQuery = trpc.settings.getServerInfo.useQuery();
   const checkBalanceQuery = trpc.digiflazz.checkBalance.useQuery(undefined, {
-    enabled: false, // Don't auto-fetch
+    enabled: false,
   });
   const testDiscordWebhookMutation = trpc.settings.testDiscordWebhook.useMutation();
 
@@ -44,6 +46,7 @@ export default function AdminSettings() {
       setTokopayCallback(settings.find(s => s.key === 'tokopay_callback_url')?.value || '');
       setDiscordWebhookUrl(settings.find(s => s.key === 'discord_webhook_url')?.value || '');
       setWhatsappNumber(settings.find(s => s.key === 'whatsapp_number')?.value || '');
+      setStoreName(settings.find(s => s.key === 'store_name')?.value || 'Lootsphere ID');
     }
   }, [settingsQuery.data]);
 
@@ -51,7 +54,6 @@ export default function AdminSettings() {
     if (getServerInfoQuery.data) {
       setServerIp(getServerInfoQuery.data.ip);
       
-      // Auto-generate callback URLs if not set
       const baseUrl = getServerInfoQuery.data.baseUrl;
       if (!digiflazzCallback) {
         setDigiflazzCallback(`${baseUrl}/api/callback/digiflazz`);
@@ -114,275 +116,321 @@ export default function AdminSettings() {
     <DashboardLayout>
       <div className="space-y-6">
         <div>
-          <h1 className="text-3xl font-bold text-foreground">Settings</h1>
-          <p className="text-muted-foreground">Configure store settings and integrations</p>
+          <h1 className="text-3xl font-bold">Settings</h1>
+          <p className="text-muted-foreground">Manage your store configuration</p>
         </div>
 
-        {/* Server Information */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Server className="h-5 w-5" />
-              Server Information
-            </CardTitle>
-            <CardDescription>Server IP address for API whitelist configuration</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div>
-              <Label>Server IP Address</Label>
-              <div className="flex gap-2 mt-2">
-                <Input 
-                  value={serverIp} 
-                  readOnly 
-                  className="font-mono"
-                />
-                <Button 
-                  variant="outline" 
-                  size="icon"
-                  onClick={() => copyToClipboard(serverIp, "IP Address")}
-                >
-                  <Copy className="h-4 w-4" />
-                </Button>
-              </div>
-              <p className="text-sm text-muted-foreground mt-2">
-                Use this IP address to whitelist in Digiflazz and Tokopay dashboard
-              </p>
-            </div>
-          </CardContent>
-        </Card>
+        <Tabs defaultValue="general" className="space-y-6">
+          <TabsList className="grid w-full grid-cols-4">
+            <TabsTrigger value="general">General</TabsTrigger>
+            <TabsTrigger value="secrets">Secret Keys</TabsTrigger>
+            <TabsTrigger value="callbacks">Callbacks</TabsTrigger>
+            <TabsTrigger value="server">Server Info</TabsTrigger>
+          </TabsList>
 
-        {/* Digiflazz Configuration */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Wallet className="h-5 w-5" />
-              Digiflazz Configuration
-            </CardTitle>
-            <CardDescription>Configure Digiflazz API credentials and webhook</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div>
-              <Label htmlFor="digiflazz_username">Username</Label>
-              <Input
-                id="digiflazz_username"
-                value={digiflazzUsername}
-                onChange={(e) => setDigiflazzUsername(e.target.value)}
-                onBlur={() => handleSaveSetting('digiflazz_username', digiflazzUsername)}
-                placeholder="Enter Digiflazz username"
-              />
-            </div>
-
-            <div>
-              <Label htmlFor="digiflazz_api_key">API Key (Production)</Label>
-              <Input
-                id="digiflazz_api_key"
-                type="password"
-                value={digiflazzApiKey}
-                onChange={(e) => setDigiflazzApiKey(e.target.value)}
-                onBlur={() => handleSaveSetting('digiflazz_api_key', digiflazzApiKey)}
-                placeholder="Enter production API key"
-              />
-            </div>
-
-            <div>
-              <Label htmlFor="digiflazz_callback">Callback URL</Label>
-              <div className="flex gap-2 mt-2">
-                <Input
-                  id="digiflazz_callback"
-                  value={digiflazzCallback}
-                  onChange={(e) => setDigiflazzCallback(e.target.value)}
-                  onBlur={() => handleSaveSetting('digiflazz_callback_url', digiflazzCallback)}
-                  placeholder="https://yourdomain.com/api/callback/digiflazz"
-                  className="font-mono text-sm"
-                />
-                <Button 
-                  variant="outline" 
-                  size="icon"
-                  onClick={() => copyToClipboard(digiflazzCallback, "Callback URL")}
-                >
-                  <Copy className="h-4 w-4" />
-                </Button>
-              </div>
-              <p className="text-sm text-muted-foreground mt-2">
-                Set this URL in your Digiflazz dashboard for transaction callbacks
-              </p>
-            </div>
-
-            <div className="flex items-center gap-4 pt-4 border-t">
-              <Button 
-                onClick={handleCheckBalance}
-                disabled={loadingBalance || !digiflazzUsername || !digiflazzApiKey}
-                className="gap-2"
-              >
-                <RefreshCw className={`h-4 w-4 ${loadingBalance ? 'animate-spin' : ''}`} />
-                Check Balance
-              </Button>
-              {digiflazzBalance !== null && (
-                <div className="text-lg font-semibold text-green-600">
-                  Rp {digiflazzBalance.toLocaleString('id-ID')}
+          {/* General Tab */}
+          <TabsContent value="general" className="space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle>Store Information</CardTitle>
+                <CardDescription>Basic store configuration</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div>
+                  <Label htmlFor="store_name">Store Name</Label>
+                  <Input
+                    id="store_name"
+                    value={storeName}
+                    onChange={(e) => setStoreName(e.target.value)}
+                    onBlur={() => handleSaveSetting('store_name', storeName)}
+                    placeholder="Lootsphere ID"
+                  />
                 </div>
-              )}
-            </div>
-          </CardContent>
-        </Card>
+              </CardContent>
+            </Card>
 
-        {/* Tokopay Configuration */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Tokopay Configuration</CardTitle>
-            <CardDescription>Configure Tokopay payment gateway credentials and webhook</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div>
-              <Label htmlFor="tokopay_merchant_id">Merchant ID</Label>
-              <Input
-                id="tokopay_merchant_id"
-                value={tokopayMerchantId}
-                onChange={(e) => setTokopayMerchantId(e.target.value)}
-                onBlur={() => handleSaveSetting('tokopay_merchant_id', tokopayMerchantId)}
-                placeholder="Enter Tokopay merchant ID"
-              />
-            </div>
+            <Card>
+              <CardHeader>
+                <CardTitle>WhatsApp Customer Support</CardTitle>
+                <CardDescription>Configure WhatsApp for customer support</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div>
+                  <Label htmlFor="whatsapp_number">WhatsApp Number</Label>
+                  <Input
+                    id="whatsapp_number"
+                    value={whatsappNumber}
+                    onChange={(e) => setWhatsappNumber(e.target.value)}
+                    onBlur={() => handleSaveSetting('whatsapp_number', whatsappNumber)}
+                    placeholder="628123456789 (without + or spaces)"
+                    className="font-mono text-sm"
+                  />
+                  <p className="text-sm text-muted-foreground mt-2">
+                    Enter WhatsApp number in international format without + sign
+                  </p>
+                  <p className="text-sm text-muted-foreground mt-1">
+                    Example: 628123456789 for Indonesian number +62 812-3456-789
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
 
-            <div>
-              <Label htmlFor="tokopay_secret_key">Secret Key</Label>
-              <Input
-                id="tokopay_secret_key"
-                type="password"
-                value={tokopaySecretKey}
-                onChange={(e) => setTokopaySecretKey(e.target.value)}
-                onBlur={() => handleSaveSetting('tokopay_secret_key', tokopaySecretKey)}
-                placeholder="Enter secret key"
-              />
-            </div>
+            <Card>
+              <CardHeader>
+                <CardTitle>Pricing Configuration</CardTitle>
+                <CardDescription>Configure product pricing and markup</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div>
+                  <Label htmlFor="markup_percentage">Markup Percentage (%)</Label>
+                  <Input
+                    id="markup_percentage"
+                    type="number"
+                    value={markupPercentage}
+                    onChange={(e) => setMarkupPercentage(e.target.value)}
+                    onBlur={() => handleSaveSetting('markup_percentage', markupPercentage)}
+                    placeholder="0"
+                  />
+                  <p className="text-sm text-muted-foreground mt-2">
+                    Markup percentage will be applied to all products synced from Digiflazz
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
 
-            <div>
-              <Label htmlFor="tokopay_callback">Callback URL</Label>
-              <div className="flex gap-2 mt-2">
-                <Input
-                  id="tokopay_callback"
-                  value={tokopayCallback}
-                  onChange={(e) => setTokopayCallback(e.target.value)}
-                  onBlur={() => handleSaveSetting('tokopay_callback_url', tokopayCallback)}
-                  placeholder="https://yourdomain.com/api/callback/tokopay"
-                  className="font-mono text-sm"
-                />
-                <Button 
-                  variant="outline" 
-                  size="icon"
-                  onClick={() => copyToClipboard(tokopayCallback, "Callback URL")}
-                >
-                  <Copy className="h-4 w-4" />
-                </Button>
-              </div>
-              <p className="text-sm text-muted-foreground mt-2">
-                Set this URL in your Tokopay dashboard for payment notifications
-              </p>
-            </div>
-          </CardContent>
-        </Card>
+          {/* Secret Keys Tab */}
+          <TabsContent value="secrets" className="space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle>Digiflazz API Credentials</CardTitle>
+                <CardDescription>Configure Digiflazz API for product sync and transactions</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div>
+                  <Label htmlFor="digiflazz_username">Username</Label>
+                  <Input
+                    id="digiflazz_username"
+                    value={digiflazzUsername}
+                    onChange={(e) => setDigiflazzUsername(e.target.value)}
+                    onBlur={() => handleSaveSetting('digiflazz_username', digiflazzUsername)}
+                    placeholder="Your Digiflazz username"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="digiflazz_api_key">API Key (Production)</Label>
+                  <Input
+                    id="digiflazz_api_key"
+                    type="password"
+                    value={digiflazzApiKey}
+                    onChange={(e) => setDigiflazzApiKey(e.target.value)}
+                    onBlur={() => handleSaveSetting('digiflazz_api_key', digiflazzApiKey)}
+                    placeholder="Your Digiflazz production API key"
+                    className="font-mono text-sm"
+                  />
+                </div>
+              </CardContent>
+            </Card>
 
-        {/* Discord Webhook Configuration */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Discord Webhook</CardTitle>
-            <CardDescription>Configure Discord webhook for sales notifications</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div>
-              <Label htmlFor="discord_webhook_url">Webhook URL</Label>
-              <Input
-                id="discord_webhook_url"
-                value={discordWebhookUrl}
-                onChange={(e) => setDiscordWebhookUrl(e.target.value)}
-                onBlur={() => handleSaveSetting('discord_webhook_url', discordWebhookUrl)}
-                placeholder="https://discord.com/api/webhooks/..."
-                className="font-mono text-sm"
-              />
-              <p className="text-sm text-muted-foreground mt-2">
-                Get webhook URL from Discord Server Settings → Integrations → Webhooks
-              </p>
-              <p className="text-sm text-muted-foreground mt-1">
-                Notifications will be sent for: New Orders, Payment Confirmed, Order Completed
-              </p>
-            </div>
-            <div>
-              <Button
-                onClick={handleTestDiscordWebhook}
-                disabled={!discordWebhookUrl || loadingBalance}
-                variant="outline"
-              >
-                {loadingBalance ? (
-                  <>
-                    <RefreshCw className="mr-2 h-4 w-4 animate-spin" />
-                    Sending...
-                  </>
-                ) : (
-                  'Send Test Notification'
-                )}
-              </Button>
-              <p className="text-sm text-muted-foreground mt-2">
-                Click to send a test notification to verify your webhook is working
-              </p>
-            </div>
-          </CardContent>
-        </Card>
+            <Card>
+              <CardHeader>
+                <CardTitle>Tokopay API Credentials</CardTitle>
+                <CardDescription>Configure Tokopay payment gateway</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div>
+                  <Label htmlFor="tokopay_merchant_id">Merchant ID</Label>
+                  <Input
+                    id="tokopay_merchant_id"
+                    value={tokopayMerchantId}
+                    onChange={(e) => setTokopayMerchantId(e.target.value)}
+                    onBlur={() => handleSaveSetting('tokopay_merchant_id', tokopayMerchantId)}
+                    placeholder="Your Tokopay merchant ID"
+                    className="font-mono text-sm"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="tokopay_secret_key">Secret Key</Label>
+                  <Input
+                    id="tokopay_secret_key"
+                    type="password"
+                    value={tokopaySecretKey}
+                    onChange={(e) => setTokopaySecretKey(e.target.value)}
+                    onBlur={() => handleSaveSetting('tokopay_secret_key', tokopaySecretKey)}
+                    placeholder="Your Tokopay secret key"
+                    className="font-mono text-sm"
+                  />
+                </div>
+              </CardContent>
+            </Card>
 
-        {/* WhatsApp Configuration */}
-        <Card>
-          <CardHeader>
-            <CardTitle>WhatsApp Customer Support</CardTitle>
-            <CardDescription>Configure WhatsApp for customer support</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div>
-              <Label htmlFor="whatsapp_number">WhatsApp Number</Label>
-              <Input
-                id="whatsapp_number"
-                value={whatsappNumber}
-                onChange={(e) => setWhatsappNumber(e.target.value)}
-                onBlur={() => handleSaveSetting('whatsapp_number', whatsappNumber)}
-                placeholder="628123456789 (without + or spaces)"
-                className="font-mono text-sm"
-              />
-              <p className="text-sm text-muted-foreground mt-2">
-                Enter WhatsApp number in international format without + sign
-              </p>
-              <p className="text-sm text-muted-foreground mt-1">
-                Example: 628123456789 for Indonesian number +62 812-3456-789
-              </p>
-              <p className="text-sm text-muted-foreground mt-1">
-                A floating WhatsApp button will appear on homepage for customers to contact you
-              </p>
-            </div>
-          </CardContent>
-        </Card>
+            <Card>
+              <CardHeader>
+                <CardTitle>Discord Webhook</CardTitle>
+                <CardDescription>Configure Discord webhook for sales notifications</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div>
+                  <Label htmlFor="discord_webhook_url">Webhook URL</Label>
+                  <Input
+                    id="discord_webhook_url"
+                    value={discordWebhookUrl}
+                    onChange={(e) => setDiscordWebhookUrl(e.target.value)}
+                    onBlur={() => handleSaveSetting('discord_webhook_url', discordWebhookUrl)}
+                    placeholder="https://discord.com/api/webhooks/..."
+                    className="font-mono text-sm"
+                  />
+                  <p className="text-sm text-muted-foreground mt-2">
+                    Get webhook URL from Discord Server Settings → Integrations → Webhooks
+                  </p>
+                  <p className="text-sm text-muted-foreground mt-1">
+                    Notifications will be sent for: New Orders, Payment Confirmed, Order Completed
+                  </p>
+                </div>
+                <div>
+                  <Button
+                    onClick={handleTestDiscordWebhook}
+                    disabled={!discordWebhookUrl || loadingBalance}
+                    variant="outline"
+                  >
+                    {loadingBalance ? (
+                      <>
+                        <RefreshCw className="mr-2 h-4 w-4 animate-spin" />
+                        Sending...
+                      </>
+                    ) : (
+                      'Send Test Notification'
+                    )}
+                  </Button>
+                  <p className="text-sm text-muted-foreground mt-2">
+                    Click to send a test notification to verify your webhook is working
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
 
-        {/* Pricing Configuration */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Pricing Configuration</CardTitle>
-            <CardDescription>Configure product pricing and markup</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div>
-              <Label htmlFor="markup_percentage">Markup Percentage (%)</Label>
-              <Input
-                id="markup_percentage"
-                type="number"
-                value={markupPercentage}
-                onChange={(e) => setMarkupPercentage(e.target.value)}
-                onBlur={() => handleSaveSetting('markup_percentage', markupPercentage)}
-                placeholder="0"
-                min="0"
-                max="100"
-              />
-              <p className="text-sm text-muted-foreground mt-2">
-                Markup percentage applied to Digiflazz base price (e.g., 10 for 10%)
-              </p>
-            </div>
-          </CardContent>
-        </Card>
+          {/* Callbacks Tab */}
+          <TabsContent value="callbacks" className="space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle>Webhook Callback URLs</CardTitle>
+                <CardDescription>Configure callback URLs for payment and transaction notifications</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div>
+                  <Label htmlFor="digiflazz_callback">Digiflazz Callback URL</Label>
+                  <div className="flex gap-2">
+                    <Input
+                      id="digiflazz_callback"
+                      value={digiflazzCallback}
+                      onChange={(e) => setDigiflazzCallback(e.target.value)}
+                      onBlur={() => handleSaveSetting('digiflazz_callback_url', digiflazzCallback)}
+                      placeholder="https://yourdomain.com/api/callback/digiflazz"
+                      className="font-mono text-sm"
+                    />
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      onClick={() => copyToClipboard(digiflazzCallback, "Digiflazz callback URL")}
+                    >
+                      <Copy className="h-4 w-4" />
+                    </Button>
+                  </div>
+                  <p className="text-sm text-muted-foreground mt-2">
+                    Set this URL in your Digiflazz dashboard to receive transaction callbacks
+                  </p>
+                </div>
+
+                <div>
+                  <Label htmlFor="tokopay_callback">Tokopay Callback URL</Label>
+                  <div className="flex gap-2">
+                    <Input
+                      id="tokopay_callback"
+                      value={tokopayCallback}
+                      onChange={(e) => setTokopayCallback(e.target.value)}
+                      onBlur={() => handleSaveSetting('tokopay_callback_url', tokopayCallback)}
+                      placeholder="https://yourdomain.com/api/callback/tokopay"
+                      className="font-mono text-sm"
+                    />
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      onClick={() => copyToClipboard(tokopayCallback, "Tokopay callback URL")}
+                    >
+                      <Copy className="h-4 w-4" />
+                    </Button>
+                  </div>
+                  <p className="text-sm text-muted-foreground mt-2">
+                    Set this URL in your Tokopay dashboard to receive payment notifications
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Server Info Tab */}
+          <TabsContent value="server" className="space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle>Server Information</CardTitle>
+                <CardDescription>Server details for API configuration</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div>
+                  <Label>Server IP Address</Label>
+                  <div className="flex gap-2">
+                    <Input
+                      value={serverIp}
+                      readOnly
+                      className="font-mono text-sm"
+                    />
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      onClick={() => copyToClipboard(serverIp, "Server IP")}
+                    >
+                      <Copy className="h-4 w-4" />
+                    </Button>
+                  </div>
+                  <p className="text-sm text-muted-foreground mt-2">
+                    Add this IP to Digiflazz and Tokopay whitelist for API access
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>Digiflazz Balance</CardTitle>
+                <CardDescription>Check your current Digiflazz account balance</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div>
+                  <Button
+                    onClick={handleCheckBalance}
+                    disabled={loadingBalance}
+                    variant="outline"
+                  >
+                    {loadingBalance ? (
+                      <>
+                        <RefreshCw className="mr-2 h-4 w-4 animate-spin" />
+                        Checking...
+                      </>
+                    ) : (
+                      'Check Balance'
+                    )}
+                  </Button>
+                  {digiflazzBalance !== null && (
+                    <p className="text-sm text-muted-foreground mt-2">
+                      Current Balance: Rp {digiflazzBalance.toLocaleString('id-ID')}
+                    </p>
+                  )}
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+        </Tabs>
       </div>
     </DashboardLayout>
   );

@@ -158,3 +158,10 @@
 - [x] Create WhatsApp floating button component
 - [x] Add floating button to homepage
 - [x] Configure WhatsApp message template
+
+## Phase 10 - Settings Page Reorganization
+- [x] Create tab-based navigation for Settings
+- [x] Separate Secret Keys into dedicated tab
+- [x] Organize General settings (store, WhatsApp, markup)
+- [x] Group Callbacks in separate tab
+- [x] Add Server Info tab
