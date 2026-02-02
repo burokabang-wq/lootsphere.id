@@ -135,9 +135,15 @@ export function createNewChatEmbed(chat: {
   timestamp: string;
   websiteUrl?: string;
 }): DiscordEmbed {
-  const adminChatUrl = chat.websiteUrl 
-    ? `${chat.websiteUrl}/admin/chat?session=${encodeURIComponent(chat.sessionId)}`
-    : 'https://your-website.com/admin/chat';
+  // If websiteUrl already includes /admin/chat, use it directly, otherwise append it
+  let adminChatUrl = 'https://your-website.com/admin/chat';
+  if (chat.websiteUrl) {
+    if (chat.websiteUrl.includes('/admin/chat')) {
+      adminChatUrl = `${chat.websiteUrl}?session=${encodeURIComponent(chat.sessionId)}`;
+    } else {
+      adminChatUrl = `${chat.websiteUrl}/admin/chat?session=${encodeURIComponent(chat.sessionId)}`;
+    }
+  }
 
   return {
     title: '💬 New Chat Session',

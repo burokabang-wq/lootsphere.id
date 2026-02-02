@@ -213,3 +213,8 @@
 - [x] Create direct link to admin chat panel with session ID
 - [x] Test Discord notification with clickable link
 - [x] Verify admin can access chat directly from Discord
+
+## Phase 18 - Configurable Discord Chat Link
+- [x] Add Discord chat link URL setting in admin panel
+- [x] Update chat notification to use configurable URL
+- [x] Test Discord notification with custom URL

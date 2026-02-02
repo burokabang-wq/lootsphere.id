@@ -49,9 +49,10 @@ export const chatRouter = router({
       try {
         const discordWebhook = await db_module.getSetting("discord_webhook_url");
         if (discordWebhook?.value) {
-          // Get website URL from settings or use default
+          // Get Discord chat link URL from settings (prioritize this over general website URL)
+          const chatLinkUrlSetting = await db_module.getSetting("discord_chat_link_url");
           const websiteUrlSetting = await db_module.getSetting("website_url");
-          const websiteUrl = websiteUrlSetting?.value || process.env.VITE_APP_URL || "";
+          const websiteUrl = chatLinkUrlSetting?.value || websiteUrlSetting?.value || process.env.VITE_APP_URL || "";
           
           const embed = createNewChatEmbed({
             sessionId,

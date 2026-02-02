@@ -39,6 +39,7 @@ export default function AdminSettings() {
   const [emailPaymentConfirmed, setEmailPaymentConfirmed] = useState(true);
   const [emailOrderCompleted, setEmailOrderCompleted] = useState(true);
   const [websiteUrl, setWebsiteUrl] = useState("");
+  const [discordChatLinkUrl, setDiscordChatLinkUrl] = useState("");
 
   const settingsQuery = trpc.settings.getAll.useQuery();
   const updateSettingMutation = trpc.settings.update.useMutation();
@@ -74,6 +75,7 @@ export default function AdminSettings() {
       setEmailPaymentConfirmed(settings.find(s => s.key === 'email_payment_confirmed')?.value !== 'false');
       setEmailOrderCompleted(settings.find(s => s.key === 'email_order_completed')?.value !== 'false');
       setWebsiteUrl(settings.find(s => s.key === 'website_url')?.value || '');
+      setDiscordChatLinkUrl(settings.find(s => s.key === 'discord_chat_link_url')?.value || '');
     }
   }, [settingsQuery.data]);
 
@@ -91,6 +93,10 @@ export default function AdminSettings() {
       // Auto-set website URL if not set
       if (!websiteUrl) {
         setWebsiteUrl(baseUrl);
+      }
+      // Auto-set Discord chat link URL if not set
+      if (!discordChatLinkUrl) {
+        setDiscordChatLinkUrl(`${baseUrl}/admin/chat`);
       }
     }
   }, [getServerInfoQuery.data]);
@@ -389,7 +395,21 @@ export default function AdminSettings() {
                     Get webhook URL from Discord Server Settings → Integrations → Webhooks
                   </p>
                   <p className="text-sm text-muted-foreground mt-1">
-                    Notifications will be sent for: New Orders, Payment Confirmed, Order Completed
+                    Notifications will be sent for: New Orders, Payment Confirmed, Order Completed, New Chat
+                  </p>
+                </div>
+                <div>
+                  <Label htmlFor="discord_chat_link_url">Chat Link URL (for Discord notification)</Label>
+                  <Input
+                    id="discord_chat_link_url"
+                    value={discordChatLinkUrl}
+                    onChange={(e) => setDiscordChatLinkUrl(e.target.value)}
+                    onBlur={() => handleSaveSetting('discord_chat_link_url', discordChatLinkUrl)}
+                    placeholder="https://your-website.com/admin/chat"
+                    className="font-mono text-sm"
+                  />
+                  <p className="text-sm text-muted-foreground mt-2">
+                    URL yang akan digunakan untuk link "Click here to respond" di Discord chat notification
                   </p>
                 </div>
                 <div>
