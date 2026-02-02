@@ -386,3 +386,7 @@
 - [x] Update WhatsApp number format to +6285121037031
 - [x] Add pre-filled message "Halo Admin Lootsphere.id"
 - [x] Test WhatsApp link redirection
+
+## Phase 44 - Dynamic Favicon from Admin Settings
+- [x] Update index.html to use VITE_APP_LOGO as favicon
+- [x] Test favicon display in browser tab
