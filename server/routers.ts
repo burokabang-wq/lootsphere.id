@@ -235,6 +235,7 @@ export const appRouter = router({
             to: input.customerEmail,
             subject: `Order Confirmation - ${orderNumber}`,
             html: emailHtml,
+            type: 'order_confirmation',
           }).catch(err => console.error('Failed to send order confirmation email:', err));
         }
         

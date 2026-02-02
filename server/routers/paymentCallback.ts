@@ -77,6 +77,7 @@ export const paymentCallbackRouter = router({
             to: order.customerEmail,
             subject: `Payment Confirmed - Order ${order.orderNumber}`,
             html: emailHtml,
+            type: 'payment_confirmed',
           });
         }
 
@@ -198,6 +199,7 @@ async function processTopUp(orderId: number) {
           to: order.customerEmail,
           subject: `Order Completed - ${order.orderNumber}`,
           html: emailHtml,
+          type: 'order_completed',
         });
       }
       

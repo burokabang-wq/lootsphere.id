@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Switch } from "@/components/ui/switch";
 import { trpc } from "@/lib/trpc";
 import { Copy, RefreshCw } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -34,6 +35,9 @@ export default function AdminSettings() {
   const [smtpUser, setSmtpUser] = useState("");
   const [smtpPassword, setSmtpPassword] = useState("");
   const [smtpFrom, setSmtpFrom] = useState("");
+  const [emailOrderConfirmation, setEmailOrderConfirmation] = useState(true);
+  const [emailPaymentConfirmed, setEmailPaymentConfirmed] = useState(true);
+  const [emailOrderCompleted, setEmailOrderCompleted] = useState(true);
 
   const settingsQuery = trpc.settings.getAll.useQuery();
   const updateSettingMutation = trpc.settings.update.useMutation();
@@ -65,6 +69,9 @@ export default function AdminSettings() {
       setSmtpUser(settings.find(s => s.key === 'smtp_user')?.value || '');
       setSmtpPassword(settings.find(s => s.key === 'smtp_password')?.value || '');
       setSmtpFrom(settings.find(s => s.key === 'smtp_from')?.value || '');
+      setEmailOrderConfirmation(settings.find(s => s.key === 'email_order_confirmation')?.value !== 'false');
+      setEmailPaymentConfirmed(settings.find(s => s.key === 'email_payment_confirmed')?.value !== 'false');
+      setEmailOrderCompleted(settings.find(s => s.key === 'email_order_completed')?.value !== 'false');
     }
   }, [settingsQuery.data]);
 
@@ -538,13 +545,52 @@ export default function AdminSettings() {
             <Card>
               <CardHeader>
                 <CardTitle>Email Notifications</CardTitle>
-                <CardDescription>Automatic emails sent to customers</CardDescription>
+                <CardDescription>Enable or disable specific email notifications</CardDescription>
               </CardHeader>
-              <CardContent>
-                <div className="space-y-2">
-                  <p className="text-sm">✅ Order Confirmation - Sent when order is created</p>
-                  <p className="text-sm">✅ Payment Confirmed - Sent when payment is received</p>
-                  <p className="text-sm">✅ Order Completed - Sent with voucher code/serial number</p>
+              <CardContent className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <div className="space-y-0.5">
+                    <Label htmlFor="email_order_confirmation">Order Confirmation</Label>
+                    <p className="text-sm text-muted-foreground">Sent when order is created</p>
+                  </div>
+                  <Switch
+                    id="email_order_confirmation"
+                    checked={emailOrderConfirmation}
+                    onCheckedChange={async (checked) => {
+                      setEmailOrderConfirmation(checked);
+                      await handleSaveSetting('email_order_confirmation', checked.toString());
+                    }}
+                  />
+                </div>
+
+                <div className="flex items-center justify-between">
+                  <div className="space-y-0.5">
+                    <Label htmlFor="email_payment_confirmed">Payment Confirmed</Label>
+                    <p className="text-sm text-muted-foreground">Sent when payment is received</p>
+                  </div>
+                  <Switch
+                    id="email_payment_confirmed"
+                    checked={emailPaymentConfirmed}
+                    onCheckedChange={async (checked) => {
+                      setEmailPaymentConfirmed(checked);
+                      await handleSaveSetting('email_payment_confirmed', checked.toString());
+                    }}
+                  />
+                </div>
+
+                <div className="flex items-center justify-between">
+                  <div className="space-y-0.5">
+                    <Label htmlFor="email_order_completed">Order Completed</Label>
+                    <p className="text-sm text-muted-foreground">Sent with voucher code/serial number</p>
+                  </div>
+                  <Switch
+                    id="email_order_completed"
+                    checked={emailOrderCompleted}
+                    onCheckedChange={async (checked) => {
+                      setEmailOrderCompleted(checked);
+                      await handleSaveSetting('email_order_completed', checked.toString());
+                    }}
+                  />
                 </div>
               </CardContent>
             </Card>

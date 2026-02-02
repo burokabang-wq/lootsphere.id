@@ -192,3 +192,9 @@
 - [x] Create email templates (order confirmation, payment, delivery)
 - [x] Integrate email notifications with order flow
 - [x] Test email sending functionality
+
+## Phase 15 - Email Notification Toggles
+- [x] Add toggle switches for each email notification type
+- [x] Save toggle states in settings database
+- [x] Check toggle state before sending emails
+- [x] Test enable/disable functionality

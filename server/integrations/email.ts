@@ -5,10 +5,20 @@ export interface EmailOptions {
   to: string;
   subject: string;
   html: string;
+  type?: 'order_confirmation' | 'payment_confirmed' | 'order_completed';
 }
 
 export async function sendEmail(options: EmailOptions): Promise<boolean> {
   try {
+    // Check if this email type is enabled
+    if (options.type) {
+      const emailEnabled = await db.getSetting(`email_${options.type}`);
+      if (emailEnabled?.value === 'false') {
+        console.log(`[Email] ${options.type} is disabled, skipping email send`);
+        return false;
+      }
+    }
+
     // Get SMTP settings from database
     const smtpHost = await db.getSetting('smtp_host');
     const smtpPort = await db.getSetting('smtp_port');
