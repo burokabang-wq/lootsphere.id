@@ -2,6 +2,7 @@ import { trpc } from "@/lib/trpc";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import PopupBanner from "@/components/PopupBanner";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
@@ -16,6 +17,7 @@ export default function Home() {
     <div className="min-h-screen flex flex-col bg-background">
       <Navigation />
       <WhatsAppButton />
+      <PopupBanner />
 
       <main className="flex-1">
         {/* Hero Section */}

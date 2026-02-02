@@ -25,6 +25,10 @@ export default function AdminSettings() {
   const [discordWebhookUrl, setDiscordWebhookUrl] = useState("");
   const [whatsappNumber, setWhatsappNumber] = useState("");
   const [storeName, setStoreName] = useState("");
+  const [popupBannerEnabled, setPopupBannerEnabled] = useState(false);
+  const [popupBannerTitle, setPopupBannerTitle] = useState("");
+  const [popupBannerDescription, setPopupBannerDescription] = useState("");
+  const [popupBannerImage, setPopupBannerImage] = useState("");
 
   const settingsQuery = trpc.settings.getAll.useQuery();
   const updateSettingMutation = trpc.settings.update.useMutation();
@@ -47,6 +51,10 @@ export default function AdminSettings() {
       setDiscordWebhookUrl(settings.find(s => s.key === 'discord_webhook_url')?.value || '');
       setWhatsappNumber(settings.find(s => s.key === 'whatsapp_number')?.value || '');
       setStoreName(settings.find(s => s.key === 'store_name')?.value || 'Lootsphere ID');
+      setPopupBannerEnabled(settings.find(s => s.key === 'popup_banner_enabled')?.value === 'true');
+      setPopupBannerTitle(settings.find(s => s.key === 'popup_banner_title')?.value || '');
+      setPopupBannerDescription(settings.find(s => s.key === 'popup_banner_description')?.value || '');
+      setPopupBannerImage(settings.find(s => s.key === 'popup_banner_image')?.value || '');
     }
   }, [settingsQuery.data]);
 
@@ -171,6 +179,66 @@ export default function AdminSettings() {
                   <p className="text-sm text-muted-foreground mt-1">
                     Example: 628123456789 for Indonesian number +62 812-3456-789
                   </p>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>Homepage Popup Banner</CardTitle>
+                <CardDescription>Configure promotional popup banner on homepage</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="flex items-center space-x-2">
+                  <input
+                    type="checkbox"
+                    id="popup_banner_enabled"
+                    checked={popupBannerEnabled}
+                    onChange={(e) => {
+                      setPopupBannerEnabled(e.target.checked);
+                      handleSaveSetting('popup_banner_enabled', e.target.checked.toString());
+                    }}
+                    className="h-4 w-4"
+                  />
+                  <Label htmlFor="popup_banner_enabled">Enable Popup Banner</Label>
+                </div>
+                <div>
+                  <Label htmlFor="popup_banner_title">Banner Title</Label>
+                  <Input
+                    id="popup_banner_title"
+                    value={popupBannerTitle}
+                    onChange={(e) => setPopupBannerTitle(e.target.value)}
+                    onBlur={() => handleSaveSetting('popup_banner_title', popupBannerTitle)}
+                    placeholder="Special Promo!"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="popup_banner_description">Banner Description</Label>
+                  <textarea
+                    id="popup_banner_description"
+                    value={popupBannerDescription}
+                    onChange={(e) => setPopupBannerDescription(e.target.value)}
+                    onBlur={() => handleSaveSetting('popup_banner_description', popupBannerDescription)}
+                    placeholder="Get 20% off on all game top-ups this weekend!"
+                    className="w-full min-h-[100px] px-3 py-2 rounded-md border border-input bg-background"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="popup_banner_image">Banner Image URL</Label>
+                  <Input
+                    id="popup_banner_image"
+                    value={popupBannerImage}
+                    onChange={(e) => setPopupBannerImage(e.target.value)}
+                    onBlur={() => handleSaveSetting('popup_banner_image', popupBannerImage)}
+                    placeholder="https://example.com/banner.jpg"
+                    className="font-mono text-sm"
+                  />
+                  <p className="text-sm text-muted-foreground mt-2">
+                    Optional: Add image URL for visual banner
+                  </p>
+                </div>
+                <div className="text-sm text-muted-foreground">
+                  <p>Note: Popup will show once per user. Clear browser localStorage to test again.</p>
                 </div>
               </CardContent>
             </Card>

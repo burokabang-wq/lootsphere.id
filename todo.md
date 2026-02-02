@@ -171,3 +171,9 @@
 - [x] Add product count for each brand
 - [x] Show denominations when brand is clicked
 - [x] Add back button to return to brands list
+
+## Phase 12 - Homepage Popup Banner
+- [x] Create popup banner component
+- [x] Add banner settings in admin (title, description, image, enabled)
+- [x] Implement localStorage to prevent repeated popup
+- [x] Add popup to homepage
