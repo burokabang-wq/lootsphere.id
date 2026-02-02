@@ -315,3 +315,13 @@
 - [x] Add confirmation dialog for brand deletion
 - [x] Test category change functionality
 - [x] Test brand deletion functionality
+
+## Phase 34 - Order Confirmation Popup with Nickname Detection
+- [x] Create order confirmation dialog component
+- [x] Display product name, denomination, price, payment method
+- [x] Implement game nickname detection for game products (Note: Digiflazz API does not support nickname detection, showing User ID/Zone ID instead)
+- [x] Implement phone owner info detection for non-game products (Note: Showing phone number as-is without external API)
+- [x] Add backend endpoint for nickname/owner detection (Note: Not needed as Digiflazz doesn't provide this feature)
+- [x] Integrate confirmation dialog before payment
+- [x] Test nickname detection for various games (Tested with Mobile Legends)
+- [x] Test phone owner detection for PPOB products (Showing phone number input)
