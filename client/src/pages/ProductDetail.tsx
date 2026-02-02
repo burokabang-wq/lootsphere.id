@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Loader2, Gamepad2, ShoppingCart, CreditCard } from "lucide-react";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { PAYMENT_LOGOS } from "@/lib/paymentLogos";
 import { Link } from "wouter";
 import { toast } from "sonner";
 
@@ -198,55 +199,17 @@ export default function ProductDetail() {
                       <CreditCard className="h-4 w-4" />
                       Metode Pembayaran *
                     </Label>
-                    <RadioGroup value={paymentMethod} onValueChange={setPaymentMethod} className="grid grid-cols-3 gap-2">
-                      <div className="flex items-center space-x-2">
-                        <RadioGroupItem value="QRIS" id="qris" />
-                        <Label htmlFor="qris" className="cursor-pointer text-sm">QRIS</Label>
-                      </div>
-                      <div className="flex items-center space-x-2">
-                        <RadioGroupItem value="BCAVA" id="bca" />
-                        <Label htmlFor="bca" className="cursor-pointer text-sm">BCA</Label>
-                      </div>
-                      <div className="flex items-center space-x-2">
-                        <RadioGroupItem value="BRIVA" id="bri" />
-                        <Label htmlFor="bri" className="cursor-pointer text-sm">BRI</Label>
-                      </div>
-                      <div className="flex items-center space-x-2">
-                        <RadioGroupItem value="BNIVA" id="bni" />
-                        <Label htmlFor="bni" className="cursor-pointer text-sm">BNI</Label>
-                      </div>
-                      <div className="flex items-center space-x-2">
-                        <RadioGroupItem value="MANDIRIVA" id="mandiri" />
-                        <Label htmlFor="mandiri" className="cursor-pointer text-sm">Mandiri</Label>
-                      </div>
-                      <div className="flex items-center space-x-2">
-                        <RadioGroupItem value="PERMATAVA" id="permata" />
-                        <Label htmlFor="permata" className="cursor-pointer text-sm">Permata</Label>
-                      </div>
-                      <div className="flex items-center space-x-2">
-                        <RadioGroupItem value="OVO" id="ovo" />
-                        <Label htmlFor="ovo" className="cursor-pointer text-sm">OVO</Label>
-                      </div>
-                      <div className="flex items-center space-x-2">
-                        <RadioGroupItem value="DANA" id="dana" />
-                        <Label htmlFor="dana" className="cursor-pointer text-sm">Dana</Label>
-                      </div>
-                      <div className="flex items-center space-x-2">
-                        <RadioGroupItem value="GOPAY" id="gopay" />
-                        <Label htmlFor="gopay" className="cursor-pointer text-sm">GoPay</Label>
-                      </div>
-                      <div className="flex items-center space-x-2">
-                        <RadioGroupItem value="SHOPEEPAY" id="shopeepay" />
-                        <Label htmlFor="shopeepay" className="cursor-pointer text-sm">ShopeePay</Label>
-                      </div>
-                      <div className="flex items-center space-x-2">
-                        <RadioGroupItem value="ALFAMART" id="alfamart" />
-                        <Label htmlFor="alfamart" className="cursor-pointer text-sm">Alfamart</Label>
-                      </div>
-                      <div className="flex items-center space-x-2">
-                        <RadioGroupItem value="INDOMARET" id="indomaret" />
-                        <Label htmlFor="indomaret" className="cursor-pointer text-sm">Indomaret</Label>
-                      </div>
+                    <RadioGroup value={paymentMethod} onValueChange={setPaymentMethod} className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                      {Object.entries(PAYMENT_LOGOS).map(([method, logoUrl]) => (
+                        <label
+                          key={method}
+                          htmlFor={method.toLowerCase()}
+                          className="flex items-center gap-3 p-3 border rounded-lg cursor-pointer hover:bg-accent/50 transition-colors has-[:checked]:border-primary has-[:checked]:bg-accent"
+                        >
+                          <RadioGroupItem value={method} id={method.toLowerCase()} className="shrink-0" />
+                          <img src={logoUrl} alt={method} className="h-6 w-auto object-contain" />
+                        </label>
+                      ))}
                     </RadioGroup>
                   </div>
 
