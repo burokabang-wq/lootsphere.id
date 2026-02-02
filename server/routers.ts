@@ -132,6 +132,7 @@ export const appRouter = router({
     update: adminProcedure
       .input(z.object({
         id: z.number(),
+        categoryId: z.number().optional(),
         name: z.string().optional(),
         description: z.string().optional(),
         logoUrl: z.string().optional(),
@@ -143,6 +144,13 @@ export const appRouter = router({
       .mutation(async ({ input }) => {
         const { id, ...updates } = input;
         await db.updateBrand(id, updates);
+        return { success: true };
+      }),
+    
+    delete: adminProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        await db.deleteBrand(input.id);
         return { success: true };
       }),
   }),

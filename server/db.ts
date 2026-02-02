@@ -176,6 +176,15 @@ export async function updateBrand(id: number, updates: Partial<InsertBrand>): Pr
   await db.update(brands).set(updates).where(eq(brands.id, id));
 }
 
+export async function deleteBrand(id: number): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  // First, delete all products associated with this brand
+  await db.delete(products).where(eq(products.brandId, id));
+  // Then delete the brand itself
+  await db.delete(brands).where(eq(brands.id, id));
+}
+
 // ============= PRODUCT FUNCTIONS =============
 export async function getAllProducts(filters?: { brandId?: number; search?: string }): Promise<Product[]> {
   const db = await getDb();

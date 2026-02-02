@@ -6,27 +6,34 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Badge } from "@/components/ui/badge";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { trpc } from "@/lib/trpc";
 import { useState } from "react";
 import { toast } from "sonner";
-import { Pencil, Image as ImageIcon, Link as LinkIcon, Upload } from "lucide-react";
+import { Pencil, Image as ImageIcon, Link as LinkIcon, Upload, Trash2 } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export default function AdminBrands() {
   const { user, loading } = useAuth();
   const [editingBrand, setEditingBrand] = useState<any>(null);
   const [brandName, setBrandName] = useState("");
+  const [categoryId, setCategoryId] = useState<number>(1);
   const [logoUrl, setLogoUrl] = useState("");
   const [logoFile, setLogoFile] = useState<File | null>(null);
   const [logoPreview, setLogoPreview] = useState("");
   const [uploadMethod, setUploadMethod] = useState<"url" | "file">("url");
+  const [deletingBrandId, setDeletingBrandId] = useState<number | null>(null);
 
   const brandsQuery = trpc.brands.list.useQuery();
   const updateBrandMutation = trpc.brands.update.useMutation();
+  const deleteBrandMutation = trpc.brands.delete.useMutation();
 
   const handleEditBrand = (brand: any) => {
     setEditingBrand(brand);
     setBrandName(brand.name || "");
+    setCategoryId(brand.categoryId || 1);
     setLogoUrl(brand.logoUrl || "");
     setLogoPreview(brand.logoUrl || "");
     setLogoFile(null);
@@ -65,6 +72,7 @@ export default function AdminBrands() {
       await updateBrandMutation.mutateAsync({
         id: editingBrand.id,
         name: brandName,
+        categoryId: categoryId,
         logoUrl: finalLogoUrl,
       });
 
@@ -72,11 +80,23 @@ export default function AdminBrands() {
       brandsQuery.refetch();
       setEditingBrand(null);
       setBrandName("");
+      setCategoryId(1);
       setLogoUrl("");
       setLogoFile(null);
       setLogoPreview("");
     } catch (error) {
-      toast.error("Failed to update logo");
+      toast.error("Failed to update brand");
+    }
+  };
+
+  const handleDeleteBrand = async (brandId: number) => {
+    try {
+      await deleteBrandMutation.mutateAsync({ id: brandId });
+      toast.success("Brand deleted successfully");
+      brandsQuery.refetch();
+      setDeletingBrandId(null);
+    } catch (error) {
+      toast.error("Failed to delete brand");
     }
   };
 
@@ -98,8 +118,15 @@ export default function AdminBrands() {
           {brandsQuery.data?.map((brand) => (
             <Card key={brand.id}>
               <CardHeader>
-                <CardTitle className="text-lg">{brand.name}</CardTitle>
-                <CardDescription>{brand.description}</CardDescription>
+                <div className="flex items-start justify-between">
+                  <div>
+                    <CardTitle className="text-lg">{brand.name}</CardTitle>
+                    <CardDescription>{brand.description}</CardDescription>
+                  </div>
+                  <Badge variant={brand.categoryId === 1 ? "default" : brand.categoryId === 2 ? "secondary" : "outline"}>
+                    {brand.categoryId === 1 ? "Games" : brand.categoryId === 2 ? "Vouchers" : "PPOB"}
+                  </Badge>
+                </div>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="aspect-video bg-muted rounded-lg flex items-center justify-center overflow-hidden">
@@ -116,14 +143,24 @@ export default function AdminBrands() {
                     </div>
                   )}
                 </div>
-                <Button 
-                  onClick={() => handleEditBrand(brand)}
-                  className="w-full gap-2"
-                  variant="outline"
-                >
-                  <Pencil className="h-4 w-4" />
-                  Edit Brand
-                </Button>
+                <div className="flex gap-2">
+                  <Button 
+                    onClick={() => handleEditBrand(brand)}
+                    className="flex-1 gap-2"
+                    variant="outline"
+                  >
+                    <Pencil className="h-4 w-4" />
+                    Edit
+                  </Button>
+                  <Button 
+                    onClick={() => setDeletingBrandId(brand.id)}
+                    className="gap-2"
+                    variant="destructive"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                    Delete
+                  </Button>
+                </div>
               </CardContent>
             </Card>
           ))}
@@ -149,6 +186,19 @@ export default function AdminBrands() {
                   placeholder="Enter brand name"
                   className="mt-2"
                 />
+              </div>
+              <div>
+                <Label htmlFor="category">Category</Label>
+                <Select value={categoryId.toString()} onValueChange={(v) => setCategoryId(Number(v))}>
+                  <SelectTrigger className="mt-2">
+                    <SelectValue placeholder="Select category" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="1">Games</SelectItem>
+                    <SelectItem value="2">Vouchers</SelectItem>
+                    <SelectItem value="3">PPOB</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
             </div>
 
@@ -221,13 +271,34 @@ export default function AdminBrands() {
               </Button>
               <Button 
                 onClick={handleSaveLogo}
-                disabled={!logoPreview || updateBrandMutation.isPending}
+                disabled={updateBrandMutation.isPending}
               >
-                {updateBrandMutation.isPending ? "Saving..." : "Save Logo"}
+                {updateBrandMutation.isPending ? "Saving..." : "Save Changes"}
               </Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>
+
+        {/* Delete Confirmation Dialog */}
+        <AlertDialog open={!!deletingBrandId} onOpenChange={(open) => !open && setDeletingBrandId(null)}>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+              <AlertDialogDescription>
+                This will permanently delete this brand and all its products. This action cannot be undone.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogAction
+                onClick={() => deletingBrandId && handleDeleteBrand(deletingBrandId)}
+                className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              >
+                Delete Brand
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
       </div>
     </DashboardLayout>
   );

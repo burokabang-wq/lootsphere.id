@@ -306,3 +306,12 @@
 - [x] Implement auto-generate product description during Digiflazz sync
 - [x] Test brand name editing
 - [x] Test auto-generated descriptions on sync
+
+## Phase 33 - Brand Category Management & Deletion
+- [x] Add category selector to brand edit dialog in admin panel
+- [x] Update brand update endpoint to support category changes
+- [x] Add delete brand button in admin Brands page
+- [x] Create delete brand endpoint in backend
+- [x] Add confirmation dialog for brand deletion
+- [x] Test category change functionality
+- [x] Test brand deletion functionality

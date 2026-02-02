@@ -34,16 +34,17 @@ function createAdminContext(): TrpcContext {
 describe('Brand Management Tests', () => {
   let adminCaller: any;
   let testBrandId: number;
+  const timestamp = Date.now();
 
   beforeAll(async () => {
     const ctx = createAdminContext();
     adminCaller = appRouter.createCaller(ctx);
 
-    // Create a test brand
+    // Create a test brand with unique slug
     const brand = await adminCaller.brands.create({
       categoryId: 1,
-      name: 'Test Brand Original',
-      slug: 'test-brand-original',
+      name: `Test Brand Original ${timestamp}`,
+      slug: `test-brand-original-${timestamp}`,
       description: 'Test brand description',
       isActive: true,
       isFeatured: false,
@@ -97,5 +98,42 @@ describe('Brand Management Tests', () => {
     expect(updatedBrand).toBeDefined();
     expect(updatedBrand.name).toBe(newName);
     expect(updatedBrand.logoUrl).toBe(newLogoUrl);
+  });
+
+  it('should update brand category successfully', async () => {
+    const newCategoryId = 2; // Change from Games (1) to Vouchers (2)
+    
+    await adminCaller.brands.update({
+      id: testBrandId,
+      categoryId: newCategoryId,
+    });
+
+    const brands = await adminCaller.brands.list();
+    const updatedBrand = brands.find((b: any) => b.id === testBrandId);
+    
+    expect(updatedBrand).toBeDefined();
+    expect(updatedBrand.categoryId).toBe(newCategoryId);
+  });
+
+  it('should delete brand successfully', async () => {
+    // Create a brand specifically for deletion test
+    const deleteTimestamp = Date.now();
+    const brandToDelete = await adminCaller.brands.create({
+      categoryId: 1,
+      name: `Brand To Delete ${deleteTimestamp}`,
+      slug: `brand-to-delete-${deleteTimestamp}`,
+      description: 'This brand will be deleted',
+      isActive: true,
+      isFeatured: false,
+    });
+
+    // Delete the brand
+    await adminCaller.brands.delete({ id: brandToDelete.id });
+
+    // Verify it's deleted
+    const brands = await adminCaller.brands.list();
+    const deletedBrand = brands.find((b: any) => b.id === brandToDelete.id);
+    
+    expect(deletedBrand).toBeUndefined();
   });
 });
