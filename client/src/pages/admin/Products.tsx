@@ -1,9 +1,10 @@
 import { useAuth } from "@/_core/hooks/useAuth";
 import DashboardLayout from "@/components/DashboardLayout";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { trpc } from "@/lib/trpc";
-import { Loader2, Trash2, AlertTriangle } from "lucide-react";
+import { ArrowLeft, Package, Trash2 } from "lucide-react";
+import { useState } from "react";
 import { toast } from "sonner";
 import {
   AlertDialog,
@@ -14,14 +15,55 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 
 export default function AdminProducts() {
   const { user, loading } = useAuth();
-  const { data: products, isLoading, refetch } = trpc.products.list.useQuery();
+  const [selectedBrandId, setSelectedBrandId] = useState<number | null>(null);
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const [deleteAllDialogOpen, setDeleteAllDialogOpen] = useState(false);
+  const [productToDelete, setProductToDelete] = useState<number | null>(null);
+
+  const brandsQuery = trpc.brands.list.useQuery();
+  const productsQuery = trpc.products.list.useQuery(
+    selectedBrandId !== null ? { brandId: selectedBrandId } : undefined,
+    { enabled: selectedBrandId !== null }
+  );
+  const allProductsQuery = trpc.products.list.useQuery();
   const deleteProductMutation = trpc.products.delete.useMutation();
-  const deleteAllMutation = trpc.products.deleteAll.useMutation();
+  const deleteAllProductsMutation = trpc.products.deleteAll.useMutation();
+
+  const handleDeleteProduct = async () => {
+    if (!productToDelete) return;
+    
+    try {
+      await deleteProductMutation.mutateAsync({ id: productToDelete });
+      toast.success("Product deleted successfully");
+      productsQuery.refetch();
+      setDeleteDialogOpen(false);
+      setProductToDelete(null);
+    } catch (error) {
+      toast.error("Failed to delete product");
+    }
+  };
+
+  const handleDeleteAllProducts = async () => {
+    try {
+      await deleteAllProductsMutation.mutateAsync();
+      toast.success("All products deleted successfully");
+      productsQuery.refetch();
+      brandsQuery.refetch();
+      setDeleteAllDialogOpen(false);
+      setSelectedBrandId(null);
+    } catch (error) {
+      toast.error("Failed to delete all products");
+    }
+  };
+
+  const openDeleteDialog = (productId: number) => {
+    setProductToDelete(productId);
+    setDeleteDialogOpen(true);
+  };
 
   if (loading) return null;
   if (!user || user.role !== 'admin') {
@@ -29,158 +71,174 @@ export default function AdminProducts() {
     return null;
   }
 
-  const handleDeleteProduct = async (id: number, name: string) => {
-    try {
-      toast.loading(`Deleting ${name}...`);
-      await deleteProductMutation.mutateAsync({ id });
-      toast.dismiss();
-      toast.success("Product deleted successfully");
-      refetch();
-    } catch (error: any) {
-      toast.dismiss();
-      toast.error(error.message || "Failed to delete product");
-    }
-  };
-
-  const handleDeleteAll = async () => {
-    try {
-      toast.loading("Deleting all products...");
-      await deleteAllMutation.mutateAsync();
-      toast.dismiss();
-      toast.success("All products deleted successfully");
-      refetch();
-    } catch (error: any) {
-      toast.dismiss();
-      toast.error(error.message || "Failed to delete all products");
-    }
-  };
+  const selectedBrand = brandsQuery.data?.find(b => b.id === selectedBrandId);
 
   return (
     <DashboardLayout>
       <div className="space-y-6">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-foreground">Products</h1>
-            <p className="text-muted-foreground">Manage your product catalog</p>
+            <h1 className="text-3xl font-bold">
+              {selectedBrand ? selectedBrand.name : 'Products'}
+            </h1>
+            <p className="text-muted-foreground">
+              {selectedBrand ? 'Manage product denominations' : 'Manage your product brands'}
+            </p>
           </div>
-          
-          <AlertDialog>
-            <AlertDialogTrigger asChild>
-              <Button 
-                variant="destructive"
-                disabled={!products || products.length === 0 || deleteAllMutation.isPending}
-              >
-                {deleteAllMutation.isPending ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Deleting...
-                  </>
-                ) : (
-                  <>
-                    <Trash2 className="mr-2 h-4 w-4" />
-                    Delete All Products
-                  </>
-                )}
-              </Button>
-            </AlertDialogTrigger>
-            <AlertDialogContent>
-              <AlertDialogHeader>
-                <AlertDialogTitle className="flex items-center gap-2">
-                  <AlertTriangle className="h-5 w-5 text-destructive" />
-                  Are you absolutely sure?
-                </AlertDialogTitle>
-                <AlertDialogDescription>
-                  This will permanently delete all {products?.length || 0} products from your database. 
-                  This action cannot be undone. You can re-sync products from Digiflazz later.
-                </AlertDialogDescription>
-              </AlertDialogHeader>
-              <AlertDialogFooter>
-                <AlertDialogCancel>Cancel</AlertDialogCancel>
-                <AlertDialogAction onClick={handleDeleteAll} className="bg-destructive hover:bg-destructive/90">
-                  Delete All
-                </AlertDialogAction>
-              </AlertDialogFooter>
-            </AlertDialogContent>
-          </AlertDialog>
+          {selectedBrand && (
+            <Button
+              variant="outline"
+              onClick={() => setSelectedBrandId(null)}
+            >
+              <ArrowLeft className="mr-2 h-4 w-4" />
+              Back to Brands
+            </Button>
+          )}
         </div>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>All Products</CardTitle>
-            <CardDescription>
-              {products ? `${products.length} products in catalog` : 'Loading...'}
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            {isLoading ? (
-              <div className="flex items-center justify-center py-8">
-                <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
-              </div>
-            ) : products && products.length > 0 ? (
-              <div className="space-y-2">
-                {products.map((product) => (
-                  <div 
-                    key={product.id} 
-                    className="flex items-center justify-between p-3 bg-secondary rounded-lg hover:bg-secondary/80 transition-colors"
+        {!selectedBrand ? (
+          // Brands List View
+          <div className="space-y-4">
+            <div className="flex justify-between items-center">
+              <p className="text-sm text-muted-foreground">
+                Click on a brand to view and manage its products
+              </p>
+              <Button
+                variant="destructive"
+                onClick={() => setDeleteAllDialogOpen(true)}
+                disabled={!brandsQuery.data || brandsQuery.data.length === 0}
+              >
+                <Trash2 className="mr-2 h-4 w-4" />
+                Delete All Products
+              </Button>
+            </div>
+
+            {brandsQuery.isLoading ? (
+              <div className="text-center py-8">Loading brands...</div>
+            ) : brandsQuery.data && brandsQuery.data.length > 0 ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {brandsQuery.data.map((brand) => (
+                  <Card
+                    key={brand.id}
+                    className="cursor-pointer hover:border-primary transition-colors"
+                    onClick={() => setSelectedBrandId(brand.id)}
                   >
-                    <div className="flex-1 min-w-0">
-                      <p className="font-semibold text-foreground truncate">{product.name}</p>
-                      <div className="flex items-center gap-4 mt-1">
-                        <p className="text-sm text-muted-foreground">
-                          SKU: {product.digiflazzSku || '-'}
-                        </p>
-                        <p className="text-sm font-semibold text-primary">
-                          Rp {Number(product.sellingPrice).toLocaleString('id-ID')}
-                        </p>
-                        <p className="text-xs text-muted-foreground">
-                          Stock: {product.stock ?? 0}
-                        </p>
+                    <CardHeader>
+                      <div className="flex items-center gap-3">
+                        {brand.logoUrl ? (
+                          <img
+                            src={brand.logoUrl}
+                            alt={brand.name}
+                            className="w-12 h-12 object-contain rounded"
+                          />
+                        ) : (
+                          <div className="w-12 h-12 bg-muted rounded flex items-center justify-center">
+                            <Package className="h-6 w-6 text-muted-foreground" />
+                          </div>
+                        )}
+                        <div>
+                          <CardTitle className="text-lg">{brand.name}</CardTitle>
+                          <CardDescription>
+                            {allProductsQuery.data?.filter(p => p.brandId === brand.id).length || 0} products
+                          </CardDescription>
+                        </div>
                       </div>
-                    </div>
-                    
-                    <AlertDialog>
-                      <AlertDialogTrigger asChild>
-                        <Button 
-                          variant="ghost" 
-                          size="sm"
-                          disabled={deleteProductMutation.isPending}
-                        >
-                          <Trash2 className="h-4 w-4 text-destructive" />
-                        </Button>
-                      </AlertDialogTrigger>
-                      <AlertDialogContent>
-                        <AlertDialogHeader>
-                          <AlertDialogTitle>Delete Product</AlertDialogTitle>
-                          <AlertDialogDescription>
-                            Are you sure you want to delete "{product.name}"? 
-                            This action cannot be undone, but you can re-sync it from Digiflazz.
-                          </AlertDialogDescription>
-                        </AlertDialogHeader>
-                        <AlertDialogFooter>
-                          <AlertDialogCancel>Cancel</AlertDialogCancel>
-                          <AlertDialogAction 
-                            onClick={() => handleDeleteProduct(product.id, product.name)}
-                            className="bg-destructive hover:bg-destructive/90"
-                          >
-                            Delete
-                          </AlertDialogAction>
-                        </AlertDialogFooter>
-                      </AlertDialogContent>
-                    </AlertDialog>
-                  </div>
+                    </CardHeader>
+                  </Card>
                 ))}
               </div>
             ) : (
-              <div className="text-center py-12">
-                <p className="text-muted-foreground mb-4">No products found</p>
-                <p className="text-sm text-muted-foreground">
-                  Go to Sync page to import products from Digiflazz
-                </p>
-              </div>
+              <Card>
+                <CardContent className="py-8 text-center">
+                  <Package className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+                  <p className="text-muted-foreground">No brands found</p>
+                  <p className="text-sm text-muted-foreground mt-2">
+                    Sync products from Digiflazz to get started
+                  </p>
+                </CardContent>
+              </Card>
             )}
-          </CardContent>
-        </Card>
+          </div>
+        ) : (
+          // Products List View for Selected Brand
+          <div className="space-y-4">
+            {productsQuery.isLoading ? (
+              <div className="text-center py-8">Loading products...</div>
+            ) : productsQuery.data && productsQuery.data.length > 0 ? (
+              <div className="grid gap-4">
+                {productsQuery.data.map((product) => (
+                  <Card key={product.id}>
+                    <CardContent className="py-4">
+                      <div className="flex items-center justify-between">
+                        <div className="flex-1">
+                          <h3 className="font-semibold">{product.name}</h3>
+                          <div className="flex gap-4 mt-2 text-sm text-muted-foreground">
+                            <span>Price: Rp {Number(product.sellingPrice).toLocaleString('id-ID')}</span>
+                            {product.stock !== null && (
+                              <span>Stock: {product.stock}</span>
+                            )}
+                            <span className="font-mono text-xs">{product.digiflazzSku}</span>
+                          </div>
+                        </div>
+                        <Button
+                          variant="destructive"
+                          size="sm"
+                          onClick={() => openDeleteDialog(product.id)}
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            ) : (
+              <Card>
+                <CardContent className="py-8 text-center">
+                  <Package className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+                  <p className="text-muted-foreground">No products found for this brand</p>
+                </CardContent>
+              </Card>
+            )}
+          </div>
+        )}
       </div>
+
+      {/* Delete Product Dialog */}
+      <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete Product</AlertDialogTitle>
+            <AlertDialogDescription>
+              Are you sure you want to delete this product? This action cannot be undone.
+              You can re-sync from Digiflazz to restore it.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={handleDeleteProduct}>Delete</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      {/* Delete All Products Dialog */}
+      <AlertDialog open={deleteAllDialogOpen} onOpenChange={setDeleteAllDialogOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete All Products</AlertDialogTitle>
+            <AlertDialogDescription>
+              Are you sure you want to delete ALL products? This will remove all products from all brands.
+              This action cannot be undone, but you can re-sync from Digiflazz to restore them.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={handleDeleteAllProducts} className="bg-destructive">
+              Delete All
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </DashboardLayout>
   );
 }

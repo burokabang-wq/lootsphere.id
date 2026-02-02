@@ -165,3 +165,9 @@
 - [x] Organize General settings (store, WhatsApp, markup)
 - [x] Group Callbacks in separate tab
 - [x] Add Server Info tab
+
+## Phase 11 - Admin Products Page Reorganization
+- [x] Show brands list first in Products page
+- [x] Add product count for each brand
+- [x] Show denominations when brand is clicked
+- [x] Add back button to return to brands list
