@@ -199,6 +199,7 @@ export const appRouter = router({
         gameUserId: z.string().optional(),
         gameZoneId: z.string().optional(),
         notes: z.string().optional(),
+        paymentMethod: z.string().optional(),
       }))
       .mutation(async ({ input, ctx }) => {
         const product = await db.getProductById(input.productId);
@@ -220,6 +221,7 @@ export const appRouter = router({
           quantity: 1,
           unitPrice: product.sellingPrice,
           totalAmount: product.sellingPrice,
+          paymentMethod: input.paymentMethod,
           gameUserId: input.gameUserId,
           gameZoneId: input.gameZoneId,
           notes: input.notes,

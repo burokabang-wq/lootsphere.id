@@ -229,3 +229,10 @@
 - [x] Update Tokopay client interface to support items
 - [x] Test payment flow with items parameter
 - [x] Verify Tokopay API integration
+
+## Phase 21 - Payment Method Selection UI
+- [x] Create payment method selection component with radio buttons
+- [x] Add payment method icons and descriptions
+- [x] Update product page to include payment method selector
+- [x] Store selected payment method in order
+- [x] Test checkout with different payment methods (BCA, BRI, Mandiri, QRIS, OVO, GoPay, Dana)
