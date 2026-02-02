@@ -79,10 +79,14 @@ export class DigiflazzClient {
 
   async checkBalance(): Promise<number> {
     try {
+      // Formula: md5(username + apiKey + "depo")
+      const signString = this.username + this.apiKey + 'depo';
+      const sign = crypto.createHash('md5').update(signString).digest('hex');
+      
       const data = {
         cmd: 'deposit',
         username: this.username,
-        sign: this.generateSign({ cmd: 'deposit', username: this.username }),
+        sign,
       };
 
       const response = await axios.post(`${this.baseUrl}/cek-saldo`, data, {
@@ -92,8 +96,8 @@ export class DigiflazzClient {
       });
 
       return response.data.data?.deposit || 0;
-    } catch (error) {
-      console.error('[Digiflazz] Error checking balance:', error);
+    } catch (error: any) {
+      console.error('[Digiflazz] Error checking balance:', error.message);
       throw error;
     }
   }

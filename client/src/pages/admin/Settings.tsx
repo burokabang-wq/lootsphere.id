@@ -118,6 +118,8 @@ export default function AdminSettings() {
       if (result.data) {
         setDigiflazzBalance(result.data.balance);
         toast.success(`Balance: ${result.data.formatted}`);
+      } else if (result.error) {
+        toast.error(result.error.message || "Failed to check balance");
       }
     } catch (error: any) {
       toast.error(error.message || "Failed to check balance");
