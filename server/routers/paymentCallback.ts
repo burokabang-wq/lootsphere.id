@@ -4,6 +4,7 @@ import { TRPCError } from "@trpc/server";
 import * as db from "../db";
 import { createDigiflazzClient } from "../integrations/digiflazz";
 import { sendDiscordNotification, createOrderNotificationEmbed, createPaymentSuccessEmbed, createOrderCompletedEmbed } from "../integrations/discord";
+import { sendEmail, generateOrderConfirmationEmail, generatePaymentConfirmedEmail, generateOrderCompletedEmail } from "../integrations/email";
 
 export const paymentCallbackRouter = router({
   /**
@@ -62,6 +63,21 @@ export const paymentCallbackRouter = router({
             customerName: order.customerName || 'Unknown',
           });
           await sendDiscordNotification(discordWebhookSetting.value, { embeds: [embed] });
+        }
+
+        // Send email notification for payment confirmed
+        if (order.customerEmail) {
+          const emailHtml = generatePaymentConfirmedEmail({
+            orderNumber: order.orderNumber,
+            customerName: order.customerName || 'Customer',
+            productName: order.productName,
+            amount: parseFloat(order.totalAmount),
+          });
+          await sendEmail({
+            to: order.customerEmail,
+            subject: `Payment Confirmed - Order ${order.orderNumber}`,
+            html: emailHtml,
+          });
         }
 
         // Process top-up via Digiflazz
@@ -168,6 +184,21 @@ async function processTopUp(orderId: number) {
           digiflazzSn: result.data.sn,
         });
         await sendDiscordNotification(discordWebhookSetting.value, { embeds: [embed] });
+      }
+
+      // Send email notification for order completed
+      if (order.customerEmail) {
+        const emailHtml = generateOrderCompletedEmail({
+          orderNumber: order.orderNumber,
+          customerName: order.customerName || 'Customer',
+          productName: order.productName,
+          serialNumber: result.data.sn,
+        });
+        await sendEmail({
+          to: order.customerEmail,
+          subject: `Order Completed - ${order.orderNumber}`,
+          html: emailHtml,
+        });
       }
       
       // Create transaction record

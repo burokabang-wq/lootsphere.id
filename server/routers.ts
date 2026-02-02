@@ -10,6 +10,7 @@ import { digiflazzRouter } from "./routers/digiflazz";
 import { paymentCallbackRouter } from "./routers/paymentCallback";
 import { generateOrderId } from "./utils/orderIdGenerator";
 import { sendDiscordNotification } from "./integrations/discord";
+import { sendEmail, generateOrderConfirmationEmail } from "./integrations/email";
 
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
   if (ctx.user.role !== 'admin') {
@@ -221,6 +222,21 @@ export const appRouter = router({
           gameZoneId: input.gameZoneId,
           notes: input.notes,
         });
+        
+        // Send order confirmation email
+        if (input.customerEmail) {
+          const emailHtml = generateOrderConfirmationEmail({
+            orderNumber,
+            customerName: input.customerName,
+            productName: product.name,
+            amount: parseFloat(product.sellingPrice),
+          });
+          await sendEmail({
+            to: input.customerEmail,
+            subject: `Order Confirmation - ${orderNumber}`,
+            html: emailHtml,
+          }).catch(err => console.error('Failed to send order confirmation email:', err));
+        }
         
         return order;
       }),

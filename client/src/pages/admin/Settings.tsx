@@ -29,6 +29,11 @@ export default function AdminSettings() {
   const [popupBannerTitle, setPopupBannerTitle] = useState("");
   const [popupBannerDescription, setPopupBannerDescription] = useState("");
   const [popupBannerImage, setPopupBannerImage] = useState("");
+  const [smtpHost, setSmtpHost] = useState("");
+  const [smtpPort, setSmtpPort] = useState("");
+  const [smtpUser, setSmtpUser] = useState("");
+  const [smtpPassword, setSmtpPassword] = useState("");
+  const [smtpFrom, setSmtpFrom] = useState("");
 
   const settingsQuery = trpc.settings.getAll.useQuery();
   const updateSettingMutation = trpc.settings.update.useMutation();
@@ -55,6 +60,11 @@ export default function AdminSettings() {
       setPopupBannerTitle(settings.find(s => s.key === 'popup_banner_title')?.value || '');
       setPopupBannerDescription(settings.find(s => s.key === 'popup_banner_description')?.value || '');
       setPopupBannerImage(settings.find(s => s.key === 'popup_banner_image')?.value || '');
+      setSmtpHost(settings.find(s => s.key === 'smtp_host')?.value || '');
+      setSmtpPort(settings.find(s => s.key === 'smtp_port')?.value || '587');
+      setSmtpUser(settings.find(s => s.key === 'smtp_user')?.value || '');
+      setSmtpPassword(settings.find(s => s.key === 'smtp_password')?.value || '');
+      setSmtpFrom(settings.find(s => s.key === 'smtp_from')?.value || '');
     }
   }, [settingsQuery.data]);
 
@@ -129,10 +139,11 @@ export default function AdminSettings() {
         </div>
 
         <Tabs defaultValue="general" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-4">
+          <TabsList className="grid w-full grid-cols-5">
             <TabsTrigger value="general">General</TabsTrigger>
             <TabsTrigger value="secrets">Secret Keys</TabsTrigger>
             <TabsTrigger value="callbacks">Callbacks</TabsTrigger>
+            <TabsTrigger value="email">Email (SMTP)</TabsTrigger>
             <TabsTrigger value="server">Server Info</TabsTrigger>
           </TabsList>
 
@@ -432,6 +443,108 @@ export default function AdminSettings() {
                   <p className="text-sm text-muted-foreground mt-2">
                     Set this URL in your Tokopay dashboard to receive payment notifications
                   </p>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Email (SMTP) Tab */}
+          <TabsContent value="email" className="space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle>SMTP Configuration</CardTitle>
+                <CardDescription>Configure email server settings for order notifications</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div>
+                  <Label htmlFor="smtp_host">SMTP Host</Label>
+                  <Input
+                    id="smtp_host"
+                    value={smtpHost}
+                    onChange={(e) => setSmtpHost(e.target.value)}
+                    placeholder="smtp.gmail.com"
+                  />
+                  <p className="text-sm text-muted-foreground mt-1">
+                    Your email provider's SMTP server address
+                  </p>
+                </div>
+
+                <div>
+                  <Label htmlFor="smtp_port">SMTP Port</Label>
+                  <Input
+                    id="smtp_port"
+                    value={smtpPort}
+                    onChange={(e) => setSmtpPort(e.target.value)}
+                    placeholder="587"
+                    type="number"
+                  />
+                  <p className="text-sm text-muted-foreground mt-1">
+                    Usually 587 (TLS) or 465 (SSL)
+                  </p>
+                </div>
+
+                <div>
+                  <Label htmlFor="smtp_user">SMTP Username</Label>
+                  <Input
+                    id="smtp_user"
+                    value={smtpUser}
+                    onChange={(e) => setSmtpUser(e.target.value)}
+                    placeholder="your-email@gmail.com"
+                  />
+                  <p className="text-sm text-muted-foreground mt-1">
+                    Your email address or SMTP username
+                  </p>
+                </div>
+
+                <div>
+                  <Label htmlFor="smtp_password">SMTP Password</Label>
+                  <Input
+                    id="smtp_password"
+                    type="password"
+                    value={smtpPassword}
+                    onChange={(e) => setSmtpPassword(e.target.value)}
+                    placeholder="••••••••"
+                  />
+                  <p className="text-sm text-muted-foreground mt-1">
+                    Your email password or app-specific password
+                  </p>
+                </div>
+
+                <div>
+                  <Label htmlFor="smtp_from">From Email (Optional)</Label>
+                  <Input
+                    id="smtp_from"
+                    value={smtpFrom}
+                    onChange={(e) => setSmtpFrom(e.target.value)}
+                    placeholder="noreply@lootsphere.id"
+                  />
+                  <p className="text-sm text-muted-foreground mt-1">
+                    Email address shown as sender (defaults to SMTP username)
+                  </p>
+                </div>
+
+                <Button onClick={async () => {
+                  await handleSaveSetting('smtp_host', smtpHost);
+                  await handleSaveSetting('smtp_port', smtpPort);
+                  await handleSaveSetting('smtp_user', smtpUser);
+                  await handleSaveSetting('smtp_password', smtpPassword);
+                  await handleSaveSetting('smtp_from', smtpFrom);
+                }}>
+                  Save SMTP Configuration
+                </Button>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>Email Notifications</CardTitle>
+                <CardDescription>Automatic emails sent to customers</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-2">
+                  <p className="text-sm">✅ Order Confirmation - Sent when order is created</p>
+                  <p className="text-sm">✅ Payment Confirmed - Sent when payment is received</p>
+                  <p className="text-sm">✅ Order Completed - Sent with voucher code/serial number</p>
                 </div>
               </CardContent>
             </Card>

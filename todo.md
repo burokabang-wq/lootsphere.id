@@ -184,3 +184,11 @@
 - [x] Create banner carousel component for homepage
 - [x] Replace hero section with banner carousel
 - [x] Remove "Lihat Produk" and "Cek Transaksi" buttons from hero
+
+## Phase 14 - Email Notification System
+- [x] Install Nodemailer package
+- [x] Create email service integration module
+- [x] Add SMTP configuration in admin Settings
+- [x] Create email templates (order confirmation, payment, delivery)
+- [x] Integrate email notifications with order flow
+- [x] Test email sending functionality
