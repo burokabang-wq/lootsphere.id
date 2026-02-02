@@ -3,8 +3,18 @@ import { useEffect, useRef } from "react";
 
 export default function Footer() {
   const paymentMethods = [
-    "Alfamart", "Indomaret", "Mandiri", "BCA", "BNI", "BRI",
-    "Permata", "QRIS", "OVO", "GoPay", "Dana", "ShopeePay"
+    { name: "Alfamart", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Alfamart_logo.svg/512px-Alfamart_logo.svg.png" },
+    { name: "Indomaret", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Logo_Indomaret.png/512px-Logo_Indomaret.png" },
+    { name: "Mandiri", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Bank_Mandiri_logo_2016.svg/512px-Bank_Mandiri_logo_2016.svg.png" },
+    { name: "BCA", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Bank_Central_Asia.svg/512px-Bank_Central_Asia.svg.png" },
+    { name: "BNI", logo: "https://upload.wikimedia.org/wikipedia/id/thumb/5/55/BNI_logo.svg/512px-BNI_logo.svg.png" },
+    { name: "BRI", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/BRI_2020.svg/512px-BRI_2020.svg.png" },
+    { name: "Permata", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/PermataBank_logo.svg/512px-PermataBank_logo.svg.png" },
+    { name: "QRIS", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/QRIS_logo.svg/512px-QRIS_logo.svg.png" },
+    { name: "OVO", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Logo_ovo_purple.svg/512px-Logo_ovo_purple.svg.png" },
+    { name: "GoPay", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Gopay_logo.svg/512px-Gopay_logo.svg.png" },
+    { name: "Dana", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Logo_dana_blue.svg/512px-Logo_dana_blue.svg.png" },
+    { name: "ShopeePay", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Shopee.svg/512px-Shopee.svg.png" }
   ];
 
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -15,7 +25,7 @@ export default function Footer() {
 
     let scrollAmount = 0;
     const scrollSpeed = 1; // pixels per frame
-    const itemWidth = 120; // approximate width of each payment method item
+    const itemWidth = 140; // approximate width of each payment method item
 
     const scroll = () => {
       scrollAmount += scrollSpeed;
@@ -44,17 +54,22 @@ export default function Footer() {
           <div className="relative overflow-hidden">
             <div
               ref={scrollRef}
-              className="flex gap-4 overflow-x-hidden"
+              className="flex gap-4 overflow-x-hidden items-center"
               style={{ scrollBehavior: 'auto' }}
             >
               {/* Duplicate items for infinite loop effect */}
               {[...paymentMethods, ...paymentMethods, ...paymentMethods].map((method, index) => (
                 <div
-                  key={`${method}-${index}`}
-                  className="flex-shrink-0 px-6 py-3 bg-secondary rounded-lg text-sm text-foreground border border-border font-medium whitespace-nowrap"
-                  style={{ minWidth: '120px' }}
+                  key={`${method.name}-${index}`}
+                  className="flex-shrink-0 px-4 py-3 bg-white rounded-lg border border-border flex items-center justify-center"
+                  style={{ minWidth: '140px', height: '60px' }}
                 >
-                  {method}
+                  <img
+                    src={method.logo}
+                    alt={method.name}
+                    className="max-w-full max-h-full object-contain"
+                    loading="lazy"
+                  />
                 </div>
               ))}
             </div>

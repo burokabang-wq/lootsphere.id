@@ -361,3 +361,9 @@
 - [x] Implement auto-sliding carousel with infinite loop
 - [x] Add smooth animation and transitions
 - [x] Test carousel performance and responsiveness
+
+## Phase 40 - Replace Text with Payment Logo Images
+- [x] Search for payment method logo images (Alfamart, Indomaret, QRIS, Banks, E-wallets)
+- [x] Update Footer carousel to use logo images instead of text
+- [x] Ensure logos are properly sized and styled
+- [x] Test carousel with logo images
