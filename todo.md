@@ -293,3 +293,9 @@
 - [x] Update RecentTransactions component to show brand/game name
 - [x] Format display as "Brand Name - Product Denomination"
 - [x] Test with different products
+
+## Phase 31 - Product Price Sorting with Markup
+- [x] Update getAllProducts query to sort by price ascending
+- [x] Verify markup percentage from admin settings is applied correctly
+- [x] Test product display order on frontend (cheapest to most expensive)
+- [x] Verify auto-sync applies markup to new products

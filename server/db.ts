@@ -1,4 +1,4 @@
-import { eq, desc, and, like, sql, getTableColumns } from "drizzle-orm";
+import { eq, desc, asc, and, like, sql, getTableColumns } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import { 
   InsertUser, users, 
@@ -191,7 +191,7 @@ export async function getAllProducts(filters?: { brandId?: number; search?: stri
     conditions.push(like(products.name, `%${filters.search}%`));
   }
   
-  return db.select().from(products).where(and(...conditions)).orderBy(products.displayOrder, desc(products.createdAt));
+  return db.select().from(products).where(and(...conditions)).orderBy(asc(products.sellingPrice), desc(products.createdAt));
 }
 
 export async function getProductBySlug(slug: string): Promise<Product | undefined> {
