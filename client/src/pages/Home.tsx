@@ -5,6 +5,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import PopupBanner from "@/components/PopupBanner";
 import { ChatWidget } from "@/components/ChatWidget";
 import { BannerCarousel } from "@/components/BannerCarousel";
+
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
@@ -29,6 +30,8 @@ export default function Home() {
             <BannerCarousel />
           </div>
         </section>
+
+
 
         {/* Categories Quick Access */}
         <section className="py-12 bg-card/50">

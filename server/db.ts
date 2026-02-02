@@ -292,7 +292,16 @@ export async function updateOrder(id: number, updates: Partial<InsertOrder>): Pr
 export async function getAllOrders(limit = 100): Promise<Order[]> {
   const db = await getDb();
   if (!db) return [];
-  return db.select().from(orders).orderBy(desc(orders.createdAt)).limit(limit);
+  return await db.select().from(orders).orderBy(desc(orders.createdAt)).limit(limit);
+}
+
+export async function getRecentCompletedOrders(limit = 10): Promise<Order[]> {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(orders)
+    .where(eq(orders.status, 'completed'))
+    .orderBy(desc(orders.createdAt))
+    .limit(limit);
 }
 
 export async function getOrderStats(): Promise<{ totalOrders: number; totalSales: string; completedOrders: number }> {

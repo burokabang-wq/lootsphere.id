@@ -281,3 +281,10 @@
 - [x] Store logo URL in settings table
 - [x] Update homepage header to use custom logo
 - [x] Test logo customization with different image URLs
+
+## Phase 29 - Recent Successful Transactions Display
+- [x] Create backend endpoint to fetch last 10 completed orders
+- [x] Add function to censor middle part of order number for privacy
+- [x] Move recent transactions section to Cek Transaksi page (not homepage)
+- [x] Display transaction details (date, product, denomination, censored order number)
+- [x] Test with real order data on Cek Transaksi page

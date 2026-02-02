@@ -272,6 +272,12 @@ export const appRouter = router({
         return await db.getAllOrders(input?.limit);
       }),
     
+    recentCompleted: publicProcedure
+      .input(z.object({ limit: z.number().default(10) }).optional())
+      .query(async ({ input }) => {
+        return await db.getRecentCompletedOrders(input?.limit || 10);
+      }),
+    
     stats: adminProcedure.query(async () => {
       return await db.getOrderStats();
     }),

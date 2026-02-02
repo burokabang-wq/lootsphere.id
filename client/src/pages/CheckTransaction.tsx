@@ -8,6 +8,7 @@ import { trpc } from "@/lib/trpc";
 import { useState } from "react";
 import { Search, Package, Clock, CheckCircle, XCircle, Loader2 } from "lucide-react";
 import { toast } from "sonner";
+import { RecentTransactions } from "@/components/RecentTransactions";
 
 export default function CheckTransaction() {
   const [orderNumber, setOrderNumber] = useState("");
@@ -251,6 +252,11 @@ export default function CheckTransaction() {
               )}
             </>
           )}
+
+          {/* Recent Successful Transactions */}
+          <div className="mt-12">
+            <RecentTransactions />
+          </div>
         </div>
       </main>
       
