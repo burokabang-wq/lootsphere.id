@@ -3,6 +3,7 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import PopupBanner from "@/components/PopupBanner";
+import { ChatWidget } from "@/components/ChatWidget";
 import { BannerCarousel } from "@/components/BannerCarousel";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -19,6 +20,7 @@ export default function Home() {
       <Navigation />
       <WhatsAppButton />
       <PopupBanner />
+      <ChatWidget />
 
       <main className="flex-1">
         {/* Banner Carousel */}

@@ -18,6 +18,7 @@ import AdminSettings from "./pages/admin/Settings";
 import AdminBrands from "./pages/admin/Brands";
 import AdminSync from "./pages/admin/Sync";
 import AdminBanners from "./pages/admin/Banners";
+import AdminChat from "./pages/admin/Chat";
 
 function Router() {
   return (
@@ -39,6 +40,7 @@ function Router() {
       <Route path="/admin/settings" component={AdminSettings} />
       <Route path="/admin/brands" component={AdminBrands} />
       <Route path="/admin/banners" component={AdminBanners} />
+      <Route path="/admin/chat" component={AdminChat} />
       
       <Route path={"/404"} component={NotFound} />
       <Route component={NotFound} />

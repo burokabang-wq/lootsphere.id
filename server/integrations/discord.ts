@@ -129,6 +129,34 @@ export function createPaymentSuccessEmbed(order: {
   };
 }
 
+export function createNewChatEmbed(chat: {
+  sessionId: string;
+  customerName: string;
+  timestamp: string;
+}): DiscordEmbed {
+  return {
+    title: '💬 New Chat Session',
+    description: `A new customer has started a chat session`,
+    color: 0x9b59b6, // Purple color
+    fields: [
+      {
+        name: '🆔 Session ID',
+        value: chat.sessionId,
+        inline: false,
+      },
+      {
+        name: '👤 Customer',
+        value: chat.customerName,
+        inline: true,
+      },
+    ],
+    footer: {
+      text: 'Lootsphere ID - Live Chat',
+    },
+    timestamp: chat.timestamp,
+  };
+}
+
 export function createOrderCompletedEmbed(order: {
   orderNumber: string;
   productName: string;
