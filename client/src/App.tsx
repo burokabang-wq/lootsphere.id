@@ -24,6 +24,8 @@ import AdminBrands from "./pages/admin/Brands";
 import AdminSync from "./pages/admin/Sync";
 import AdminBanners from "./pages/admin/Banners";
 import AdminChat from "./pages/admin/Chat";
+import AdminLogin from "./pages/admin/Login";
+import AdminRoute from "./components/AdminRoute";
 
 function Router() {
   return (
@@ -42,15 +44,34 @@ function Router() {
       <Route path={"/contact"} component={Contact} />
       <Route path={"/faq"} component={FAQ} />
       
-      {/* Admin routes */}
-      <Route path={"/admin"} component={AdminDashboard} />
-      <Route path={"/admin/products"} component={AdminProducts} />
-      <Route path={"/admin/orders"} component={AdminOrders} />
-      <Route path={'/admin/sync'} component={AdminSync} />
-      <Route path="/admin/settings" component={AdminSettings} />
-      <Route path="/admin/brands" component={AdminBrands} />
-      <Route path="/admin/banners" component={AdminBanners} />
-      <Route path="/admin/chat" component={AdminChat} />
+      {/* Admin login */}
+      <Route path={"/admin/login"} component={AdminLogin} />
+      
+      {/* Protected admin routes */}
+      <Route path={"/admin"}>
+        <AdminRoute><AdminDashboard /></AdminRoute>
+      </Route>
+      <Route path={"/admin/products"}>
+        <AdminRoute><AdminProducts /></AdminRoute>
+      </Route>
+      <Route path={"/admin/orders"}>
+        <AdminRoute><AdminOrders /></AdminRoute>
+      </Route>
+      <Route path={'/admin/sync'}>
+        <AdminRoute><AdminSync /></AdminRoute>
+      </Route>
+      <Route path="/admin/settings">
+        <AdminRoute><AdminSettings /></AdminRoute>
+      </Route>
+      <Route path="/admin/brands">
+        <AdminRoute><AdminBrands /></AdminRoute>
+      </Route>
+      <Route path="/admin/banners">
+        <AdminRoute><AdminBanners /></AdminRoute>
+      </Route>
+      <Route path="/admin/chat">
+        <AdminRoute><AdminChat /></AdminRoute>
+      </Route>
       
       <Route path={"/404"} component={NotFound} />
       <Route component={NotFound} />
