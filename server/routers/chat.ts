@@ -49,10 +49,15 @@ export const chatRouter = router({
       try {
         const discordWebhook = await db_module.getSetting("discord_webhook_url");
         if (discordWebhook?.value) {
+          // Get website URL from settings or use default
+          const websiteUrlSetting = await db_module.getSetting("website_url");
+          const websiteUrl = websiteUrlSetting?.value || process.env.VITE_APP_URL || "";
+          
           const embed = createNewChatEmbed({
             sessionId,
             customerName: input.customerName || "Anonymous",
             timestamp: new Date().toISOString(),
+            websiteUrl,
           });
           await sendDiscordNotification(discordWebhook.value, { embeds: [embed] });
         }

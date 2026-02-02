@@ -133,10 +133,15 @@ export function createNewChatEmbed(chat: {
   sessionId: string;
   customerName: string;
   timestamp: string;
+  websiteUrl?: string;
 }): DiscordEmbed {
+  const adminChatUrl = chat.websiteUrl 
+    ? `${chat.websiteUrl}/admin/chat?session=${encodeURIComponent(chat.sessionId)}`
+    : 'https://your-website.com/admin/chat';
+
   return {
     title: '💬 New Chat Session',
-    description: `A new customer has started a chat session`,
+    description: `A new customer has started a chat session\n\n**[🔗 Click here to respond](${adminChatUrl})**`,
     color: 0x9b59b6, // Purple color
     fields: [
       {

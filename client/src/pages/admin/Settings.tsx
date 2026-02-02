@@ -38,6 +38,7 @@ export default function AdminSettings() {
   const [emailOrderConfirmation, setEmailOrderConfirmation] = useState(true);
   const [emailPaymentConfirmed, setEmailPaymentConfirmed] = useState(true);
   const [emailOrderCompleted, setEmailOrderCompleted] = useState(true);
+  const [websiteUrl, setWebsiteUrl] = useState("");
 
   const settingsQuery = trpc.settings.getAll.useQuery();
   const updateSettingMutation = trpc.settings.update.useMutation();
@@ -72,6 +73,7 @@ export default function AdminSettings() {
       setEmailOrderConfirmation(settings.find(s => s.key === 'email_order_confirmation')?.value !== 'false');
       setEmailPaymentConfirmed(settings.find(s => s.key === 'email_payment_confirmed')?.value !== 'false');
       setEmailOrderCompleted(settings.find(s => s.key === 'email_order_completed')?.value !== 'false');
+      setWebsiteUrl(settings.find(s => s.key === 'website_url')?.value || '');
     }
   }, [settingsQuery.data]);
 
@@ -85,6 +87,10 @@ export default function AdminSettings() {
       }
       if (!tokopayCallback) {
         setTokopayCallback(`${baseUrl}/api/callback/tokopay`);
+      }
+      // Auto-set website URL if not set
+      if (!websiteUrl) {
+        setWebsiteUrl(baseUrl);
       }
     }
   }, [getServerInfoQuery.data]);
@@ -171,6 +177,19 @@ export default function AdminSettings() {
                     onBlur={() => handleSaveSetting('store_name', storeName)}
                     placeholder="Lootsphere ID"
                   />
+                </div>
+                <div>
+                  <Label htmlFor="website_url">Website URL</Label>
+                  <Input
+                    id="website_url"
+                    value={websiteUrl}
+                    onChange={(e) => setWebsiteUrl(e.target.value)}
+                    onBlur={() => handleSaveSetting('website_url', websiteUrl)}
+                    placeholder="https://your-website.com"
+                  />
+                  <p className="text-xs text-muted-foreground mt-1">
+                    URL website Anda (digunakan untuk link di Discord notification)
+                  </p>
                 </div>
               </CardContent>
             </Card>

@@ -6,11 +6,22 @@ import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Badge } from "@/components/ui/badge";
 import { Loader2, Send, MessageCircle, User } from "lucide-react";
+import { useLocation } from "wouter";
 
 export default function AdminChat() {
+  const [location] = useLocation();
   const [selectedSession, setSelectedSession] = useState<string | null>(null);
   const [replyMessage, setReplyMessage] = useState("");
   const scrollRef = useRef<HTMLDivElement>(null);
+
+  // Auto-select session from URL parameter (from Discord link)
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const sessionParam = params.get('session');
+    if (sessionParam) {
+      setSelectedSession(sessionParam);
+    }
+  }, [location]);
 
   // Get unread sessions
   const unreadSessionsQuery = trpc.chat.getUnreadSessions.useQuery(undefined, {
