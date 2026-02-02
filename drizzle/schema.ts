@@ -67,6 +67,7 @@ export const products = mysqlTable("products", {
   name: varchar("name", { length: 255 }).notNull(),
   slug: varchar("slug", { length: 255 }).notNull().unique(),
   description: text("description"),
+  logoUrl: text("logoUrl"),
   basePrice: decimal("basePrice", { precision: 10, scale: 2 }).notNull(),
   sellingPrice: decimal("sellingPrice", { precision: 10, scale: 2 }).notNull(),
   stock: int("stock").default(999999),

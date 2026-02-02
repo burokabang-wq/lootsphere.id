@@ -3,7 +3,7 @@ import DashboardLayout from "@/components/DashboardLayout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { trpc } from "@/lib/trpc";
-import { ArrowLeft, Package, Trash2 } from "lucide-react";
+import { ArrowLeft, Package, Trash2, Edit, Upload } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import {
@@ -16,6 +16,17 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 
 export default function AdminProducts() {
   const { user, loading } = useAuth();
@@ -23,6 +34,9 @@ export default function AdminProducts() {
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [deleteAllDialogOpen, setDeleteAllDialogOpen] = useState(false);
   const [productToDelete, setProductToDelete] = useState<number | null>(null);
+  const [editDialogOpen, setEditDialogOpen] = useState(false);
+  const [editingProduct, setEditingProduct] = useState<any>(null);
+  const [editForm, setEditForm] = useState({ logoUrl: '', description: '' });
 
   const brandsQuery = trpc.brands.list.useQuery();
   const productsQuery = trpc.products.list.useQuery(
@@ -32,6 +46,7 @@ export default function AdminProducts() {
   const allProductsQuery = trpc.products.list.useQuery();
   const deleteProductMutation = trpc.products.delete.useMutation();
   const deleteAllProductsMutation = trpc.products.deleteAll.useMutation();
+  const updateProductMutation = trpc.products.update.useMutation();
 
   const handleDeleteProduct = async () => {
     if (!productToDelete) return;
@@ -63,6 +78,33 @@ export default function AdminProducts() {
   const openDeleteDialog = (productId: number) => {
     setProductToDelete(productId);
     setDeleteDialogOpen(true);
+  };
+
+  const openEditDialog = (product: any) => {
+    setEditingProduct(product);
+    setEditForm({
+      logoUrl: product.logoUrl || '',
+      description: product.description || '',
+    });
+    setEditDialogOpen(true);
+  };
+
+  const handleUpdateProduct = async () => {
+    if (!editingProduct) return;
+    
+    try {
+      await updateProductMutation.mutateAsync({
+        id: editingProduct.id,
+        logoUrl: editForm.logoUrl || undefined,
+        description: editForm.description || undefined,
+      });
+      toast.success("Product updated successfully");
+      productsQuery.refetch();
+      setEditDialogOpen(false);
+      setEditingProduct(null);
+    } catch (error) {
+      toast.error("Failed to update product");
+    }
   };
 
   if (loading) return null;
@@ -180,13 +222,22 @@ export default function AdminProducts() {
                             <span className="font-mono text-xs">{product.digiflazzSku}</span>
                           </div>
                         </div>
-                        <Button
-                          variant="destructive"
-                          size="sm"
-                          onClick={() => openDeleteDialog(product.id)}
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </Button>
+                        <div className="flex gap-2">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => openEditDialog(product)}
+                          >
+                            <Edit className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            variant="destructive"
+                            size="sm"
+                            onClick={() => openDeleteDialog(product.id)}
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </Button>
+                        </div>
                       </div>
                     </CardContent>
                   </Card>
@@ -239,6 +290,53 @@ export default function AdminProducts() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+
+      {/* Edit Product Dialog */}
+      <Dialog open={editDialogOpen} onOpenChange={setEditDialogOpen}>
+        <DialogContent className="max-w-2xl">
+          <DialogHeader>
+            <DialogTitle>Edit Product</DialogTitle>
+            <DialogDescription>
+              Update logo and description for {editingProduct?.name}
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="logoUrl">Logo URL</Label>
+              <Input
+                id="logoUrl"
+                placeholder="https://example.com/logo.png"
+                value={editForm.logoUrl}
+                onChange={(e) => setEditForm({ ...editForm, logoUrl: e.target.value })}
+              />
+              <p className="text-xs text-muted-foreground">
+                Upload logo to S3 using manus-upload-file command and paste the CDN URL here
+              </p>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="description">Description</Label>
+              <Textarea
+                id="description"
+                placeholder="Enter product description..."
+                rows={6}
+                value={editForm.description}
+                onChange={(e) => setEditForm({ ...editForm, description: e.target.value })}
+              />
+              <p className="text-xs text-muted-foreground">
+                Describe the product features, benefits, and usage instructions
+              </p>
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setEditDialogOpen(false)}>
+              Cancel
+            </Button>
+            <Button onClick={handleUpdateProduct}>
+              Save Changes
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </DashboardLayout>
   );
 }

@@ -113,14 +113,38 @@ export default function ProductDetail() {
       <main className="flex-1 py-12">
         <div className="container max-w-4xl">
           <div className="grid md:grid-cols-2 gap-8">
-            {/* Product Image */}
-            <Card className="bg-card border-border">
-              <CardContent className="p-8">
-                <div className="aspect-square bg-secondary rounded-lg flex items-center justify-center p-8">
-                  <Gamepad2 className="h-32 w-32 text-muted-foreground" />
-                </div>
-              </CardContent>
-            </Card>
+            {/* Product Image & Description */}
+            <div className="space-y-6">
+              <Card className="bg-card border-border">
+                <CardContent className="p-8">
+                  <div className="aspect-square bg-secondary rounded-lg flex items-center justify-center p-8">
+                    {product.logoUrl ? (
+                      <img
+                        src={product.logoUrl}
+                        alt={product.name}
+                        className="w-full h-full object-contain"
+                      />
+                    ) : (
+                      <Gamepad2 className="h-32 w-32 text-muted-foreground" />
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Product Description */}
+              {product.description && (
+                <Card className="bg-card border-border">
+                  <CardHeader>
+                    <CardTitle className="text-lg">Deskripsi Produk</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm text-muted-foreground whitespace-pre-line">
+                      {product.description}
+                    </p>
+                  </CardContent>
+                </Card>
+              )}
+            </div>
 
             {/* Product Info & Order Form */}
             <div className="space-y-6">

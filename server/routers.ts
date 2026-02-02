@@ -71,6 +71,20 @@ export const appRouter = router({
         return { success: true };
       }),
     
+    update: adminProcedure
+      .input(z.object({
+        id: z.number(),
+        logoUrl: z.string().optional(),
+        description: z.string().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        await db.updateProduct(input.id, {
+          logoUrl: input.logoUrl,
+          description: input.description,
+        });
+        return { success: true };
+      }),
+    
     getBySlug: publicProcedure
       .input(z.object({ slug: z.string() }))
       .query(async ({ input }) => {
