@@ -296,6 +296,33 @@ export const appRouter = router({
         return await db.getSetting(input.key);
       }),
     
+    update: adminProcedure
+      .input(z.object({
+        key: z.string(),
+        value: z.string(),
+      }))
+      .mutation(async ({ input }) => {
+        return await db.upsertSetting(input.key, input.value);
+      }),
+    
+    getServerInfo: publicProcedure.query(async ({ ctx }) => {
+      // Get server IP from request headers
+      const ip = ctx.req.headers['x-forwarded-for'] || 
+                 ctx.req.headers['x-real-ip'] || 
+                 ctx.req.socket?.remoteAddress || 
+                 'Unknown';
+      
+      // Get base URL from request
+      const protocol = ctx.req.headers['x-forwarded-proto'] || ctx.req.protocol || 'https';
+      const host = ctx.req.headers['host'] || 'localhost:3000';
+      const baseUrl = `${protocol}://${host}`;
+      
+      return {
+        ip: typeof ip === 'string' ? ip : ip[0],
+        baseUrl,
+      };
+    }),
+    
     upsert: adminProcedure
       .input(z.object({
         key: z.string(),

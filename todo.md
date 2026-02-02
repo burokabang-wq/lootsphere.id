@@ -128,3 +128,11 @@
 - [x] Implement auto-sync scheduler (cron job every 1 hour)
 - [ ] Add brand logo upload functionality in admin panel (skipped - can be added later)
 - [x] Test complete order flow from payment to delivery
+
+## Phase 6 - Admin Settings Enhancement
+- [x] Add callback URL settings for Digiflazz webhook
+- [x] Add callback URL settings for Tokopay webhook
+- [x] Display server IP address for whitelist configuration
+- [x] Make callback URLs configurable and auto-integrated
+- [x] Fix Digiflazz balance check functionality
+- [x] Test balance check and callback URL configuration
