@@ -147,3 +147,8 @@
 - [ ] Enhanced product search with filters
 - [ ] Customer dashboard for order history
 - [ ] Promo code and discount system
+
+## Phase 8 - Discord Test Notification
+- [x] Add test notification button in Settings page
+- [x] Create test notification endpoint in router
+- [x] Send sample notification to verify webhook

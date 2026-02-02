@@ -29,6 +29,7 @@ export default function AdminSettings() {
   const checkBalanceQuery = trpc.digiflazz.checkBalance.useQuery(undefined, {
     enabled: false, // Don't auto-fetch
   });
+  const testDiscordWebhookMutation = trpc.settings.testDiscordWebhook.useMutation();
 
   useEffect(() => {
     if (settingsQuery.data) {
@@ -79,6 +80,18 @@ export default function AdminSettings() {
       }
     } catch (error: any) {
       toast.error(error.message || "Failed to check balance");
+    } finally {
+      setLoadingBalance(false);
+    }
+  };
+
+  const handleTestDiscordWebhook = async () => {
+    setLoadingBalance(true);
+    try {
+      await testDiscordWebhookMutation.mutateAsync();
+      toast.success('Test notification sent successfully! Check your Discord channel.');
+    } catch (error: any) {
+      toast.error(error.message || 'Failed to send test notification');
     } finally {
       setLoadingBalance(false);
     }
@@ -289,6 +302,25 @@ export default function AdminSettings() {
               </p>
               <p className="text-sm text-muted-foreground mt-1">
                 Notifications will be sent for: New Orders, Payment Confirmed, Order Completed
+              </p>
+            </div>
+            <div>
+              <Button
+                onClick={handleTestDiscordWebhook}
+                disabled={!discordWebhookUrl || loadingBalance}
+                variant="outline"
+              >
+                {loadingBalance ? (
+                  <>
+                    <RefreshCw className="mr-2 h-4 w-4 animate-spin" />
+                    Sending...
+                  </>
+                ) : (
+                  'Send Test Notification'
+                )}
+              </Button>
+              <p className="text-sm text-muted-foreground mt-2">
+                Click to send a test notification to verify your webhook is working
               </p>
             </div>
           </CardContent>

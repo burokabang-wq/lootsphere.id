@@ -9,6 +9,7 @@ import { paymentRouter } from "./routers/payment";
 import { digiflazzRouter } from "./routers/digiflazz";
 import { paymentCallbackRouter } from "./routers/paymentCallback";
 import { generateOrderId } from "./utils/orderIdGenerator";
+import { sendDiscordNotification } from "./integrations/discord";
 
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
   if (ctx.user.role !== 'admin') {
@@ -323,6 +324,52 @@ export const appRouter = router({
       };
     }),
     
+    testDiscordWebhook: adminProcedure
+      .mutation(async () => {
+        const webhookSetting = await db.getSetting('discord_webhook_url');
+        if (!webhookSetting?.value) {
+          throw new TRPCError({ 
+            code: 'BAD_REQUEST', 
+            message: 'Discord webhook URL not configured' 
+          });
+        }
+
+        const testEmbed = {
+          title: '🧪 Test Notification',
+          description: 'This is a test notification from Lootsphere ID',
+          color: 0x00ff00,
+          fields: [
+            {
+              name: '✅ Status',
+              value: 'Discord webhook is working correctly!',
+              inline: false,
+            },
+            {
+              name: '📅 Timestamp',
+              value: new Date().toLocaleString('id-ID'),
+              inline: false,
+            },
+          ],
+          footer: {
+            text: 'Lootsphere ID - Test Notification',
+          },
+          timestamp: new Date().toISOString(),
+        };
+
+        const success = await sendDiscordNotification(webhookSetting.value, { 
+          embeds: [testEmbed] 
+        });
+
+        if (!success) {
+          throw new TRPCError({ 
+            code: 'INTERNAL_SERVER_ERROR', 
+            message: 'Failed to send test notification' 
+          });
+        }
+
+        return { success: true };
+      }),
+
     upsert: adminProcedure
       .input(z.object({
         key: z.string(),
