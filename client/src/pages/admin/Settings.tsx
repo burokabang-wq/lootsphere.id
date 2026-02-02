@@ -21,6 +21,7 @@ export default function AdminSettings() {
   const [serverIp, setServerIp] = useState("Loading...");
   const [digiflazzBalance, setDigiflazzBalance] = useState<number | null>(null);
   const [loadingBalance, setLoadingBalance] = useState(false);
+  const [discordWebhookUrl, setDiscordWebhookUrl] = useState("");
 
   const settingsQuery = trpc.settings.getAll.useQuery();
   const updateSettingMutation = trpc.settings.update.useMutation();
@@ -39,6 +40,7 @@ export default function AdminSettings() {
       setMarkupPercentage(settings.find(s => s.key === 'markup_percentage')?.value || '0');
       setDigiflazzCallback(settings.find(s => s.key === 'digiflazz_callback_url')?.value || '');
       setTokopayCallback(settings.find(s => s.key === 'tokopay_callback_url')?.value || '');
+      setDiscordWebhookUrl(settings.find(s => s.key === 'discord_webhook_url')?.value || '');
     }
   }, [settingsQuery.data]);
 
@@ -260,6 +262,33 @@ export default function AdminSettings() {
               </div>
               <p className="text-sm text-muted-foreground mt-2">
                 Set this URL in your Tokopay dashboard for payment notifications
+              </p>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Discord Webhook Configuration */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Discord Webhook</CardTitle>
+            <CardDescription>Configure Discord webhook for sales notifications</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div>
+              <Label htmlFor="discord_webhook_url">Webhook URL</Label>
+              <Input
+                id="discord_webhook_url"
+                value={discordWebhookUrl}
+                onChange={(e) => setDiscordWebhookUrl(e.target.value)}
+                onBlur={() => handleSaveSetting('discord_webhook_url', discordWebhookUrl)}
+                placeholder="https://discord.com/api/webhooks/..."
+                className="font-mono text-sm"
+              />
+              <p className="text-sm text-muted-foreground mt-2">
+                Get webhook URL from Discord Server Settings → Integrations → Webhooks
+              </p>
+              <p className="text-sm text-muted-foreground mt-1">
+                Notifications will be sent for: New Orders, Payment Confirmed, Order Completed
               </p>
             </div>
           </CardContent>

@@ -3,6 +3,7 @@ import { z } from "zod";
 import { TRPCError } from "@trpc/server";
 import * as db from "../db";
 import { createDigiflazzClient } from "../integrations/digiflazz";
+import { sendDiscordNotification, createOrderNotificationEmbed, createPaymentSuccessEmbed, createOrderCompletedEmbed } from "../integrations/discord";
 
 export const paymentCallbackRouter = router({
   /**
@@ -50,6 +51,18 @@ export const paymentCallbackRouter = router({
       if (input.status === 'Paid') {
         // Update order status to processing
         await db.updateOrder(order.id, { status: 'processing' });
+
+        // Send Discord notification for payment success
+        const discordWebhookSetting = await db.getSetting('discord_webhook_url');
+        if (discordWebhookSetting?.value) {
+          const embed = createPaymentSuccessEmbed({
+            orderNumber: order.orderNumber,
+            productName: order.productName,
+            totalAmount: order.totalAmount,
+            customerName: order.customerName || 'Unknown',
+          });
+          await sendDiscordNotification(discordWebhookSetting.value, { embeds: [embed] });
+        }
 
         // Process top-up via Digiflazz
         try {
@@ -143,6 +156,19 @@ async function processTopUp(orderId: number) {
         status: 'completed',
         notes: `Top-up successful. SN: ${result.data.sn}`,
       });
+
+      // Send Discord notification for completed order
+      const discordWebhookSetting = await db.getSetting('discord_webhook_url');
+      if (discordWebhookSetting?.value) {
+        const embed = createOrderCompletedEmbed({
+          orderNumber: order.orderNumber,
+          productName: order.productName,
+          totalAmount: order.totalAmount,
+          customerName: order.customerName || 'Unknown',
+          digiflazzSn: result.data.sn,
+        });
+        await sendDiscordNotification(discordWebhookSetting.value, { embeds: [embed] });
+      }
       
       // Create transaction record
       await db.createTransaction({

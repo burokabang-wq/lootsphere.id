@@ -15,6 +15,7 @@ import AdminDashboard from "./pages/admin/Dashboard";
 import AdminProducts from "./pages/admin/Products";
 import AdminOrders from "./pages/admin/Orders";
 import AdminSettings from "./pages/admin/Settings";
+import AdminBrands from "./pages/admin/Brands";
 import AdminSync from "./pages/admin/Sync";
 
 function Router() {
@@ -34,7 +35,8 @@ function Router() {
       <Route path={"/admin/products"} component={AdminProducts} />
       <Route path={"/admin/orders"} component={AdminOrders} />
       <Route path={"/admin/sync"} component={AdminSync} />
-      <Route path={"/admin/settings"} component={AdminSettings} />
+        <Route path="/admin/settings" component={AdminSettings} />
+      <Route path="/admin/brands" component={AdminBrands} />
       
       <Route path={"/404"} component={NotFound} />
       <Route component={NotFound} />
