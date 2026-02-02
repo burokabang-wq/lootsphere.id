@@ -39,6 +39,11 @@ export const paymentRouter = router({
           customerPhone: order.customerPhone || undefined,
           redirectUrl: `${process.env.VITE_APP_URL || 'http://localhost:3000'}/payment/callback`,
           expiredMinutes: 60,
+          items: [{
+            product_code: `PROD-${order.productId}`,
+            name: order.productName || 'Product',
+            price: Math.round(Number(order.totalAmount)),
+          }],
         });
 
         if (paymentResponse.status !== 'success') {

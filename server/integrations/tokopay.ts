@@ -1,6 +1,14 @@
 import axios from 'axios';
 import crypto from 'crypto';
 
+interface TokopayOrderItem {
+  product_code: string;
+  name: string;
+  price: number;
+  product_url?: string;
+  image_url?: string;
+}
+
 interface TokopayCreateOrderRequest {
   merchant_id: string;
   kode_channel: string;
@@ -11,6 +19,7 @@ interface TokopayCreateOrderRequest {
   customer_phone?: string;
   redirect_url?: string;
   expired_ts?: number;
+  items?: TokopayOrderItem[];
   signature: string;
 }
 
@@ -86,6 +95,7 @@ export class TokopayClient {
     customerPhone?: string;
     redirectUrl?: string;
     expiredMinutes?: number;
+    items?: TokopayOrderItem[];
   }): Promise<TokopayCreateOrderResponse> {
     try {
       const expiredTs = params.expiredMinutes 
@@ -105,6 +115,7 @@ export class TokopayClient {
         customer_phone: params.customerPhone,
         redirect_url: params.redirectUrl,
         expired_ts: expiredTs,
+        items: params.items,
         signature,
       };
 
@@ -115,8 +126,8 @@ export class TokopayClient {
       });
 
       return response.data;
-    } catch (error) {
-      console.error('[Tokopay] Error creating order:', error);
+    } catch (error: any) {
+      console.error('[Tokopay] Error creating order:', error.message);
       throw error;
     }
   }
