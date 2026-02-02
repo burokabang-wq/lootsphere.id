@@ -1,28 +1,294 @@
 import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
-import { publicProcedure, router } from "./_core/trpc";
+import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
+import { z } from "zod";
+import * as db from "./db";
+import { TRPCError } from "@trpc/server";
+
+const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
+  if (ctx.user.role !== 'admin') {
+    throw new TRPCError({ code: 'FORBIDDEN', message: 'Admin access required' });
+  }
+  return next({ ctx });
+});
 
 export const appRouter = router({
-    // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
   system: systemRouter,
+  
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),
     logout: publicProcedure.mutation(({ ctx }) => {
       const cookieOptions = getSessionCookieOptions(ctx.req);
       ctx.res.clearCookie(COOKIE_NAME, { ...cookieOptions, maxAge: -1 });
-      return {
-        success: true,
-      } as const;
+      return { success: true } as const;
     }),
   }),
 
-  // TODO: add feature routers here, e.g.
-  // todo: router({
-  //   list: protectedProcedure.query(({ ctx }) =>
-  //     db.getUserTodos(ctx.user.id)
-  //   ),
-  // }),
+  categories: router({
+    list: publicProcedure.query(async () => {
+      return await db.getAllCategories();
+    }),
+    
+    getBySlug: publicProcedure
+      .input(z.object({ slug: z.string() }))
+      .query(async ({ input }) => {
+        return await db.getCategoryBySlug(input.slug);
+      }),
+    
+    create: adminProcedure
+      .input(z.object({
+        name: z.string(),
+        slug: z.string(),
+        description: z.string().optional(),
+        icon: z.string().optional(),
+        displayOrder: z.number().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        return await db.createCategory(input);
+      }),
+  }),
+
+  brands: router({
+    list: publicProcedure
+      .input(z.object({
+        categoryId: z.number().optional(),
+        isFeatured: z.boolean().optional(),
+      }).optional())
+      .query(async ({ input }) => {
+        return await db.getAllBrands(input);
+      }),
+    
+    getBySlug: publicProcedure
+      .input(z.object({ slug: z.string() }))
+      .query(async ({ input }) => {
+        return await db.getBrandBySlug(input.slug);
+      }),
+    
+    getById: publicProcedure
+      .input(z.object({ id: z.number() }))
+      .query(async ({ input }) => {
+        return await db.getBrandById(input.id);
+      }),
+    
+    create: adminProcedure
+      .input(z.object({
+        categoryId: z.number(),
+        name: z.string(),
+        slug: z.string(),
+        description: z.string().optional(),
+        logoUrl: z.string().optional(),
+        imageUrl: z.string().optional(),
+        isFeatured: z.boolean().optional(),
+        displayOrder: z.number().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        return await db.createBrand(input);
+      }),
+    
+    update: adminProcedure
+      .input(z.object({
+        id: z.number(),
+        name: z.string().optional(),
+        description: z.string().optional(),
+        logoUrl: z.string().optional(),
+        imageUrl: z.string().optional(),
+        isActive: z.boolean().optional(),
+        isFeatured: z.boolean().optional(),
+        displayOrder: z.number().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        const { id, ...updates } = input;
+        await db.updateBrand(id, updates);
+        return { success: true };
+      }),
+  }),
+
+  products: router({
+    list: publicProcedure
+      .input(z.object({
+        brandId: z.number().optional(),
+        search: z.string().optional(),
+      }).optional())
+      .query(async ({ input }) => {
+        return await db.getAllProducts(input);
+      }),
+    
+    getBySlug: publicProcedure
+      .input(z.object({ slug: z.string() }))
+      .query(async ({ input }) => {
+        return await db.getProductBySlug(input.slug);
+      }),
+    
+    getById: publicProcedure
+      .input(z.object({ id: z.number() }))
+      .query(async ({ input }) => {
+        return await db.getProductById(input.id);
+      }),
+    
+    create: adminProcedure
+      .input(z.object({
+        brandId: z.number(),
+        name: z.string(),
+        slug: z.string(),
+        description: z.string().optional(),
+        basePrice: z.string(),
+        sellingPrice: z.string(),
+        stock: z.number().optional(),
+        digiflazzSku: z.string().optional(),
+        displayOrder: z.number().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        return await db.createProduct(input);
+      }),
+    
+    update: adminProcedure
+      .input(z.object({
+        id: z.number(),
+        name: z.string().optional(),
+        description: z.string().optional(),
+        basePrice: z.string().optional(),
+        sellingPrice: z.string().optional(),
+        stock: z.number().optional(),
+        isActive: z.boolean().optional(),
+        displayOrder: z.number().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        const { id, ...updates } = input;
+        await db.updateProduct(id, updates);
+        return { success: true };
+      }),
+  }),
+
+  orders: router({
+    create: publicProcedure
+      .input(z.object({
+        productId: z.number(),
+        customerEmail: z.string().email(),
+        customerName: z.string(),
+        customerPhone: z.string().optional(),
+        gameUserId: z.string().optional(),
+        gameZoneId: z.string().optional(),
+        notes: z.string().optional(),
+      }))
+      .mutation(async ({ input, ctx }) => {
+        const product = await db.getProductById(input.productId);
+        if (!product) {
+          throw new TRPCError({ code: 'NOT_FOUND', message: 'Product not found' });
+        }
+        
+        const orderNumber = `ORD-${Date.now()}-${Math.random().toString(36).substr(2, 9).toUpperCase()}`;
+        
+        const order = await db.createOrder({
+          orderNumber,
+          userId: ctx.user?.id,
+          customerEmail: input.customerEmail,
+          customerName: input.customerName,
+          customerPhone: input.customerPhone,
+          productId: product.id,
+          productName: product.name,
+          quantity: 1,
+          unitPrice: product.sellingPrice,
+          totalAmount: product.sellingPrice,
+          gameUserId: input.gameUserId,
+          gameZoneId: input.gameZoneId,
+          notes: input.notes,
+        });
+        
+        return order;
+      }),
+    
+    getByNumber: publicProcedure
+      .input(z.object({ orderNumber: z.string() }))
+      .query(async ({ input }) => {
+        return await db.getOrderByNumber(input.orderNumber);
+      }),
+    
+    list: adminProcedure
+      .input(z.object({ limit: z.number().optional() }).optional())
+      .query(async ({ input }) => {
+        return await db.getAllOrders(input?.limit);
+      }),
+    
+    stats: adminProcedure.query(async () => {
+      return await db.getOrderStats();
+    }),
+    
+    update: adminProcedure
+      .input(z.object({
+        id: z.number(),
+        status: z.enum(['pending', 'paid', 'processing', 'completed', 'failed', 'refunded']).optional(),
+        paymentStatus: z.enum(['unpaid', 'paid', 'failed', 'refunded']).optional(),
+        digiflazzTrxId: z.string().optional(),
+        digiflazzStatus: z.string().optional(),
+        digiflazzSn: z.string().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        const { id, ...updates } = input;
+        await db.updateOrder(id, updates);
+        return { success: true };
+      }),
+  }),
+
+  transactions: router({
+    create: publicProcedure
+      .input(z.object({
+        orderId: z.number(),
+        paymentGateway: z.string(),
+        amount: z.string(),
+      }))
+      .mutation(async ({ input }) => {
+        const transactionNumber = `TRX-${Date.now()}-${Math.random().toString(36).substr(2, 9).toUpperCase()}`;
+        
+        return await db.createTransaction({
+          orderId: input.orderId,
+          transactionNumber,
+          paymentGateway: input.paymentGateway,
+          amount: input.amount,
+        });
+      }),
+    
+    getByNumber: publicProcedure
+      .input(z.object({ transactionNumber: z.string() }))
+      .query(async ({ input }) => {
+        return await db.getTransactionByNumber(input.transactionNumber);
+      }),
+  }),
+
+  settings: router({
+    getPublic: publicProcedure.query(async () => {
+      return await db.getPublicSettings();
+    }),
+    
+    getAll: adminProcedure.query(async () => {
+      return await db.getAllSettings();
+    }),
+    
+    get: adminProcedure
+      .input(z.object({ key: z.string() }))
+      .query(async ({ input }) => {
+        return await db.getSetting(input.key);
+      }),
+    
+    upsert: adminProcedure
+      .input(z.object({
+        key: z.string(),
+        value: z.string(),
+        description: z.string().optional(),
+        category: z.string().optional(),
+        isPublic: z.boolean().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        await db.upsertSetting(
+          input.key,
+          input.value,
+          input.description,
+          input.category,
+          input.isPublic
+        );
+        return { success: true };
+      }),
+  }),
 });
 
 export type AppRouter = typeof appRouter;

@@ -1,0 +1,93 @@
+# Lootsphere ID - Project TODO
+
+## Database & Schema
+- [x] Design complete database schema for products, categories, orders, transactions, settings
+- [x] Create migration SQL and apply to database
+
+## Frontend - Homepage & Product Catalog
+- [x] Homepage with dark gaming theme (green accents, yellow buttons)
+- [x] Featured products grid (Games, Vouchers, PPOB)
+- [x] Product categories display with responsive grid layout
+- [x] Brand catalog display
+- [x] Brand detail pages with product denominations
+- [x] Product detail pages with dynamic routing
+- [x] Transaction check page
+- [x] Navigation header with dropdown calculator menu
+- [x] Payment methods display footer
+
+## Calculator Tools
+- [x] Win Rate Calculator (total matches, current win rate, desired win rate inputs)
+- [x] Magic Wheel Calculator (range slider, diamond estimation)
+- [x] Zodiac Skins Calculator (range slider, diamond requirements)
+
+## Admin Panel - Core
+- [x] Admin authentication and role-based access
+- [x] Admin dashboard with sales analytics
+- [x] Order tracking and management
+- [x] Total sales display with professional data visualization
+- [x] Product management (basic view)
+- [ ] Category management (advanced CRUD)
+
+## Admin Panel - Settings
+- [ ] Store settings (name, logo, banner, homepage popup)
+- [ ] Company WhatsApp number configuration
+- [ ] Discord webhook configuration for sales notifications
+- [ ] Digiflazz API key configuration
+- [ ] Tokopay API key configuration
+- [ ] Stripe API key configuration
+- [ ] Markup percentage configuration for products
+- [ ] Auto-sync interval configuration (default 1 hour)
+- [ ] Auto-fetch product logo via URL
+
+## Digiflazz Integration
+- [ ] Digiflazz API client setup
+- [ ] Product sync from Digiflazz (manual trigger)
+- [ ] Auto-sync scheduler (every 1 hour, configurable)
+- [ ] Auto-import new products from Digiflazz
+- [ ] Product price sync with markup calculation
+- [ ] Top-up order processing via Digiflazz
+
+## Tokopay Integration
+- [ ] Tokopay payment gateway setup
+- [ ] Payment channel selection
+- [ ] Payment link generation
+- [ ] Payment callback handling
+- [ ] Payment status verification
+
+## Stripe Integration
+- [ ] Stripe payment gateway setup
+- [ ] Checkout session creation
+- [ ] Payment webhook handling
+- [ ] Payment confirmation processing
+
+## Discord Webhook
+- [ ] Discord webhook client setup
+- [ ] Sales notification on order completion
+- [ ] Live chat admin notification
+- [ ] Configurable webhook URL from admin panel
+
+## Live Chat System
+- [ ] Live chat UI component on homepage
+- [ ] AI bot auto-reply configuration
+- [ ] Chat message storage in database
+- [ ] Admin chat interface in admin panel
+- [ ] Discord notification when user requests admin
+
+## Email Notifications
+- [ ] Email service setup
+- [ ] Order placed notification email
+- [ ] Payment confirmed notification email
+- [ ] Top-up code delivery email
+- [ ] Email template design
+
+## Testing & Deployment
+- [ ] Test all calculator tools
+- [ ] Test product catalog and search
+- [ ] Test admin panel functionality
+- [ ] Test Digiflazz integration
+- [ ] Test payment gateways (Tokopay, Stripe)
+- [ ] Test Discord notifications
+- [ ] Test live chat and AI bot
+- [ ] Test email notifications
+- [ ] Create deployment package
+- [ ] Write deployment instructions for cPanel hosting
