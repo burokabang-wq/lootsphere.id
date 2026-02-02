@@ -200,6 +200,13 @@ export async function getProductBySlug(slug: string): Promise<Product | undefine
   return result[0];
 }
 
+export async function getProductByDigiflazzSku(sku: string): Promise<Product | undefined> {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(products).where(eq(products.digiflazzSku, sku)).limit(1);
+  return result[0];
+}
+
 export async function getProductById(id: number): Promise<Product | undefined> {
   const db = await getDb();
   if (!db) return undefined;

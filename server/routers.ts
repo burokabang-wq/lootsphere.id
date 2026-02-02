@@ -7,6 +7,7 @@ import * as db from "./db";
 import { TRPCError } from "@trpc/server";
 import { paymentRouter } from "./routers/payment";
 import { digiflazzRouter } from "./routers/digiflazz";
+import { paymentCallbackRouter } from "./routers/paymentCallback";
 import { generateOrderId } from "./utils/orderIdGenerator";
 
 const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
@@ -19,6 +20,7 @@ const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
 export const appRouter = router({
   system: systemRouter,
   payment: paymentRouter,
+  paymentCallback: paymentCallbackRouter,
   digiflazz: digiflazzRouter,
   
   auth: router({

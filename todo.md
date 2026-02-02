@@ -117,3 +117,14 @@
 - [x] Add order tracking form on homepage
 - [x] Display order details and status to customers
 - [x] Test order tracking workflow
+
+## Phase 5 - Order Processing & Automation
+- [x] Implement Digiflazz transaction API integration
+- [x] Create order processing workflow after payment
+- [x] Handle Tokopay payment callback webhook
+- [x] Process top-up via Digiflazz when payment confirmed
+- [x] Update order status based on Digiflazz response
+- [x] Add transaction logging and error handling
+- [x] Implement auto-sync scheduler (cron job every 1 hour)
+- [ ] Add brand logo upload functionality in admin panel (skipped - can be added later)
+- [x] Test complete order flow from payment to delivery
