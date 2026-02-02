@@ -85,6 +85,7 @@ export function generateOrderConfirmationEmail(data: {
     <body>
       <div class="container">
         <div class="header">
+          <img src="${process.env.VITE_APP_LOGO || 'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=200'}" alt="Lootsphere ID" style="max-width: 120px; height: auto; margin-bottom: 20px; border-radius: 8px;" />
           <h1>✅ Order Confirmed!</h1>
           <p>Thank you for your order at Lootsphere ID</p>
         </div>
@@ -148,6 +149,7 @@ export function generatePaymentConfirmedEmail(data: {
     <body>
       <div class="container">
         <div class="header">
+          <img src="${process.env.VITE_APP_LOGO || 'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=200'}" alt="Lootsphere ID" style="max-width: 120px; height: auto; margin-bottom: 20px; border-radius: 8px;" />
           <h1>💳 Payment Confirmed!</h1>
           <p>Your payment has been received</p>
         </div>
@@ -209,6 +211,7 @@ export function generateOrderCompletedEmail(data: {
     <body>
       <div class="container">
         <div class="header">
+          <img src="${process.env.VITE_APP_LOGO || 'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=200'}" alt="Lootsphere ID" style="max-width: 120px; height: auto; margin-bottom: 20px; border-radius: 8px;" />
           <h1>🎉 Order Completed!</h1>
           <p>Your voucher code is ready</p>
         </div>
