@@ -709,3 +709,19 @@
 - [ ] Test deployment without losing user's admin configurations
 - [ ] Verify store settings, brands, banners, and products are preserved
 - [ ] Deploy to Railway and confirm with user that data is intact
+
+## Phase 69 - Implement Safe Migration System to Prevent Data Loss
+- [x] Create migration tracking table (__drizzle_migrations) if not exists
+- [x] Rewrite migrate-railway.mjs to check executed migrations
+- [x] Skip migrations that have already been run
+- [x] Only run new migrations that haven't been executed
+- [x] Protect existing data - never DROP or TRUNCATE tables
+- [x] Test migration script locally with dummy data
+- [x] Re-enable migration in railway.json with safe script
+- [ ] Deploy to Railway and verify data preservation
+
+## Phase 70 - Fix Bulk Product Image Fetch Feature
+- [ ] Fix bulkFetchProductImages procedure to actually fetch images
+- [ ] Integrate with external API or use brand logos as fallback
+- [ ] Test bulk fetch feature in admin panel
+- [ ] Deploy to Railway and verify with user

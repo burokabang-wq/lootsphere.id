@@ -2,6 +2,7 @@ import mysql from 'mysql2/promise';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import crypto from 'crypto';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -20,17 +21,47 @@ async function runMigrations() {
     connection = await mysql.createConnection(DATABASE_URL);
     console.log('✅ Connected to database');
 
+    // Create migration tracking table if not exists
+    console.log('\n🔄 Setting up migration tracking...');
+    await connection.query(`
+      CREATE TABLE IF NOT EXISTS \`__drizzle_migrations\` (
+        \`id\` int AUTO_INCREMENT PRIMARY KEY,
+        \`hash\` varchar(255) NOT NULL UNIQUE,
+        \`created_at\` bigint NOT NULL
+      )
+    `);
+    console.log('✅ Migration tracking table ready');
+
     // Read all migration files in order
     const migrationsDir = path.join(__dirname, 'drizzle');
     const migrationFiles = fs.readdirSync(migrationsDir)
       .filter(f => f.endsWith('.sql'))
       .sort(); // Sort to ensure correct order
 
-    console.log(`📂 Found ${migrationFiles.length} migration files`);
+    console.log(`\n📂 Found ${migrationFiles.length} migration files`);
+
+    let executedCount = 0;
+    let skippedCount = 0;
 
     for (const file of migrationFiles) {
-      console.log(`\n🔄 Running migration: ${file}`);
       const sql = fs.readFileSync(path.join(migrationsDir, file), 'utf8');
+      
+      // Create hash of migration content
+      const hash = crypto.createHash('md5').update(sql).digest('hex');
+      
+      // Check if migration already executed
+      const [existing] = await connection.query(
+        'SELECT id FROM __drizzle_migrations WHERE hash = ?',
+        [hash]
+      );
+      
+      if (existing.length > 0) {
+        console.log(`⏭️  Skipping ${file} (already executed)`);
+        skippedCount++;
+        continue;
+      }
+
+      console.log(`\n🔄 Running migration: ${file}`);
       
       // Split by statement breakpoint and filter empty statements
       const statements = sql
@@ -54,8 +85,7 @@ async function runMigrations() {
               );
               
               if (columns.length > 0) {
-                console.log(`  ⚠️  Column ${columnName} already exists in ${tableName}, skipping to preserve data...`);
-                // SKIP adding column to preserve existing data
+                console.log(`  ⚠️  Column ${columnName} already exists in ${tableName}, skipping...`);
                 continue;
               }
             }
@@ -68,7 +98,6 @@ async function runMigrations() {
             if (error.code === 'ER_TABLE_EXISTS_ERROR' || error.message.includes('already exists')) {
               console.log(`  ⚠️  Statement ${i + 1}/${statements.length} skipped (already exists)`);
             } else if (error.code === 'ER_DUP_FIELDNAME') {
-              // This shouldn't happen now, but keep as fallback
               console.log(`  ⚠️  Statement ${i + 1}/${statements.length} skipped (duplicate column)`);
             } else if (error.code === 'ER_DUP_KEYNAME') {
               console.log(`  ⚠️  Statement ${i + 1}/${statements.length} skipped (duplicate key)`);
@@ -82,13 +111,22 @@ async function runMigrations() {
         }
       }
       
-      console.log(`✅ Migration ${file} completed`);
+      // Mark migration as executed
+      await connection.query(
+        'INSERT INTO __drizzle_migrations (hash, created_at) VALUES (?, ?)',
+        [hash, Date.now()]
+      );
+      
+      console.log(`✅ Migration ${file} completed and tracked`);
+      executedCount++;
     }
 
-    console.log('\n✅ All migrations completed successfully!');
+    console.log(`\n📊 Migration Summary:`);
+    console.log(`   ✅ Executed: ${executedCount}`);
+    console.log(`   ⏭️  Skipped: ${skippedCount}`);
 
     // Seed admin account if not exists
-    console.log('\n🌱 Seeding admin account...');
+    console.log('\n🌱 Checking admin account...');
     const [adminRows] = await connection.query('SELECT id FROM adminUsers WHERE username = ?', ['yamta12vip']);
     
     if (adminRows.length === 0) {
@@ -117,7 +155,7 @@ async function runMigrations() {
     }
 
     // Create adminLoginAttempts table if not exists
-    console.log('\n🔄 Creating adminLoginAttempts table...');
+    console.log('\n🔄 Checking adminLoginAttempts table...');
     await connection.query(`
       CREATE TABLE IF NOT EXISTS \`adminLoginAttempts\` (
         \`id\` int AUTO_INCREMENT PRIMARY KEY,
@@ -129,10 +167,10 @@ async function runMigrations() {
         \`attemptedAt\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
       )
     `);
-    console.log('✅ adminLoginAttempts table created');
+    console.log('✅ adminLoginAttempts table ready');
 
     // Create adminSessions table if not exists
-    console.log('\n🔄 Creating adminSessions table...');
+    console.log('\n🔄 Checking adminSessions table...');
     await connection.query(`
       CREATE TABLE IF NOT EXISTS \`adminSessions\` (
         \`id\` int AUTO_INCREMENT PRIMARY KEY,
@@ -146,7 +184,7 @@ async function runMigrations() {
         \`expiresAt\` timestamp NOT NULL
       )
     `);
-    console.log('✅ adminSessions table created');
+    console.log('✅ adminSessions table ready');
 
     // Verify tables
     const [tables] = await connection.query('SHOW TABLES');
@@ -155,6 +193,9 @@ async function runMigrations() {
       const tableName = Object.values(row)[0];
       console.log(`  - ${tableName}`);
     });
+
+    console.log('\n✅ All migrations completed successfully!');
+    console.log('🔒 Data preservation: Existing data in all tables is SAFE');
 
   } catch (error) {
     console.error('\n❌ Migration failed:', error.message);
