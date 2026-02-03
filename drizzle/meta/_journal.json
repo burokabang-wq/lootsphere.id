@@ -36,27 +36,6 @@
       "when": 1770067197900,
       "tag": "0004_pretty_mariko_yashida",
       "breakpoints": true
-    },
-    {
-      "idx": 5,
-      "version": "5",
-      "when": 1770075806633,
-      "tag": "0005_yummy_mystique",
-      "breakpoints": true
-    },
-    {
-      "idx": 6,
-      "version": "5",
-      "when": 1770080262825,
-      "tag": "0006_cooing_invisible_woman",
-      "breakpoints": true
-    },
-    {
-      "idx": 7,
-      "version": "5",
-      "when": 1770080320760,
-      "tag": "0007_lame_maddog",
-      "breakpoints": true
     }
   ]
 }

@@ -1,9 +1,0 @@
-{
-  "query": "CREATE TABLE `admin_accounts` (\n\t`id` int AUTO_INCREMENT NOT NULL,\n\t`username` varchar(64) NOT NULL,\n\t`passwordHash` varchar(255) NOT NULL,\n\t`totpSecret` varchar(64),\n\t`is2FAEnabled` boolean NOT NULL DEFAULT false,\n\t`email` varchar(320),\n\t`name` text,\n\t`isActive` boolean NOT NULL DEFAULT true,\n\t`lastLoginAt` timestamp,\n\t`createdAt` timestamp NOT NULL DEFAULT (now()),\n\t`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,\n\tCONSTRAINT `admin_accounts_id` PRIMARY KEY(`id`),\n\tCONSTRAINT `admin_accounts_username_unique` UNIQUE(`username`)\n);",
-  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3YwhzD4WBVhoxxj.root --database TsfpQeBhvsiWm92FvRhwoU --execute CREATE TABLE `admin_accounts` (\n\t`id` int AUTO_INCREMENT NOT NULL,\n\t`username` varchar(64) NOT NULL,\n\t`passwordHash` varchar(255) NOT NULL,\n\t`totpSecret` varchar(64),\n\t`is2FAEnabled` boolean NOT NULL DEFAULT false,\n\t`email` varchar(320),\n\t`name` text,\n\t`isActive` boolean NOT NULL DEFAULT true,\n\t`lastLoginAt` timestamp,\n\t`createdAt` timestamp NOT NULL DEFAULT (now()),\n\t`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,\n\tCONSTRAINT `admin_accounts_id` PRIMARY KEY(`id`),\n\tCONSTRAINT `admin_accounts_username_unique` UNIQUE(`username`)\n);",
-  "rows": [],
-  "messages": [],
-  "stdout": "",
-  "stderr": "",
-  "execution_time_ms": 813
-}
