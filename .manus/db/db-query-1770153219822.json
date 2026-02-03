@@ -1,0 +1,9 @@
+{
+  "query": "UPDATE settings \nSET value = 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663330970657/VOzbLlLmOwpiDjDO.png', \n    updatedAt = NOW() \nWHERE `key` = 'popup_banner_image';\n\nUPDATE settings \nSET value = 'SELAMAT DATANG DI LOOTSPHERE!', \n    updatedAt = NOW() \nWHERE `key` = 'popup_banner_title';\n\nUPDATE settings \nSET value = 'Store Top-Up Game & Voucher Digital Terpercaya. Harga Termurah, Proses Cepat, Aman Terpercaya. Mulai belanja sekarang!', \n    updatedAt = NOW() \nWHERE `key` = 'popup_banner_description';",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3YwhzD4WBVhoxxj.root --database TsfpQeBhvsiWm92FvRhwoU --execute UPDATE settings \nSET value = 'https://files.manuscdn.com/user_upload_by_module/session_file/310519663330970657/VOzbLlLmOwpiDjDO.png', \n    updatedAt = NOW() \nWHERE `key` = 'popup_banner_image';\n\nUPDATE settings \nSET value = 'SELAMAT DATANG DI LOOTSPHERE!', \n    updatedAt = NOW() \nWHERE `key` = 'popup_banner_title';\n\nUPDATE settings \nSET value = 'Store Top-Up Game & Voucher Digital Terpercaya. Harga Termurah, Proses Cepat, Aman Terpercaya. Mulai belanja sekarang!', \n    updatedAt = NOW() \nWHERE `key` = 'popup_banner_description';",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 470
+}
