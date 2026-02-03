@@ -211,7 +211,9 @@ export default function Home() {
         {/* All Brands by Category */}
         {categories?.map((category) => {
           const categoryBrands = allBrands?.filter(b => b.categoryId === category.id).sort((a, b) => a.name.localeCompare(b.name));
-          if (!categoryBrands || categoryBrands.length === 0) return null;
+          // DEBUG: Always show category section, even if empty
+          console.log(`[Category ${category.name}] brands:`, categoryBrands?.length);
+          // REMOVED: if (!categoryBrands || categoryBrands.length === 0) return null;
 
           const isExpanded = expandedCategories[category.id] || false;
           const displayBrands = isExpanded ? categoryBrands : categoryBrands.slice(0, 16);
@@ -227,30 +229,36 @@ export default function Home() {
                   </span>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-                  {displayBrands.map((brand) => (
-                    <Link key={brand.id} href={`/brand/${brand.slug}`}>
-                      <Card className="product-card-hover bg-card border-border overflow-hidden cursor-pointer">
-                        <div className="aspect-square bg-secondary flex items-center justify-center p-4">
-                          {brand.logoUrl ? (
-                            <img
-                              src={brand.logoUrl}
-                              alt={brand.name}
-                              className="w-full h-full object-contain"
-                            />
-                          ) : (
-                            <Gamepad2 className="h-16 w-16 text-muted-foreground" />
-                          )}
-                        </div>
-                        <CardContent className="p-3">
-                          <h3 className="font-semibold text-sm text-foreground text-center line-clamp-2">
-                            {brand.name}
-                          </h3>
-                        </CardContent>
-                      </Card>
-                    </Link>
-                  ))}
-                </div>
+                {categoryBrands && categoryBrands.length > 0 ? (
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                    {displayBrands.map((brand) => (
+                      <Link key={brand.id} href={`/brand/${brand.slug}`}>
+                        <Card className="product-card-hover bg-card border-border overflow-hidden cursor-pointer">
+                          <div className="aspect-square bg-secondary flex items-center justify-center p-4">
+                            {brand.logoUrl ? (
+                              <img
+                                src={brand.logoUrl}
+                                alt={brand.name}
+                                className="w-full h-full object-contain"
+                              />
+                            ) : (
+                              <Gamepad2 className="h-16 w-16 text-muted-foreground" />
+                            )}
+                          </div>
+                          <CardContent className="p-3">
+                            <h3 className="font-semibold text-sm text-foreground text-center line-clamp-2">
+                              {brand.name}
+                            </h3>
+                          </CardContent>
+                        </Card>
+                      </Link>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="text-center py-12 text-muted-foreground">
+                    <p>Tidak ada brands tersedia untuk kategori ini. Debug: allBrands={allBrands?.length}, categoryBrands={categoryBrands?.length}</p>
+                  </div>
+                )}
 
                 {hasMore && (
                   <div className="flex justify-center mt-8">
