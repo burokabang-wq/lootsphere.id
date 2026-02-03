@@ -2,6 +2,9 @@ import { z } from 'zod';
 import { router, protectedProcedure } from '../_core/trpc';
 import { storagePut } from '../storage';
 import { randomBytes } from 'crypto';
+import { getDb } from '../db';
+import { products } from '../../drizzle/schema';
+import { eq } from 'drizzle-orm';
 
 // Helper to generate random file suffix to prevent enumeration
 function randomSuffix(): string {
@@ -145,4 +148,36 @@ export const uploadRouter = router({
         message: 'Image uploaded successfully'
       };
     }),
+
+  // Bulk fetch product images from external sources
+  bulkFetchProductImages: protectedProcedure
+    .mutation(async () => {
+      const db = await getDb();
+      if (!db) throw new Error('Database not available');
+      
+      // Get all products without logoUrl
+      const allProducts = await db.select().from(products).where(eq(products.logoUrl, ''));
+      
+      let successCount = 0;
+      let failedCount = 0;
+      
+      for (const product of allProducts) {
+        try {
+          // Try to fetch product image from brand logoUrl or generate placeholder
+          // For now, we'll skip products without images
+          // In future, integrate with external API to fetch product images
+          failedCount++;
+        } catch (error) {
+          failedCount++;
+        }
+      }
+      
+      return {
+        success: successCount,
+        failed: failedCount,
+        total: allProducts.length,
+        message: `Fetched ${successCount} product images, ${failedCount} failed`
+      };
+    }),
 });
+

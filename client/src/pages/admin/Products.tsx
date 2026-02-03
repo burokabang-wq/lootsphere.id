@@ -2,7 +2,7 @@ import SimpleAdminLayout from "@/components/SimpleAdminLayout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { trpc } from "@/lib/trpc";
-import { ArrowLeft, Package, Trash2, Edit, Upload } from "lucide-react";
+import { ArrowLeft, Package, Trash2, Edit, Upload, Download } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import {
@@ -35,6 +35,8 @@ export default function AdminProducts() {
   const [editDialogOpen, setEditDialogOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<any>(null);
   const [editForm, setEditForm] = useState({ logoUrl: '', description: '' });
+  const [isBulkFetching, setIsBulkFetching] = useState(false);
+  const bulkFetchImagesMutation = trpc.upload.bulkFetchProductImages.useMutation();
 
   const brandsQuery = trpc.brands.list.useQuery();
   const productsQuery = trpc.products.list.useQuery(
@@ -137,14 +139,36 @@ export default function AdminProducts() {
               <p className="text-sm text-muted-foreground">
                 Click on a brand to view and manage its products
               </p>
-              <Button
-                variant="destructive"
-                onClick={() => setDeleteAllDialogOpen(true)}
-                disabled={!brandsQuery.data || brandsQuery.data.length === 0}
-              >
-                <Trash2 className="mr-2 h-4 w-4" />
-                Delete All Products
-              </Button>
+              <div className="flex gap-2">
+                <Button
+                  variant="outline"
+                  onClick={async () => {
+                    setIsBulkFetching(true);
+                    try {
+                      const result = await bulkFetchImagesMutation.mutateAsync();
+                      toast.success(`Fetched ${result.success} product images, ${result.failed} failed`);
+                      productsQuery.refetch();
+                      allProductsQuery.refetch();
+                    } catch (error) {
+                      toast.error("Failed to fetch product images");
+                    } finally {
+                      setIsBulkFetching(false);
+                    }
+                  }}
+                  disabled={isBulkFetching || !allProductsQuery.data || allProductsQuery.data.length === 0}
+                >
+                  <Download className="mr-2 h-4 w-4" />
+                  {isBulkFetching ? "Fetching..." : "Auto-Fetch All Product Images"}
+                </Button>
+                <Button
+                  variant="destructive"
+                  onClick={() => setDeleteAllDialogOpen(true)}
+                  disabled={!brandsQuery.data || brandsQuery.data.length === 0}
+                >
+                  <Trash2 className="mr-2 h-4 w-4" />
+                  Delete All Products
+                </Button>
+              </div>
             </div>
 
             {brandsQuery.isLoading ? (

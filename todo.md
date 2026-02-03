@@ -680,3 +680,24 @@
 - [ ] Deploy safe migration script to Railway
 - [ ] Verify all settings preserved after deployment
 - [ ] Test that future deployments won't reset data
+
+
+## Phase 83 - Fix Products Display & Bulk Image Fetch
+- [ ] Integrate products query from database to homepage
+- [ ] Display brands on homepage (not individual products)
+- [ ] Show denomination list when brand is clicked
+- [ ] Order denominations from lowest to highest price
+- [ ] Add bulk auto-fetch product images button in Product Management
+- [ ] Implement batch product image fetching from external sources
+- [ ] Add progress indicator for bulk product image fetch
+- [ ] Test products display on homepage locally
+- [ ] Deploy to Railway and verify on lootsphere.my.id
+
+## Phase 67 - Homepage Product Display & Bulk Product Image Fetch
+- [x] Add bulkFetchProductImages procedure to upload router
+- [x] Update homepage to display products from database
+- [x] Add "Produk Populer" section to show top 20 products
+- [ ] Complete bulkFetchProductImages implementation with external API
+- [ ] Add "Auto-Fetch All Product Images" button to Product Management page
+- [ ] Test product display on homepage
+- [ ] Deploy to Railway and verify on lootsphere.my.id
