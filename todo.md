@@ -1288,3 +1288,10 @@
 - [x] Close chat window and reopen pre-chat modal on back click
 - [x] Reset any filled form data
 - [x] Test back navigation flow
+
+## Phase 135 - Fix Back Button Visibility and Session Continuation
+- [x] Make back button visible in active chat sessions (not just before chat starts)
+- [x] Ensure back button doesn't clear session when clicked
+- [x] When user returns to Live Chat via pre-chat modal, continue existing session
+- [x] Don't create new session if one already exists
+- [x] Test back navigation with active session

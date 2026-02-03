@@ -55,7 +55,11 @@ export function ChatWidget() {
     localStorage.setItem("chat_customer_name", name);
     localStorage.setItem("chat_customer_purpose", purpose);
     setIsOpen(true); // Open chat window immediately
-    createSession.mutate({ customerName: `${name} (${purpose})` });
+    
+    // Only create new session if one doesn't exist
+    if (!sessionId) {
+      createSession.mutate({ customerName: `${name} (${purpose})` });
+    }
   };
 
   // Send message mutation
@@ -127,11 +131,9 @@ export function ChatWidget() {
 
   const handleBackToPreChat = () => {
     // Close chat window and reopen pre-chat modal
+    // DON'T reset session data so user can continue same session
     setIsOpen(false);
     setShowPreChat(true);
-    // Reset any form data if needed
-    setCustomerName("");
-    setCustomerPurpose("");
   };
 
   return (
@@ -174,15 +176,14 @@ export function ChatWidget() {
               </div>
             </div>
             <div className="flex items-center gap-2">
-              {!isStarted && (
-                <button
-                  onClick={handleBackToPreChat}
-                  className="hover:bg-white/20 rounded-full p-1 transition-colors"
-                  title="Kembali"
-                >
-                  <ArrowLeft className="w-5 h-5" />
-                </button>
-              )}
+              {/* Always show back button to allow choosing WhatsApp */}
+              <button
+                onClick={handleBackToPreChat}
+                className="hover:bg-white/20 rounded-full p-1 transition-colors"
+                title="Kembali"
+              >
+                <ArrowLeft className="w-5 h-5" />
+              </button>
               {isStarted && (
                 <button
                   onClick={handleEndChat}
