@@ -45,8 +45,11 @@ async function runMigrations() {
             await connection.query(statement);
             console.log(`  ✅ Statement ${i + 1}/${statements.length} executed`);
           } catch (error) {
-            // Ignore "table already exists" errors
-            if (error.code === 'ER_TABLE_EXISTS_ERROR' || error.message.includes('already exists')) {
+            // Ignore "table already exists" and "duplicate column" errors
+            if (error.code === 'ER_TABLE_EXISTS_ERROR' || 
+                error.code === 'ER_DUP_FIELDNAME' || 
+                error.code === 'ER_DUP_KEYNAME' ||
+                error.message.includes('already exists')) {
               console.log(`  ⚠️  Statement ${i + 1}/${statements.length} skipped (already exists)`);
             } else {
               console.error(`  ❌ Error executing statement ${i + 1}:`, error.message);
