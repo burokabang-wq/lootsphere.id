@@ -648,3 +648,35 @@
 - [ ] Test auto-fetch with real Railway data locally
 - [ ] Deploy to Railway via GitHub
 - [ ] Verify user's admin panel data not overwritten
+
+
+## Phase 82 - Fix Data Loss Issue & Restore User Settings
+- [x] Disable destructive DROP COLUMN logic in migrate-railway.mjs
+- [x] Change migration to only ADD missing columns/tables (never DROP)
+- [ ] Check Railway database for any recoverable data
+- [ ] Check Railway deployment logs for data backup
+- [ ] Restore user's store settings (logo, name, description, contact)
+- [ ] Restore user's brand data with logos
+- [ ] Restore user's banner images
+- [ ] Restore user's payment gateway settings
+- [ ] Deploy safe migration script to Railway
+- [ ] Verify all user settings preserved after deployment
+- [ ] Test that future deployments won't reset data
+
+
+## Phase 82 - Fix Data Loss Issue & Restore ALL User Settings
+- [x] Disable destructive DROP COLUMN logic in migrate-railway.mjs
+- [x] Change migration to only ADD missing columns/tables (never DROP)
+- [ ] Check Railway database for any recoverable data
+- [ ] Restore ALL admin panel configurations:
+  - [ ] Store settings (logo, name, description, contact info, social media)
+  - [ ] Brand data with logos
+  - [ ] Banner images with ordering
+  - [ ] Payment gateway settings (API keys, webhooks)
+  - [ ] Digiflazz integration settings
+  - [ ] Email/SMTP settings
+  - [ ] WhatsApp notification settings
+  - [ ] Any other custom configurations
+- [ ] Deploy safe migration script to Railway
+- [ ] Verify all settings preserved after deployment
+- [ ] Test that future deployments won't reset data

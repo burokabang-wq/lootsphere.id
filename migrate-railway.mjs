@@ -54,10 +54,9 @@ async function runMigrations() {
               );
               
               if (columns.length > 0) {
-                console.log(`  ⚠️  Column ${columnName} already exists in ${tableName}, dropping old column first...`);
-                // Drop the old column to use the latest definition
-                await connection.query(`ALTER TABLE \`${tableName}\` DROP COLUMN \`${columnName}\``);
-                console.log(`  ✅ Dropped old column ${columnName}`);
+                console.log(`  ⚠️  Column ${columnName} already exists in ${tableName}, skipping to preserve data...`);
+                // SKIP adding column to preserve existing data
+                continue;
               }
             }
             

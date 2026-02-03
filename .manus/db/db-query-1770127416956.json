@@ -1,0 +1,17 @@
+{
+  "query": "\nSELECT \n  (SELECT COUNT(*) FROM settings) as settings_count,\n  (SELECT COUNT(*) FROM brands) as brands_count,\n  (SELECT COUNT(*) FROM banners) as banners_count,\n  (SELECT COUNT(*) FROM adminUsers) as admin_count,\n  (SELECT COUNT(*) FROM products) as products_count;\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3YwhzD4WBVhoxxj.root --database TsfpQeBhvsiWm92FvRhwoU --execute \nSELECT \n  (SELECT COUNT(*) FROM settings) as settings_count,\n  (SELECT COUNT(*) FROM brands) as brands_count,\n  (SELECT COUNT(*) FROM banners) as banners_count,\n  (SELECT COUNT(*) FROM adminUsers) as admin_count,\n  (SELECT COUNT(*) FROM products) as products_count;\n",
+  "rows": [
+    {
+      "settings_count": "0",
+      "brands_count": "0",
+      "banners_count": "0",
+      "admin_count": "1",
+      "products_count": "0"
+    }
+  ],
+  "messages": [],
+  "stdout": "settings_count\tbrands_count\tbanners_count\tadmin_count\tproducts_count\n0\t0\t0\t1\t0\n",
+  "stderr": "",
+  "execution_time_ms": 354
+}
