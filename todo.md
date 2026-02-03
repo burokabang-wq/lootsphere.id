@@ -456,3 +456,10 @@
 - [x] Test admin login from Indonesian IP
 - [x] Test admin login block from non-Indonesian IP
 - [x] Fix redirect loop when accessing /admin directly after login
+
+## Phase 56 - Remove OAuth Prompt from Admin Panel (Future Task)
+- [ ] Create AdminDashboardLayout component without OAuth dependency
+- [ ] Replace DashboardLayout with AdminDashboardLayout in all admin pages
+- [ ] Remove useAuth() calls from all admin pages
+- [ ] Test all admin pages functionality without OAuth
+- [ ] Ensure no breaking changes in admin panel features
