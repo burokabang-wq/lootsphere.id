@@ -1282,3 +1282,9 @@
 - [x] Reset all chat states
 - [x] Close chat window after ending
 - [x] Test end chat flow
+
+## Phase 134 - Add Back Button to Return to Pre-Chat Modal
+- [x] Add back button in chat header when chat not started yet
+- [x] Close chat window and reopen pre-chat modal on back click
+- [x] Reset any filled form data
+- [x] Test back navigation flow
