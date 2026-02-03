@@ -1,4 +1,3 @@
-import { useAuth } from "@/_core/hooks/useAuth";
 import SimpleAdminLayout from "@/components/SimpleAdminLayout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -11,7 +10,6 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 export default function AdminBanners() {
-  const { user, loading } = useAuth();
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingBanner, setEditingBanner] = useState<any>(null);
   const [name, setName] = useState("");
@@ -90,26 +88,7 @@ export default function AdminBanners() {
     }
   };
 
-  if (loading) {
-    return (
-      <SimpleAdminLayout>
-        <div className="flex items-center justify-center h-96">
-          <Loader2 className="h-8 w-8 animate-spin" />
-        </div>
-      </SimpleAdminLayout>
-    );
-  }
 
-  if (!user || user.role !== "admin") {
-    return (
-      <SimpleAdminLayout>
-        <div className="text-center py-12">
-          <h2 className="text-2xl font-bold">Access Denied</h2>
-          <p className="text-muted-foreground mt-2">You need admin privileges to access this page.</p>
-        </div>
-      </SimpleAdminLayout>
-    );
-  }
 
   return (
     <SimpleAdminLayout>

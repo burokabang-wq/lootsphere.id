@@ -1,4 +1,3 @@
-import { useAuth } from "@/_core/hooks/useAuth";
 import SimpleAdminLayout from "@/components/SimpleAdminLayout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -29,7 +28,6 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
 export default function AdminProducts() {
-  const { user, loading } = useAuth();
   const [selectedBrandId, setSelectedBrandId] = useState<number | null>(null);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [deleteAllDialogOpen, setDeleteAllDialogOpen] = useState(false);
@@ -106,12 +104,6 @@ export default function AdminProducts() {
       toast.error("Failed to update product");
     }
   };
-
-  if (loading) return null;
-  if (!user || user.role !== 'admin') {
-    window.location.href = '/';
-    return null;
-  }
 
   const selectedBrand = brandsQuery.data?.find(b => b.id === selectedBrandId);
 

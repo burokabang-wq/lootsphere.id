@@ -1,4 +1,3 @@
-import { useAuth } from "@/_core/hooks/useAuth";
 import SimpleAdminLayout from "@/components/SimpleAdminLayout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -16,7 +15,6 @@ import { Pencil, Image as ImageIcon, Link as LinkIcon, Upload, Trash2 } from "lu
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export default function AdminBrands() {
-  const { user, loading } = useAuth();
   const [editingBrand, setEditingBrand] = useState<any>(null);
   const [brandName, setBrandName] = useState("");
   const [categoryId, setCategoryId] = useState<number>(1);
@@ -130,12 +128,6 @@ export default function AdminBrands() {
       toast.error("Failed to delete brand");
     }
   };
-
-  if (loading) return null;
-  if (!user || user.role !== 'admin') {
-    window.location.href = '/';
-    return null;
-  }
 
   return (
     <SimpleAdminLayout>

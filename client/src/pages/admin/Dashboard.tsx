@@ -1,18 +1,10 @@
-import { useAuth } from "@/_core/hooks/useAuth";
 import SimpleAdminLayout from "@/components/SimpleAdminLayout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { trpc } from "@/lib/trpc";
 import { ShoppingCart, Package, DollarSign, TrendingUp } from "lucide-react";
 
 export default function AdminDashboard() {
-  const { user, loading } = useAuth();
   const { data: stats } = trpc.orders.stats.useQuery();
-
-  if (loading) return null;
-  if (!user || user.role !== 'admin') {
-    window.location.href = '/';
-    return null;
-  }
 
   return (
     <SimpleAdminLayout>

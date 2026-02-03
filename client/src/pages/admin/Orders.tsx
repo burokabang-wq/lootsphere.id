@@ -1,4 +1,3 @@
-import { useAuth } from "@/_core/hooks/useAuth";
 import SimpleAdminLayout from "@/components/SimpleAdminLayout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -20,7 +19,6 @@ import {
 type OrderStatus = 'all' | 'pending' | 'processing' | 'completed' | 'failed';
 
 export default function AdminOrders() {
-  const { user, loading } = useAuth();
   const [statusFilter, setStatusFilter] = useState<OrderStatus>('all');
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [deleteAllDialogOpen, setDeleteAllDialogOpen] = useState(false);
@@ -32,12 +30,6 @@ export default function AdminOrders() {
   const orders = allOrders?.filter(order => 
     statusFilter === 'all' || order.status === statusFilter
   );
-
-  if (loading) return null;
-  if (!user || user.role !== 'admin') {
-    window.location.href = '/';
-    return null;
-  }
 
   const getStatusBadge = (status: string) => {
     const variants: Record<string, { variant: any; icon: any }> = {

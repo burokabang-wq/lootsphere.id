@@ -1,4 +1,3 @@
-import { useAuth } from "@/_core/hooks/useAuth";
 import SimpleAdminLayout from "@/components/SimpleAdminLayout";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -7,16 +6,9 @@ import { Loader2, RefreshCw, CheckCircle, XCircle, Clock } from "lucide-react";
 import { toast } from "sonner";
 
 export default function AdminSync() {
-  const { user, loading } = useAuth();
   const { data: syncLogs, refetch: refetchLogs } = trpc.digiflazz.getSyncLogs.useQuery({ limit: 10 });
   const { data: balance } = trpc.digiflazz.checkBalance.useQuery();
   const syncMutation = trpc.digiflazz.syncProducts.useMutation();
-
-  if (loading) return null;
-  if (!user || user.role !== 'admin') {
-    window.location.href = '/';
-    return null;
-  }
 
   const handleSync = async () => {
     try {

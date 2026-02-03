@@ -1,4 +1,3 @@
-import { useAuth } from "@/_core/hooks/useAuth";
 import SimpleAdminLayout from "@/components/SimpleAdminLayout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -12,7 +11,6 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 export default function AdminSettings() {
-  const { user, loading } = useAuth();
   const [digiflazzUsername, setDigiflazzUsername] = useState("");
   const [digiflazzApiKey, setDigiflazzApiKey] = useState("");
   const [tokopayMerchantId, setTokopayMerchantId] = useState("");
@@ -146,12 +144,6 @@ export default function AdminSettings() {
     navigator.clipboard.writeText(text);
     toast.success(`${label} copied to clipboard`);
   };
-
-  if (loading) return null;
-  if (!user || user.role !== 'admin') {
-    window.location.href = '/';
-    return null;
-  }
 
   return (
     <SimpleAdminLayout>
