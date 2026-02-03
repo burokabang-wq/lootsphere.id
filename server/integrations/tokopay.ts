@@ -9,35 +9,23 @@ interface TokopayOrderItem {
   image_url?: string;
 }
 
-interface TokopayCreateOrderRequest {
-  merchant_id: string;
-  kode_channel: string;
-  reff_id: string;
-  amount: number;
-  customer_name: string;
-  customer_email: string;
-  customer_phone?: string;
-  redirect_url?: string;
-  expired_ts?: number;
-  items?: TokopayOrderItem[];
-  signature: string;
-}
-
 interface TokopayCreateOrderResponse {
   status: string;
-  message: string;
+  message?: string;
   data: {
-    no_pembayaran: string;
+    nomor_va?: string;
+    panduan_pembayaran?: string;
+    pay_url?: string;
     total_bayar: number;
-    url_pembayaran: string;
-    expired_ts: number;
+    total_diterima: number;
+    trx_id: string;
   };
 }
 
 interface TokopayCheckStatusResponse {
   status: string;
-  message: string;
-  data: {
+  message?: string;
+  data?: {
     trx_id: string;
     merchant_id: string;
     reff_id: string;
@@ -54,6 +42,20 @@ interface TokopayCheckStatusResponse {
   };
 }
 
+interface TokopayCallbackData {
+  merchant_id: string;
+  trx_id: string;
+  reff_id: string;
+  status: string;
+  amount: number;
+  fee?: number;
+  customer_name?: string;
+  customer_email?: string;
+  payment_channel?: string;
+  paid_at?: string;
+  signature: string;
+}
+
 export class TokopayClient {
   private merchantId: string;
   private secretKey: string;
@@ -64,11 +66,13 @@ export class TokopayClient {
     this.secretKey = secretKey;
   }
 
-  private generateSignature(data: string): string {
-    return crypto
-      .createHmac('sha256', this.secretKey)
-      .update(data)
-      .digest('hex');
+  /**
+   * Generate MD5 signature according to Tokopay documentation
+   * Formula: md5(merchant_id:secret:ref_id)
+   */
+  private generateSignature(reffId: string): string {
+    const signatureData = `${this.merchantId}:${this.secretKey}:${reffId}`;
+    return crypto.createHash('md5').update(signatureData).digest('hex');
   }
 
   async getPaymentChannels(): Promise<any> {
@@ -86,6 +90,10 @@ export class TokopayClient {
     }
   }
 
+  /**
+   * Create order using simple GET method according to Tokopay documentation
+   * Endpoint: GET https://api.tokopay.id/v1/order?merchant=[MERCHANT_ID]&secret=[SECRET]&ref_id=[REF_ID]&nominal=[NOMINAL]&metode=[KODE_METODE]
+   */
   async createOrder(params: {
     kodeChannel: string;
     reffId: string;
@@ -98,53 +106,53 @@ export class TokopayClient {
     items?: TokopayOrderItem[];
   }): Promise<TokopayCreateOrderResponse> {
     try {
-      const expiredTs = params.expiredMinutes 
-        ? Math.floor(Date.now() / 1000) + (params.expiredMinutes * 60)
-        : Math.floor(Date.now() / 1000) + (60 * 60); // Default 1 hour
+      // Build query parameters according to documentation
+      const queryParams = new URLSearchParams({
+        merchant: this.merchantId,
+        secret: this.secretKey,
+        ref_id: params.reffId,
+        nominal: params.amount.toString(),
+        metode: params.kodeChannel,
+      });
 
-      const signatureData = `${this.merchantId}:${params.kodeChannel}:${params.amount}:${params.reffId}`;
-      const signature = this.generateSignature(signatureData);
+      const url = `${this.baseUrl}/order?${queryParams.toString()}`;
+      
+      console.log('[Tokopay] Creating order with URL:', url.replace(this.secretKey, '***'));
 
-      const data: TokopayCreateOrderRequest = {
-        merchant_id: this.merchantId,
-        kode_channel: params.kodeChannel,
-        reff_id: params.reffId,
-        amount: params.amount,
-        customer_name: params.customerName,
-        customer_email: params.customerEmail,
-        customer_phone: params.customerPhone,
-        redirect_url: params.redirectUrl,
-        expired_ts: expiredTs,
-        items: params.items,
-        signature,
-      };
-
-      const response = await axios.post(`${this.baseUrl}/order`, data, {
+      const response = await axios.get(url, {
         headers: {
           'Content-Type': 'application/json',
         },
       });
 
+      console.log('[Tokopay] Create order response:', JSON.stringify(response.data, null, 2));
+
       return response.data;
     } catch (error: any) {
-      console.error('[Tokopay] Error creating order:', error.message);
+      console.error('[Tokopay] Error creating order:', error.response?.data || error.message);
       throw error;
     }
   }
 
+  /**
+   * Check order status using GET method
+   * Endpoint: GET https://api.tokopay.id/v1/order?merchant=[MERCHANT_ID]&secret=[SECRET]&ref_id=[REF_ID]
+   */
   async checkOrderStatus(reffId: string): Promise<TokopayCheckStatusResponse> {
     try {
-      const signatureData = `${this.merchantId}:${reffId}`;
-      const signature = this.generateSignature(signatureData);
+      const queryParams = new URLSearchParams({
+        merchant: this.merchantId,
+        secret: this.secretKey,
+        ref_id: reffId,
+      });
 
-      const response = await axios.get(
-        `${this.baseUrl}/order?merchant_id=${this.merchantId}&reff_id=${reffId}&signature=${signature}`,
-        {
-          headers: {
-            'Content-Type': 'application/json',
-          },
-        }
-      );
+      const url = `${this.baseUrl}/order?${queryParams.toString()}`;
+
+      const response = await axios.get(url, {
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
 
       return response.data;
     } catch (error) {
@@ -153,18 +161,33 @@ export class TokopayClient {
     }
   }
 
-  async handleCallback(callbackData: any): Promise<boolean> {
+  /**
+   * Verify callback signature according to Tokopay documentation
+   * Formula: md5(merchant_id:secret:ref_id)
+   */
+  verifyCallbackSignature(callbackData: TokopayCallbackData): boolean {
     try {
-      const { merchant_id, reff_id, amount, signature } = callbackData;
+      const expectedSignature = this.generateSignature(callbackData.reff_id);
       
-      const signatureData = `${merchant_id}:${reff_id}:${amount}`;
-      const expectedSignature = this.generateSignature(signatureData);
+      console.log('[Tokopay] Callback signature verification:', {
+        received: callbackData.signature,
+        expected: expectedSignature,
+        match: callbackData.signature === expectedSignature,
+      });
 
-      return signature === expectedSignature;
+      return callbackData.signature === expectedSignature;
     } catch (error) {
-      console.error('[Tokopay] Error handling callback:', error);
+      console.error('[Tokopay] Error verifying callback signature:', error);
       return false;
     }
+  }
+
+  /**
+   * Handle callback webhook from Tokopay
+   * @deprecated Use verifyCallbackSignature instead
+   */
+  async handleCallback(callbackData: any): Promise<boolean> {
+    return this.verifyCallbackSignature(callbackData);
   }
 }
 

@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
 import { ThemeName, themes } from '@/lib/themes';
 import { trpc } from '@/lib/trpc';
 

@@ -1122,4 +1122,21 @@
 - [x] Remove /admin/theme route from App.tsx
 - [x] Remove Theme menu item from DashboardLayout sidebar
 - [x] Test theme settings accessible from Settings page (verified Tema tab works, Gaming theme active)
-- [ ] Deploy updated Settings page with theme configuration
+- [x] Deploy updated Settings page with theme configuration (checkpoint 2be3d55e)
+
+## Phase 108 - Fix Nested Anchor Tag Error on Homepage
+- [x] Identify source of nested <a> tag error on homepage (error already resolved from previous Navigation fix in Phase 100)
+- [x] Fix nested anchor structure (already fixed - Navigation dropdown uses onClick instead of Link wrapper)
+- [x] Test to verify error is resolved (no console errors on homepage, scrolled and verified)
+- [x] No deployment needed (fix already deployed in checkpoint c0bfb426)
+
+## Phase 109 - Fix Tokopay Integration According to Official Documentation
+- [x] Study Tokopay integration documentation (https://docs.tokopay.id/)
+- [x] Review current Tokopay implementation in codebase
+- [x] Identify discrepancies (POST→GET, HMAC-SHA256→MD5, wrong signature formula, callback verification)
+- [x] Fix API endpoint from POST to GET with query parameters
+- [x] Fix signature generation from HMAC-SHA256 to MD5
+- [x] Fix callback signature verification (md5(merchant_id:secret:ref_id))
+- [x] Update response field mapping to match documentation (trx_id, pay_url, total_bayar)
+- [ ] Test payment creation and callback processing (will test after deploy)
+- [ ] Deploy corrected Tokopay integration

@@ -58,14 +58,14 @@ export const paymentRouter = router({
         // Create transaction record
         const transaction = await db.createTransaction({
           orderId: order.id,
-          transactionNumber: paymentResponse.data.no_pembayaran,
+          transactionNumber: paymentResponse.data.trx_id,
           paymentGateway: 'tokopay',
           paymentMethod: input.paymentMethod,
           amount: order.totalAmount,
-          gatewayTransactionId: paymentResponse.data.no_pembayaran,
+          gatewayTransactionId: paymentResponse.data.trx_id,
           gatewayResponse: JSON.stringify(paymentResponse),
-          paymentUrl: paymentResponse.data.url_pembayaran,
-          expiredAt: new Date(paymentResponse.data.expired_ts * 1000),
+          paymentUrl: paymentResponse.data.pay_url || '',
+          expiredAt: new Date(Date.now() + 60 * 60 * 1000), // Default 1 hour expiry
         });
 
         // Update order status
@@ -77,9 +77,9 @@ export const paymentRouter = router({
         return {
           success: true,
           transactionNumber: transaction.transactionNumber,
-          paymentUrl: paymentResponse.data.url_pembayaran,
+          paymentUrl: paymentResponse.data.pay_url || '',
           totalAmount: paymentResponse.data.total_bayar,
-          expiredAt: new Date(paymentResponse.data.expired_ts * 1000),
+          expiredAt: new Date(Date.now() + 60 * 60 * 1000), // Default 1 hour expiry
         };
       } catch (error: any) {
         console.error('[Payment] Error creating payment:', error);
