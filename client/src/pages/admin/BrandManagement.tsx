@@ -42,6 +42,20 @@ export function BrandManagement() {
     },
   });
 
+  const fetchLogoMutation = trpc.brands.fetchLogo.useMutation({
+    onSuccess: (result) => {
+      if (result.success && result.logoUrl) {
+        toast({ title: 'Success', description: 'Logo fetched successfully' });
+      } else {
+        toast({ title: 'Warning', description: result.error || 'Could not fetch logo', variant: 'destructive' });
+      }
+    },
+  });
+
+  // Bulk fetch state
+  const [isBulkFetching, setIsBulkFetching] = useState(false);
+  const [bulkFetchProgress, setBulkFetchProgress] = useState({ current: 0, total: 0 });
+
   // Form state
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingBrand, setEditingBrand] = useState<any>(null);
@@ -91,6 +105,61 @@ export function BrandManagement() {
     setFormData({ ...formData, logoUrl: imageData });
   };
 
+  const handleBulkFetchLogos = async () => {
+    if (!brands || brands.length === 0) {
+      toast({ title: 'No brands', description: 'No brands available to fetch logos', variant: 'destructive' });
+      return;
+    }
+
+    if (!confirm(`Fetch logos for all ${brands.length} brands? This may take a few minutes.`)) {
+      return;
+    }
+
+    setIsBulkFetching(true);
+    setBulkFetchProgress({ current: 0, total: brands.length });
+
+    let successCount = 0;
+    let failCount = 0;
+
+    for (let i = 0; i < brands.length; i++) {
+      const brand = brands[i];
+      setBulkFetchProgress({ current: i + 1, total: brands.length });
+
+      try {
+        const result = await fetchLogoMutation.mutateAsync({
+          appName: brand.name,
+          country: 'us',
+        });
+
+        if (result.success && result.logoUrl) {
+          // Update brand with fetched logo
+          await updateBrandMutation.mutateAsync({
+            id: brand.id,
+            logoUrl: result.logoUrl,
+          });
+          successCount++;
+        } else {
+          failCount++;
+        }
+      } catch (error) {
+        console.error(`Failed to fetch logo for ${brand.name}:`, error);
+        failCount++;
+      }
+
+      // Small delay to avoid rate limiting
+      await new Promise(resolve => setTimeout(resolve, 500));
+    }
+
+    setIsBulkFetching(false);
+    setBulkFetchProgress({ current: 0, total: 0 });
+    utils.brands.list.invalidate();
+
+    toast({
+      title: 'Bulk fetch completed',
+      description: `Successfully fetched ${successCount} logos. Failed: ${failCount}`,
+    });
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -129,14 +198,32 @@ export function BrandManagement() {
             Manage game and product brands with logos
           </p>
         </div>
-        <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-          <DialogTrigger asChild>
-            <Button onClick={resetForm}>
-              <Plus className="mr-2 h-4 w-4" />
-              Add Brand
-            </Button>
-          </DialogTrigger>
-          <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+        <div className="flex gap-2">
+          <Button
+            variant="outline"
+            onClick={handleBulkFetchLogos}
+            disabled={isBulkFetching || !brands || brands.length === 0}
+          >
+            {isBulkFetching ? (
+              <>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                Fetching {bulkFetchProgress.current}/{bulkFetchProgress.total}
+              </>
+            ) : (
+              <>
+                <ExternalLink className="mr-2 h-4 w-4" />
+                Auto-Fetch All Logos
+              </>
+            )}
+          </Button>
+          <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+            <DialogTrigger asChild>
+              <Button onClick={resetForm}>
+                <Plus className="mr-2 h-4 w-4" />
+                Add Brand
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
             <DialogHeader>
               <DialogTitle>{editingBrand ? 'Edit Brand' : 'Add New Brand'}</DialogTitle>
               <DialogDescription>
@@ -243,6 +330,7 @@ export function BrandManagement() {
             </form>
           </DialogContent>
         </Dialog>
+        </div>
       </div>
 
       {/* Brands Grid */}

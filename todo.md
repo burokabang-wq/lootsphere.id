@@ -636,3 +636,15 @@
 - [ ] Test all image uploads locally and verify S3 CDN URLs
 - [ ] Deploy to Railway and test on lootsphere.my.id
 - [ ] Verify all images load fast from S3 CDN on production
+
+
+## Phase 81 - Auto-Fetch Logo for All Brands (Following Correct Workflow)
+- [x] Export all data from Railway MySQL database (not needed - same DB)
+- [x] Import Railway data to Manus MySQL database (not needed - same DB)
+- [x] Verify all user-edited data preserved in Manus (same DB shared)
+- [x] Add bulk auto-fetch logo button in Brand Management page
+- [x] Implement batch logo fetching from App Store/Google Play
+- [x] Add progress indicator for bulk fetch operation
+- [ ] Test auto-fetch with real Railway data locally
+- [ ] Deploy to Railway via GitHub
+- [ ] Verify user's admin panel data not overwritten
