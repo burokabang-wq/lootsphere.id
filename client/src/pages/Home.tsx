@@ -69,7 +69,7 @@ export default function Home() {
         {/* Categories Quick Access */}
         <section className="py-12 bg-card/50">
           <div className="container">
-            <div className="grid grid-cols-4 gap-6">
+            <div className="grid grid-cols-3 gap-6">
               <Card className="gaming-border bg-card hover:gaming-glow transition-all cursor-pointer">
                 <CardContent className="p-6 text-center">
                   <Gamepad2 className="h-12 w-12 mx-auto mb-4 text-primary" />

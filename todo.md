@@ -1226,3 +1226,7 @@
 - [x] Reduce image height on mobile devices
 - [x] Create more compact layout for price and discount info
 - [x] Test on mobile devices
+
+## Phase 125 - Change Category Cards to 3 Columns
+- [x] Update category cards grid from 4 columns to 3 columns
+- [x] Test on mobile and desktop
