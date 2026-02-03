@@ -1255,3 +1255,9 @@
 - [x] Decrease font sizes for mobile
 - [x] Make floating button smaller on mobile
 - [x] Test on mobile devices
+
+## Phase 130 - Fix Slow Popup Appearance in Live Chat
+- [x] Optimize pre-chat modal rendering speed
+- [x] Reduce animation delays
+- [x] Preload settings data for faster WhatsApp number fetch
+- [x] Test popup speed on mobile and desktop

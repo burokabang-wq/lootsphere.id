@@ -40,13 +40,13 @@ export function ChatWidget() {
       setSessionId(data.sessionId);
       localStorage.setItem("chat_session_id", data.sessionId);
       setIsStarted(true);
-      setIsOpen(true);
     },
   });
 
   const handleStartLiveChat = (name: string, purpose: string) => {
     setCustomerName(name);
     setCustomerPurpose(purpose);
+    setIsOpen(true); // Open chat window immediately
     createSession.mutate({ customerName: `${name} (${purpose})` });
   };
 
