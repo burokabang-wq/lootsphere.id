@@ -917,3 +917,36 @@
 - [x] Fix React hooks violation in Home.tsx
 - [x] Add hotPromos router with list, create, delete procedures
 - [x] Add database helpers for Hot Promo CRUD operations
+
+## Phase 86 - Hot Promo Markup-Based Discount & UX Improvements
+- [x] Move Hot Promo section above Brand Unggulan on homepage
+- [ ] Update Hot Promo discount calculation: discount reduces markup, not selling price
+- [ ] Redesign admin panel to show: base price, markup %, normal price, discount input, promo price preview, savings preview
+- [ ] Update backend to calculate: promo price = base price + (markup - discount)
+- [ ] Limit Hot Promo homepage display to maximum 4 products
+- [ ] Update BrandDetail page to fetch and display promo prices for hot promo products
+- [ ] Show promo badge and discounted price in BrandDetail denominations list
+- [ ] Debug and fix admin panel error when adding denom to hot promo
+- [ ] Test Hot Promo section position on homepage
+- [ ] Test markup-based discount calculation
+- [ ] Test admin panel pricing breakdown display
+- [ ] Test Hot Promo display limit (4 items max)
+- [ ] Test BrandDetail promo price display
+
+## Phase 86 - Hot Promo Markup-Based Discount & UX Improvements
+- [x] Move Hot Promo section above Brand Unggulan on homepage
+- [x] Update Hot Promo discount calculation: discount reduces markup, not selling price
+- [x] Redesign admin panel to show: base price, markup %, normal price, discount input, promo price preview, savings preview
+- [x] Update backend to calculate: promo price = base price + (markup - discount)
+- [x] Limit Hot Promo homepage display to maximum 4 products
+- [x] Update BrandDetail page to fetch and display promo prices for hot promo products
+- [x] Show promo badge and discounted price in BrandDetail denominations list
+- [x] Debug and fix admin panel error when adding denom to hot promo
+- [x] Test Hot Promo section position on homepage
+- [x] Test markup-based discount calculation
+- [x] Test admin panel pricing breakdown display
+- [x] Test Hot Promo display limit (4 items max)
+- [x] Test BrandDetail promo price display
+- [x] Fix getAllHotPromos to join with products and brands tables
+- [x] Update Home.tsx to use promo.product instead of searching allProducts
+- [x] Fix navigation from Hot Promo to brand detail page with correct brandSlug

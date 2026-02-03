@@ -505,14 +505,28 @@ export async function deleteBanner(id: number): Promise<void> {
 
 // ==================== Hot Promos ====================
 
-export async function getAllHotPromos(): Promise<HotPromo[]> {
+export async function getAllHotPromos(): Promise<(HotPromo & { product: Product & { brandSlug: string } })[]> {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
   const results = await db
-    .select()
+    .select({
+      hotPromo: hotPromos,
+      product: products,
+      brand: brands,
+    })
     .from(hotPromos)
+    .innerJoin(products, eq(hotPromos.productId, products.id))
+    .innerJoin(brands, eq(products.brandId, brands.id))
+    .where(eq(hotPromos.isActive, true))
     .orderBy(desc(hotPromos.displayOrder), desc(hotPromos.createdAt));
-  return results;
+  
+  return results.map(r => ({
+    ...r.hotPromo,
+    product: {
+      ...r.product,
+      brandSlug: r.brand.slug,
+    },
+  }));
 }
 
 export async function getHotPromosByBrand(brandId: number): Promise<(HotPromo & { product: Product })[]> {

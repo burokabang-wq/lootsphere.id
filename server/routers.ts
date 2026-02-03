@@ -578,7 +578,15 @@ export const appRouter = router({
           throw new TRPCError({ code: 'NOT_FOUND', message: 'Product not found' });
         }
         
-        const discountedPrice = Number(product.sellingPrice) * (1 - input.discountPercent / 100);
+        // Calculate discount from markup, not from selling price
+        // markup = sellingPrice - basePrice
+        // discountAmount = markup * (discountPercent / 100)
+        // discountedPrice = sellingPrice - discountAmount
+        const basePrice = Number(product.basePrice);
+        const sellingPrice = Number(product.sellingPrice);
+        const markup = sellingPrice - basePrice;
+        const discountAmount = markup * (input.discountPercent / 100);
+        const discountedPrice = sellingPrice - discountAmount;
         
         return await db.createHotPromo({
           productId: input.productId,
@@ -606,7 +614,15 @@ export const appRouter = router({
           throw new TRPCError({ code: 'NOT_FOUND', message: 'Product not found' });
         }
         
-        const discountedPrice = Number(product.sellingPrice) * (1 - input.discountPercent / 100);
+        // Calculate discount from markup, not from selling price
+        // markup = sellingPrice - basePrice
+        // discountAmount = markup * (discountPercent / 100)
+        // discountedPrice = sellingPrice - discountAmount
+        const basePrice = Number(product.basePrice);
+        const sellingPrice = Number(product.sellingPrice);
+        const markup = sellingPrice - basePrice;
+        const discountAmount = markup * (input.discountPercent / 100);
+        const discountedPrice = sellingPrice - discountAmount;
         
         await db.updateHotPromo(input.id, {
           discountPercent: input.discountPercent,

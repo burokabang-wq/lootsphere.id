@@ -14,6 +14,10 @@ export default function BrandDetail() {
     { brandId: brand?.id },
     { enabled: !!brand }
   );
+  const { data: hotPromos } = trpc.hotPromos.listByBrand.useQuery(
+    { brandId: brand?.id! },
+    { enabled: !!brand }
+  );
 
   if (brandLoading) {
     return (
@@ -155,34 +159,62 @@ export default function BrandDetail() {
                 </div>
               ) : products && products.length > 0 ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {products.sort((a, b) => Number(a.sellingPrice) - Number(b.sellingPrice)).map((product) => (
-                    <Link key={product.id} href={`/product/${product.slug}`}>
-                      <a>
-                        <Card className="product-card-hover bg-card border-border h-full">
-                          <CardContent className="p-6">
-                            <h3 className="font-bold text-lg text-foreground mb-4">
-                              {product.name}
-                            </h3>
-                            
-                            <div className="flex items-center justify-between">
-                              <div>
-                                <div className="text-2xl font-bold text-primary">
-                                  Rp {Number(product.sellingPrice).toLocaleString('id-ID')}
+                  {products.sort((a, b) => Number(a.sellingPrice) - Number(b.sellingPrice)).map((product) => {
+                    const promo = hotPromos?.find((p: any) => p.productId === product.id);
+                    const isPromo = !!promo;
+                    const displayPrice = isPromo ? Number(promo.discountedPrice) : Number(product.sellingPrice);
+                    const originalPrice = Number(product.sellingPrice);
+                    const savings = originalPrice - displayPrice;
+
+                    return (
+                      <Link key={product.id} href={`/product/${product.slug}`}>
+                        <a>
+                          <Card className={`product-card-hover h-full ${
+                            isPromo ? 'bg-orange-500/5 border-orange-500' : 'bg-card border-border'
+                          }`}>
+                            <CardContent className="p-6 relative">
+                              {isPromo && (
+                                <div className="absolute top-2 right-2 bg-red-500 text-white px-2 py-1 rounded-full text-xs font-bold">
+                                  -{promo.discountPercent}%
                                 </div>
-                                <div className="text-xs text-muted-foreground mt-1">
-                                  Stok: {(product.stock ?? 0) > 1000 ? 'Tersedia' : product.stock}
+                              )}
+                              
+                              <h3 className="font-bold text-lg text-foreground mb-4">
+                                {product.name}
+                              </h3>
+                              
+                              <div className="flex items-center justify-between">
+                                <div>
+                                  {isPromo && (
+                                    <div className="text-sm text-muted-foreground line-through mb-1">
+                                      Rp {originalPrice.toLocaleString('id-ID')}
+                                    </div>
+                                  )}
+                                  <div className={`text-2xl font-bold ${
+                                    isPromo ? 'text-orange-500' : 'text-primary'
+                                  }`}>
+                                    Rp {displayPrice.toLocaleString('id-ID')}
+                                  </div>
+                                  {isPromo && (
+                                    <div className="text-xs text-green-600 font-medium mt-1">
+                                      Hemat Rp {savings.toLocaleString('id-ID')}
+                                    </div>
+                                  )}
+                                  <div className="text-xs text-muted-foreground mt-1">
+                                    Stok: {(product.stock ?? 0) > 1000 ? 'Tersedia' : product.stock}
+                                  </div>
                                 </div>
+                                <Button size="sm" className="bg-accent hover:bg-accent/90 text-accent-foreground">
+                                  <ShoppingCart className="h-4 w-4 mr-2" />
+                                  Beli
+                                </Button>
                               </div>
-                              <Button size="sm" className="bg-accent hover:bg-accent/90 text-accent-foreground">
-                                <ShoppingCart className="h-4 w-4 mr-2" />
-                                Beli
-                              </Button>
-                            </div>
-                          </CardContent>
-                        </Card>
-                      </a>
-                    </Link>
-                  ))}
+                            </CardContent>
+                          </Card>
+                        </a>
+                      </Link>
+                    );
+                  })}
                 </div>
               ) : (
                 <div className="text-center py-12">

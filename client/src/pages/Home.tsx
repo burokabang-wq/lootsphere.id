@@ -77,48 +77,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Featured Brands */}
-        {featuredBrands && featuredBrands.length > 0 && (
-          <section className="py-12">
-            <div className="container">
-              <div className="flex items-center justify-between mb-8">
-                <h2 className="text-3xl font-bold text-foreground">Brand Unggulan</h2>
-              </div>
-
-              {brandsLoading ? (
-                <div className="flex justify-center py-12">
-                  <Loader2 className="h-8 w-8 animate-spin text-primary" />
-                </div>
-              ) : (
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-                  {featuredBrands.map((brand) => (
-                    <Link key={brand.id} href={`/brand/${brand.slug}`}>
-                      <Card className="product-card-hover bg-card border-border overflow-hidden cursor-pointer">
-                        <div className="aspect-square bg-secondary flex items-center justify-center p-4">
-                          {brand.logoUrl ? (
-                            <img
-                              src={brand.logoUrl}
-                              alt={brand.name}
-                              className="w-full h-full object-contain"
-                            />
-                          ) : (
-                            <Gamepad2 className="h-16 w-16 text-muted-foreground" />
-                          )}
-                        </div>
-                        <CardContent className="p-3">
-                          <h3 className="font-semibold text-sm text-foreground text-center line-clamp-2">
-                            {brand.name}
-                          </h3>
-                        </CardContent>
-                      </Card>
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-          </section>
-        )}
-
         {/* Hot Promo Section */}
         {hotPromos && hotPromos.length > 0 && (
           <section className="py-12 bg-gradient-to-br from-orange-500/10 to-red-500/10">
@@ -127,7 +85,7 @@ export default function Home() {
                 <Flame className="h-8 w-8 text-orange-500" />
                 <h2 className="text-3xl font-bold text-foreground">Hot Promo 🔥</h2>
                 <span className="text-sm text-muted-foreground ml-auto">
-                  {hotPromos.length} produk sedang promo
+                  {Math.min(hotPromos.length, 4)} dari {hotPromos.length} produk ditampilkan
                 </span>
               </div>
 
@@ -137,9 +95,9 @@ export default function Home() {
                 </div>
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                  {hotPromos.map((promo: any) => {
-                    // Find product details from allProducts
-                    const product = allProducts?.find((p: any) => p.id === promo.productId);
+                  {hotPromos.slice(0, 4).map((promo: any) => {
+                    // Use product data from promo (already includes brandSlug from backend)
+                    const product = promo.product;
                     if (!product) return null;
 
                     const originalPrice = Number(product.sellingPrice);
@@ -193,6 +151,48 @@ export default function Home() {
                       </Link>
                     );
                   })}
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+
+        {/* Featured Brands */}
+        {featuredBrands && featuredBrands.length > 0 && (
+          <section className="py-12">
+            <div className="container">
+              <div className="flex items-center justify-between mb-8">
+                <h2 className="text-3xl font-bold text-foreground">Brand Unggulan</h2>
+              </div>
+
+              {brandsLoading ? (
+                <div className="flex justify-center py-12">
+                  <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                </div>
+              ) : (
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                  {featuredBrands.map((brand) => (
+                    <Link key={brand.id} href={`/brand/${brand.slug}`}>
+                      <Card className="product-card-hover bg-card border-border overflow-hidden cursor-pointer">
+                        <div className="aspect-square bg-secondary flex items-center justify-center p-4">
+                          {brand.logoUrl ? (
+                            <img
+                              src={brand.logoUrl}
+                              alt={brand.name}
+                              className="w-full h-full object-contain"
+                            />
+                          ) : (
+                            <Gamepad2 className="h-16 w-16 text-muted-foreground" />
+                          )}
+                        </div>
+                        <CardContent className="p-3">
+                          <h3 className="font-semibold text-sm text-foreground text-center line-clamp-2">
+                            {brand.name}
+                          </h3>
+                        </CardContent>
+                      </Card>
+                    </Link>
+                  ))}
                 </div>
               )}
             </div>

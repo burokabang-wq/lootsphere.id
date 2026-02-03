@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Loader2, ChevronDown, ChevronRight, Flame, Plus, Trash2, Percent } from "lucide-react";
+import { Loader2, ChevronDown, ChevronRight, Flame, Plus, Trash2, Percent, TrendingDown } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 export default function HotPromo() {
@@ -57,6 +57,26 @@ export default function HotPromo() {
       ...prev,
       [brandId]: !prev[brandId]
     }));
+  };
+
+  const calculatePricing = (product: any, discountPercent: number) => {
+    const basePrice = Number(product.basePrice);
+    const sellingPrice = Number(product.sellingPrice);
+    const markup = sellingPrice - basePrice;
+    const markupPercent = basePrice > 0 ? (markup / basePrice) * 100 : 0;
+    const discountAmount = markup * (discountPercent / 100);
+    const promoPrice = sellingPrice - discountAmount;
+    const savings = sellingPrice - promoPrice;
+
+    return {
+      basePrice,
+      sellingPrice,
+      markup,
+      markupPercent,
+      discountAmount,
+      promoPrice,
+      savings,
+    };
   };
 
   const handleAddPromo = (productId: number) => {
@@ -116,7 +136,7 @@ export default function HotPromo() {
               <CardTitle>Hot Promo Management</CardTitle>
             </div>
             <CardDescription>
-              Kelola promo untuk produk. Pilih brand, lalu tentukan diskon untuk setiap denominasi.
+              Kelola promo untuk produk. Diskon akan mengurangi markup, bukan harga jual.
               Saat ini ada {hotPromos?.length || 0} produk dalam hot promo.
             </CardDescription>
           </CardHeader>
@@ -169,56 +189,96 @@ export default function HotPromo() {
                     {isExpanded && (
                       <CardContent className="pt-0">
                         {products.length > 0 ? (
-                          <div className="space-y-2">
+                          <div className="space-y-3">
                             {products.sort((a: any, b: any) => Number(a.sellingPrice) - Number(b.sellingPrice)).map((product: any) => {
                               const existingPromo = getPromoForProduct(product.id);
-                              const discountedPrice = existingPromo
-                                ? Number(existingPromo.discountedPrice)
-                                : null;
+                              const currentDiscount = existingPromo ? existingPromo.discountPercent : parseInt(discountInputs[product.id] || "10");
+                              const pricing = calculatePricing(product, currentDiscount);
 
                               return (
-                                <div
+                                <Card
                                   key={product.id}
-                                  className={`flex items-center justify-between p-4 rounded-lg border ${
+                                  className={`border ${
                                     existingPromo
-                                      ? "bg-orange-500/10 border-orange-500/50"
-                                      : "bg-secondary/50 border-border"
+                                      ? "border-orange-500 bg-orange-500/5"
+                                      : "border-border"
                                   }`}
                                 >
-                                  <div className="flex-1">
-                                    <h4 className="font-medium text-foreground">{product.name}</h4>
-                                    <div className="flex items-center gap-2 mt-1">
-                                      <span className="text-sm text-muted-foreground">
-                                        Harga Normal: Rp {Number(product.sellingPrice).toLocaleString('id-ID')}
-                                      </span>
-                                      {existingPromo && discountedPrice !== null && (
-                                        <>
-                                          <span className="text-sm text-muted-foreground">→</span>
-                                          <span className="text-sm font-semibold text-orange-500">
-                                            Rp {discountedPrice.toLocaleString('id-ID')}
-                                          </span>
-                                          <Badge variant="destructive" className="ml-2">
-                                            -{existingPromo.discountPercent}%
-                                          </Badge>
-                                        </>
-                                      )}
-                                    </div>
-                                  </div>
+                                  <CardContent className="p-4">
+                                    <div className="space-y-3">
+                                      {/* Product Name */}
+                                      <div className="flex items-start justify-between gap-4">
+                                        <div>
+                                          <h4 className="font-semibold text-foreground">{product.name}</h4>
+                                          {existingPromo && (
+                                            <Badge variant="destructive" className="mt-1">
+                                              -{existingPromo.discountPercent}% OFF
+                                            </Badge>
+                                          )}
+                                        </div>
+                                      </div>
 
-                                  <div className="flex items-center gap-2">
-                                    {existingPromo ? (
-                                      <Button
-                                        variant="destructive"
-                                        size="sm"
-                                        onClick={() => handleDeletePromo(existingPromo.id)}
-                                        disabled={deletePromoMutation.isPending}
-                                      >
-                                        <Trash2 className="h-4 w-4 mr-2" />
-                                        Hapus Promo
-                                      </Button>
-                                    ) : (
-                                      <>
-                                        <div className="flex items-center gap-1">
+                                      {/* Pricing Breakdown */}
+                                      <div className="grid grid-cols-2 gap-3 p-3 bg-secondary/50 rounded-lg text-sm">
+                                        <div>
+                                          <p className="text-muted-foreground">Harga Dasar (DigiFlazz)</p>
+                                          <p className="font-semibold text-foreground">
+                                            Rp {pricing.basePrice.toLocaleString('id-ID')}
+                                          </p>
+                                        </div>
+                                        <div>
+                                          <p className="text-muted-foreground">Markup</p>
+                                          <p className="font-semibold text-green-600">
+                                            +{pricing.markupPercent.toFixed(1)}% (Rp {pricing.markup.toLocaleString('id-ID')})
+                                          </p>
+                                        </div>
+                                        <div>
+                                          <p className="text-muted-foreground">Harga Normal</p>
+                                          <p className="font-semibold text-foreground">
+                                            Rp {pricing.sellingPrice.toLocaleString('id-ID')}
+                                          </p>
+                                        </div>
+                                        <div>
+                                          <p className="text-muted-foreground">Diskon dari Markup</p>
+                                          <p className="font-semibold text-orange-600">
+                                            -{currentDiscount}% (Rp {pricing.discountAmount.toLocaleString('id-ID')})
+                                          </p>
+                                        </div>
+                                      </div>
+
+                                      {/* Promo Price Preview */}
+                                      <div className="p-3 bg-gradient-to-r from-orange-500/10 to-red-500/10 border border-orange-500/30 rounded-lg">
+                                        <div className="flex items-center justify-between">
+                                          <div>
+                                            <p className="text-sm text-muted-foreground">Harga Promo</p>
+                                            <p className="text-xl font-bold text-orange-500">
+                                              Rp {pricing.promoPrice.toLocaleString('id-ID')}
+                                            </p>
+                                          </div>
+                                          <div className="text-right">
+                                            <p className="text-sm text-muted-foreground">Customer Hemat</p>
+                                            <p className="text-lg font-semibold text-green-600 flex items-center gap-1">
+                                              <TrendingDown className="h-4 w-4" />
+                                              Rp {pricing.savings.toLocaleString('id-ID')}
+                                            </p>
+                                          </div>
+                                        </div>
+                                      </div>
+
+                                      {/* Action Buttons */}
+                                      {existingPromo ? (
+                                        <Button
+                                          variant="destructive"
+                                          size="sm"
+                                          className="w-full"
+                                          onClick={() => handleDeletePromo(existingPromo.id)}
+                                          disabled={deletePromoMutation.isPending}
+                                        >
+                                          <Trash2 className="h-4 w-4 mr-2" />
+                                          Hapus dari Promo
+                                        </Button>
+                                      ) : (
+                                        <div className="flex gap-2">
                                           <Input
                                             type="number"
                                             min="1"
@@ -231,23 +291,26 @@ export default function HotPromo() {
                                                 [product.id]: e.target.value
                                               }))
                                             }
-                                            className="w-20"
+                                            className="flex-1"
                                           />
-                                          <Percent className="h-4 w-4 text-muted-foreground" />
+                                          <span className="flex items-center text-muted-foreground">
+                                            <Percent className="h-4 w-4" />
+                                          </span>
+                                          <Button
+                                            variant="default"
+                                            size="sm"
+                                            onClick={() => handleAddPromo(product.id)}
+                                            disabled={createPromoMutation.isPending || !discountInputs[product.id]}
+                                            className="bg-orange-500 hover:bg-orange-600"
+                                          >
+                                            <Plus className="h-4 w-4 mr-2" />
+                                            Tambah Promo
+                                          </Button>
                                         </div>
-                                        <Button
-                                          variant="default"
-                                          size="sm"
-                                          onClick={() => handleAddPromo(product.id)}
-                                          disabled={createPromoMutation.isPending || !discountInputs[product.id]}
-                                        >
-                                          <Plus className="h-4 w-4 mr-2" />
-                                          Tambah Promo
-                                        </Button>
-                                      </>
-                                    )}
-                                  </div>
-                                </div>
+                                      )}
+                                    </div>
+                                  </CardContent>
+                                </Card>
                               );
                             })}
                           </div>
