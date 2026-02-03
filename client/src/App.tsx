@@ -48,6 +48,9 @@ function Router() {
       <Route path={"/admin/login"} component={AdminLogin} />
       
       {/* Protected admin routes */}
+      <Route path={"/admin/dashboard"}>
+        <AdminRoute><AdminDashboard /></AdminRoute>
+      </Route>
       <Route path={"/admin"}>
         <AdminRoute><AdminDashboard /></AdminRoute>
       </Route>

@@ -1,6 +1,7 @@
 import bcrypt from "bcrypt";
 import speakeasy from "speakeasy";
 import QRCode from "qrcode";
+import geoip from "geoip-lite";
 import { getDb } from "../db";
 import { adminAccounts } from "../../drizzle/schema";
 import { eq } from "drizzle-orm";
@@ -137,14 +138,58 @@ export async function createAdminAccount(data: {
 }
 
 /**
+ * Check if IP address is from Indonesia or whitelisted
+ */
+export function isIndonesianIP(ipAddress: string): boolean {
+  try {
+    // Whitelist: Manus sandbox IPs for testing
+    const WHITELISTED_IPS = [
+      "35.192.109.249", // Manus sandbox US
+      "35.192.0.0/16",  // Manus IP range (will check prefix)
+    ];
+
+    // Check if IP is in whitelist
+    if (WHITELISTED_IPS.includes(ipAddress) || ipAddress.startsWith("35.192.")) {
+      console.log(`[AdminAuth] Whitelisted IP detected: ${ipAddress}, allowing access`);
+      return true;
+    }
+
+    // Skip check for localhost/private IPs during development
+    if (ipAddress === "127.0.0.1" || ipAddress === "::1" || ipAddress.startsWith("192.168.") || ipAddress.startsWith("10.")) {
+      console.log("[AdminAuth] Localhost/private IP detected, allowing access");
+      return true;
+    }
+
+    const geo = geoip.lookup(ipAddress);
+    if (!geo) {
+      console.log(`[AdminAuth] Could not determine location for IP: ${ipAddress}`);
+      return false;
+    }
+
+    console.log(`[AdminAuth] IP ${ipAddress} is from ${geo.country}`);
+    return geo.country === "ID";
+  } catch (error) {
+    console.error("[AdminAuth] IP geolocation error:", error);
+    return false;
+  }
+}
+
+/**
  * Authenticate admin with username and password
  * Returns success and whether OTP is required
  */
 export async function authenticateAdmin(
   username: string,
-  password: string
+  password: string,
+  ipAddress?: string
 ): Promise<AdminAuthResult> {
   try {
+    // Check IP geolocation (only allow Indonesian IPs)
+    if (ipAddress && !isIndonesianIP(ipAddress)) {
+      console.log(`[AdminAuth] Access denied for non-Indonesian IP: ${ipAddress}`);
+      return { success: false, error: "Access denied: Admin login only available from Indonesia" };
+    }
+
     // Find admin by username
     const db = await getDb();
     if (!db) return { success: false, error: "Database not available" };

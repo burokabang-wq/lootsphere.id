@@ -35,7 +35,8 @@ export default function AdminLogin() {
           // Store admin session
           localStorage.setItem("adminId", String(data.adminId));
           localStorage.setItem("adminUsername", data.username!);
-          setLocation("/admin");
+          // Redirect to dashboard after successful login
+          setLocation("/admin/dashboard");
         }
       } else {
         alert(data.error || "Invalid credentials");
@@ -53,7 +54,8 @@ export default function AdminLogin() {
         // Store admin session
         localStorage.setItem("adminId", String(data.adminId));
         localStorage.setItem("adminUsername", data.username!);
-        setLocation("/admin");
+        // Redirect to dashboard after successful login
+        setLocation("/admin/dashboard");
       } else {
         alert(data.error || "Invalid OTP code");
       }

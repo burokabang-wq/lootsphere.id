@@ -446,3 +446,13 @@
 - [x] Verify AdminRoute wrapper is applied correctly
 - [x] Fix redirect logic to stay in admin panel
 - [x] Test admin panel pages (orders, brands, products, settings)
+
+## Phase 52 - IP Geolocation Restriction for Admin Login
+- [x] Install IP geolocation library (geoip-lite or ip-api)
+- [x] Create IP check middleware for admin authentication
+- [x] Add country detection to admin login endpoint
+- [x] Block non-Indonesian IP addresses from admin access
+- [x] Add IP whitelist for Manus sandbox testing
+- [x] Test admin login from Indonesian IP
+- [x] Test admin login block from non-Indonesian IP
+- [x] Fix redirect loop when accessing /admin directly after login

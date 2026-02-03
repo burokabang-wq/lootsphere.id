@@ -38,8 +38,12 @@ export const adminAuthRouter = router({
         password: z.string(),
       })
     )
-    .mutation(async ({ input }) => {
-      return authenticateAdmin(input.username, input.password);
+    .mutation(async ({ input, ctx }) => {
+      // Get client IP from request
+      const ipAddress = ctx.req?.headers['x-forwarded-for'] as string || ctx.req?.socket?.remoteAddress || '';
+      const clientIP = Array.isArray(ipAddress) ? ipAddress[0] : ipAddress.split(',')[0].trim();
+      console.log(`[AdminAuth] Login attempt from IP: ${clientIP}`);
+      return authenticateAdmin(input.username, input.password, clientIP);
     }),
 
   /**
