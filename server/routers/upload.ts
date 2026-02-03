@@ -149,48 +149,94 @@ export const uploadRouter = router({
       };
     }),
 
-  // Bulk fetch product images from external sources
+  // Bulk fetch product images from external sources (App Store/Google Play)
   bulkFetchProductImages: protectedProcedure
     .mutation(async () => {
       const db = await getDb();
       if (!db) throw new Error('Database not available');
       
-      // Get all products without logoUrl
-      const productsWithoutLogo = await db.select().from(products).where(eq(products.logoUrl, ''));
+      // Import logo fetcher service
+      const { fetchAppLogo } = await import('../services/logoFetcher');
+      
+      // Get all brands that have products without logos
+      const allBrands = await db.select().from(brands);
       
       let successCount = 0;
       let failedCount = 0;
+      let totalProcessed = 0;
       
-      for (const product of productsWithoutLogo) {
+      for (const brand of allBrands) {
         try {
-          // Get brand logo for this product
-          const [brand] = await db.select().from(brands).where(eq(brands.id, product.brandId)).limit(1);
+          // Get products for this brand that don't have logos
+          const brandProducts = await db.select()
+            .from(products)
+            .where(eq(products.brandId, brand.id));
           
-          if (brand && brand.logoUrl) {
-            // Use brand logo as product image
-            await db.update(products)
-              .set({ logoUrl: brand.logoUrl })
-              .where(eq(products.id, product.id));
-            
-            successCount++;
-          } else {
-            // No brand logo available
-            failedCount++;
+          const productsWithoutLogo = brandProducts.filter(p => !p.logoUrl || p.logoUrl === '');
+          
+          if (productsWithoutLogo.length === 0) {
+            continue; // Skip brands with no products needing logos
           }
           
-          // Add small delay to avoid overwhelming database
-          await new Promise(resolve => setTimeout(resolve, 100));
+          console.log(`[Bulk Fetch] Processing brand: ${brand.name} (${productsWithoutLogo.length} products)`);
+          
+          // Fetch logo from App Store/Google Play
+          const logoResult = await fetchAppLogo(brand.name, 'us');
+          
+          if (logoResult.success && logoResult.logoUrl) {
+            // Download image from external URL
+            const imageResponse = await fetch(logoResult.logoUrl);
+            if (!imageResponse.ok) {
+              console.error(`[Bulk Fetch] Failed to download image for ${brand.name}`);
+              failedCount += productsWithoutLogo.length;
+              continue;
+            }
+            
+            const imageBuffer = Buffer.from(await imageResponse.arrayBuffer());
+            const extension = logoResult.logoUrl.includes('.png') ? 'png' : 'jpg';
+            const mimeType = `image/${extension === 'jpg' ? 'jpeg' : extension}`;
+            
+            // Upload to S3
+            const fileKey = `brands/${brand.name.toLowerCase().replace(/\s+/g, '-')}-${randomSuffix()}.${extension}`;
+            const { url: s3Url } = await storagePut(fileKey, imageBuffer, mimeType);
+            
+            console.log(`[Bulk Fetch] Uploaded logo to S3: ${s3Url}`);
+            
+            // Update all products under this brand
+            for (const product of productsWithoutLogo) {
+              await db.update(products)
+                .set({ logoUrl: s3Url })
+                .where(eq(products.id, product.id));
+              
+              successCount++;
+              totalProcessed++;
+            }
+            
+            console.log(`[Bulk Fetch] Updated ${productsWithoutLogo.length} products for ${brand.name}`);
+          } else {
+            console.error(`[Bulk Fetch] Failed to fetch logo for ${brand.name}: ${logoResult.error}`);
+            failedCount += productsWithoutLogo.length;
+            totalProcessed += productsWithoutLogo.length;
+          }
+          
+          // Add delay to avoid rate limiting
+          await new Promise(resolve => setTimeout(resolve, 500));
         } catch (error) {
-          console.error(`Failed to fetch image for product ${product.id}:`, error);
-          failedCount++;
+          console.error(`[Bulk Fetch] Error processing brand ${brand.name}:`, error);
+          const brandProducts = await db.select()
+            .from(products)
+            .where(eq(products.brandId, brand.id));
+          const productsWithoutLogo = brandProducts.filter(p => !p.logoUrl || p.logoUrl === '');
+          failedCount += productsWithoutLogo.length;
+          totalProcessed += productsWithoutLogo.length;
         }
       }
       
       return {
         success: successCount,
         failed: failedCount,
-        total: productsWithoutLogo.length,
-        message: `Fetched ${successCount} product images, ${failedCount} failed`
+        total: totalProcessed,
+        message: `Berhasil fetch ${successCount} gambar produk dari ${totalProcessed} total. ${failedCount} gagal.`
       };
     }),
 });

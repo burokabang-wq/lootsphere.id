@@ -771,3 +771,13 @@
 - [x] Fix API response handling if needed
 - [x] Test sync products with fixed implementation
 - [x] Deploy to Railway after verification
+
+## Phase 76 - Fix Bulk Product Image Auto-Fetch
+- [x] Analyze working brand logo auto-fetch implementation
+- [x] Check which API/service is used for fetching app icons
+- [x] Implement similar logic for bulk product image fetch
+- [x] Fetch app icons from App Store/Google Play for each brand
+- [x] Upload fetched images to S3
+- [x] Assign S3 URLs to all products under each brand
+- [x] Test bulk fetch with real data
+- [x] Deploy to Railway after verification
