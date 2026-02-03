@@ -202,56 +202,147 @@ export default function ProductDetail() {
           </Card>
 
           <div className="grid md:grid-cols-5 gap-8">
-            {/* Left Column: Product Description (if exists) */}
-            {product.description && (
-              <div className="md:col-span-2 space-y-6">
-                <Card className="bg-card border-border">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <Info className="h-5 w-5 text-primary" />
-                      Informasi Produk
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed">
-                      {product.description}
-                    </p>
-                  </CardContent>
-                </Card>
+            {/* Left Column: Product Information - Always show */}
+            <div className="md:col-span-2 space-y-6">
+              {/* Product Details Card */}
+              <Card className="bg-card border-border">
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Info className="h-5 w-5 text-primary" />
+                    Detail Produk
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  {/* Product Description */}
+                  {product.description ? (
+                    <div>
+                      <h4 className="font-semibold text-sm text-foreground mb-2">Deskripsi</h4>
+                      <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed">
+                        {product.description}
+                      </p>
+                    </div>
+                  ) : (
+                    <div>
+                      <h4 className="font-semibold text-sm text-foreground mb-2">Tentang Produk Ini</h4>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        {brand?.name} - {product.name} adalah produk digital yang akan langsung masuk ke akun Anda setelah pembayaran berhasil diverifikasi.
+                      </p>
+                    </div>
+                  )}
 
-                {/* Additional Info Card */}
-                <Card className="bg-accent/5 border-accent/20">
-                  <CardContent className="p-6">
-                    <div className="space-y-3 text-sm">
-                      <div className="flex items-start gap-3">
-                        <CheckCircle2 className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
-                        <div>
-                          <p className="font-semibold text-foreground">Proses Otomatis</p>
-                          <p className="text-muted-foreground">Transaksi diproses secara otomatis 24/7</p>
-                        </div>
+                  {/* Denomination Info */}
+                  <div className="border-t border-border pt-4">
+                    <h4 className="font-semibold text-sm text-foreground mb-2">Informasi Denominasi</h4>
+                    <div className="bg-primary/5 rounded-lg p-3 space-y-2">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-muted-foreground">Nominal:</span>
+                        <span className="text-sm font-semibold text-foreground">{product.name}</span>
                       </div>
-                      <div className="flex items-start gap-3">
-                        <CheckCircle2 className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
-                        <div>
-                          <p className="font-semibold text-foreground">Aman & Terpercaya</p>
-                          <p className="text-muted-foreground">Pembayaran aman dengan berbagai metode</p>
-                        </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-muted-foreground">Harga:</span>
+                        <span className="text-sm font-bold text-primary">Rp {Number(product.sellingPrice).toLocaleString('id-ID')}</span>
                       </div>
-                      <div className="flex items-start gap-3">
-                        <CheckCircle2 className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
-                        <div>
-                          <p className="font-semibold text-foreground">Customer Support</p>
-                          <p className="text-muted-foreground">Tim support siap membantu Anda</p>
-                        </div>
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm text-muted-foreground">Status:</span>
+                        <span className="text-sm font-semibold text-green-600">
+                          {(product.stock ?? 0) > 1000 ? 'Stok Tersedia' : `${product.stock ?? 0} Tersisa`}
+                        </span>
                       </div>
                     </div>
-                  </CardContent>
-                </Card>
-              </div>
-            )}
+                  </div>
+
+                  {/* What You Get */}
+                  <div className="border-t border-border pt-4">
+                    <h4 className="font-semibold text-sm text-foreground mb-3">Yang Anda Dapatkan</h4>
+                    <div className="space-y-2">
+                      <div className="flex items-start gap-2">
+                        <CheckCircle2 className="h-4 w-4 text-green-500 flex-shrink-0 mt-0.5" />
+                        <p className="text-sm text-muted-foreground">Produk digital {product.name} langsung masuk ke akun game Anda</p>
+                      </div>
+                      <div className="flex items-start gap-2">
+                        <CheckCircle2 className="h-4 w-4 text-green-500 flex-shrink-0 mt-0.5" />
+                        <p className="text-sm text-muted-foreground">Proses otomatis dalam hitungan detik setelah pembayaran</p>
+                      </div>
+                      <div className="flex items-start gap-2">
+                        <CheckCircle2 className="h-4 w-4 text-green-500 flex-shrink-0 mt-0.5" />
+                        <p className="text-sm text-muted-foreground">Bukti transaksi dikirim ke email Anda</p>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* How to Order Card */}
+              <Card className="bg-gradient-to-br from-primary/5 to-accent/5 border-primary/20">
+                <CardHeader>
+                  <CardTitle className="text-base">Cara Pemesanan</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-3 text-sm">
+                    <div className="flex gap-3">
+                      <div className="flex-shrink-0 w-6 h-6 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs font-bold">1</div>
+                      <div>
+                        <p className="font-semibold text-foreground">Masukkan User ID</p>
+                        <p className="text-muted-foreground text-xs">Isi User ID dan Zone ID (jika diperlukan) dengan benar</p>
+                      </div>
+                    </div>
+                    <div className="flex gap-3">
+                      <div className="flex-shrink-0 w-6 h-6 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs font-bold">2</div>
+                      <div>
+                        <p className="font-semibold text-foreground">Lengkapi Data</p>
+                        <p className="text-muted-foreground text-xs">Isi nama, email, dan nomor WhatsApp untuk konfirmasi</p>
+                      </div>
+                    </div>
+                    <div className="flex gap-3">
+                      <div className="flex-shrink-0 w-6 h-6 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs font-bold">3</div>
+                      <div>
+                        <p className="font-semibold text-foreground">Pilih Pembayaran</p>
+                        <p className="text-muted-foreground text-xs">Pilih metode pembayaran favorit Anda</p>
+                      </div>
+                    </div>
+                    <div className="flex gap-3">
+                      <div className="flex-shrink-0 w-6 h-6 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs font-bold">4</div>
+                      <div>
+                        <p className="font-semibold text-foreground">Selesai!</p>
+                        <p className="text-muted-foreground text-xs">Produk otomatis masuk setelah pembayaran berhasil</p>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              {/* Trust Badges */}
+              <Card className="bg-accent/5 border-accent/20">
+                <CardContent className="p-6">
+                  <div className="space-y-3 text-sm">
+                    <div className="flex items-start gap-3">
+                      <CheckCircle2 className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
+                      <div>
+                        <p className="font-semibold text-foreground">Proses Otomatis 24/7</p>
+                        <p className="text-muted-foreground">Transaksi diproses secara otomatis kapan saja</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <CheckCircle2 className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
+                      <div>
+                        <p className="font-semibold text-foreground">Aman & Terpercaya</p>
+                        <p className="text-muted-foreground">Pembayaran aman dengan enkripsi SSL</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <CheckCircle2 className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
+                      <div>
+                        <p className="font-semibold text-foreground">Customer Support</p>
+                        <p className="text-muted-foreground">Tim support siap membantu via WhatsApp</p>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
 
             {/* Right Column: Order Form */}
-            <div className={product.description ? "md:col-span-3" : "md:col-span-5"}>
+            <div className="md:col-span-3">
               <Card className="bg-card border-border sticky top-24">
                 <CardHeader className="bg-primary/5 border-b border-border">
                   <CardTitle className="text-xl">Form Pemesanan</CardTitle>
@@ -326,20 +417,24 @@ export default function ProductDetail() {
                     </div>
                   </div>
 
-                  <div className="border-t border-border pt-5 space-y-3">
+                  <div className="border-t border-border pt-5 space-y-4">
                     <Label className="flex items-center gap-2 text-base font-semibold">
                       <CreditCard className="h-5 w-5 text-primary" />
                       Pilih Metode Pembayaran *
                     </Label>
-                    <RadioGroup value={paymentMethod} onValueChange={setPaymentMethod} className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    <p className="text-sm text-muted-foreground">Pilih metode pembayaran yang Anda inginkan</p>
+                    <RadioGroup value={paymentMethod} onValueChange={setPaymentMethod} className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
                       {Object.entries(PAYMENT_LOGOS).map(([method, logoUrl]) => (
                         <label
                           key={method}
                           htmlFor={method.toLowerCase()}
-                          className="flex items-center gap-3 p-3 border-2 rounded-xl cursor-pointer hover:bg-accent/50 hover:border-primary/50 transition-all has-[:checked]:border-primary has-[:checked]:bg-primary/5 has-[:checked]:shadow-sm"
+                          className="flex flex-col items-center gap-3 p-4 border-2 rounded-xl cursor-pointer hover:bg-accent/50 hover:border-primary/50 hover:shadow-md transition-all has-[:checked]:border-primary has-[:checked]:bg-primary/5 has-[:checked]:shadow-lg relative group"
                         >
-                          <RadioGroupItem value={method} id={method.toLowerCase()} className="shrink-0" />
-                          <img src={logoUrl} alt={method} className="h-6 w-auto object-contain" />
+                          <RadioGroupItem value={method} id={method.toLowerCase()} className="absolute top-3 right-3" />
+                          <div className="h-12 w-full flex items-center justify-center">
+                            <img src={logoUrl} alt={method} className="h-10 w-auto object-contain group-hover:scale-110 transition-transform" />
+                          </div>
+                          <span className="text-xs font-medium text-center text-foreground">{getPaymentMethodName(method)}</span>
                         </label>
                       ))}
                     </RadioGroup>
