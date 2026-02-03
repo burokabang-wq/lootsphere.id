@@ -1,11 +1,21 @@
-import { eq } from "drizzle-orm";
+import { eq, desc, asc, and, like, sql, getTableColumns } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import { 
+  InsertUser, users, 
+  categories, InsertCategory, Category,
+  brands, InsertBrand, Brand,
+  products, InsertProduct, Product,
+  orders, InsertOrder, Order,
+  transactions, InsertTransaction, Transaction,
+  settings, InsertSetting, Setting,
+  chatMessages, InsertChatMessage, ChatMessage,
+  syncLogs, InsertSyncLog, SyncLog,
+  banners, InsertBanner, Banner
+} from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
 
-// Lazily create the drizzle instance so local tooling can run without a DB.
 export async function getDb() {
   if (!_db && process.env.DATABASE_URL) {
     try {
@@ -18,6 +28,7 @@ export async function getDb() {
   return _db;
 }
 
+// ============= USER FUNCTIONS =============
 export async function upsertUser(user: InsertUser): Promise<void> {
   if (!user.openId) {
     throw new Error("User openId is required for upsert");
@@ -89,4 +100,404 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+// ============= CATEGORY FUNCTIONS =============
+export async function getAllCategories(): Promise<Category[]> {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(categories).where(eq(categories.isActive, true)).orderBy(categories.displayOrder);
+}
+
+export async function getCategoryBySlug(slug: string): Promise<Category | undefined> {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(categories).where(eq(categories.slug, slug)).limit(1);
+  return result[0];
+}
+
+export async function createCategory(category: InsertCategory): Promise<Category> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(categories).values(category);
+  const insertedId = Number(result[0].insertId);
+  const inserted = await db.select().from(categories).where(eq(categories.id, insertedId)).limit(1);
+  return inserted[0]!;
+}
+
+export async function updateCategory(id: number, updates: Partial<InsertCategory>): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(categories).set(updates).where(eq(categories.id, id));
+}
+
+// ============= BRAND FUNCTIONS =============
+export async function getAllBrands(filters?: { categoryId?: number; isFeatured?: boolean }): Promise<Brand[]> {
+  const db = await getDb();
+  if (!db) return [];
+  
+  let conditions = [eq(brands.isActive, true)];
+  
+  if (filters?.categoryId) {
+    conditions.push(eq(brands.categoryId, filters.categoryId));
+  }
+  
+  if (filters?.isFeatured !== undefined) {
+    conditions.push(eq(brands.isFeatured, filters.isFeatured));
+  }
+  
+  return db.select().from(brands).where(and(...conditions)).orderBy(brands.displayOrder, desc(brands.createdAt));
+}
+
+export async function getBrandBySlug(slug: string): Promise<Brand | undefined> {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(brands).where(eq(brands.slug, slug)).limit(1);
+  return result[0];
+}
+
+export async function getBrandById(id: number): Promise<Brand | undefined> {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(brands).where(eq(brands.id, id)).limit(1);
+  return result[0];
+}
+
+export async function createBrand(brand: InsertBrand): Promise<Brand> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(brands).values(brand);
+  const insertedId = Number(result[0].insertId);
+  const inserted = await db.select().from(brands).where(eq(brands.id, insertedId)).limit(1);
+  return inserted[0]!;
+}
+
+export async function updateBrand(id: number, updates: Partial<InsertBrand>): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(brands).set(updates).where(eq(brands.id, id));
+}
+
+export async function deleteBrand(id: number): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  // First, delete all products associated with this brand
+  await db.delete(products).where(eq(products.brandId, id));
+  // Then delete the brand itself
+  await db.delete(brands).where(eq(brands.id, id));
+}
+
+// ============= PRODUCT FUNCTIONS =============
+export async function getAllProducts(filters?: { brandId?: number; search?: string }): Promise<Product[]> {
+  const db = await getDb();
+  if (!db) return [];
+  
+  let conditions = [eq(products.isActive, true)];
+  
+  if (filters?.brandId) {
+    conditions.push(eq(products.brandId, filters.brandId));
+  }
+  
+  if (filters?.search) {
+    conditions.push(like(products.name, `%${filters.search}%`));
+  }
+  
+  return db.select().from(products).where(and(...conditions)).orderBy(asc(products.sellingPrice), desc(products.createdAt));
+}
+
+export async function getProductBySlug(slug: string): Promise<Product | undefined> {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(products).where(eq(products.slug, slug)).limit(1);
+  return result[0];
+}
+
+export async function getProductByDigiflazzSku(sku: string): Promise<Product | undefined> {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(products).where(eq(products.digiflazzSku, sku)).limit(1);
+  return result[0];
+}
+
+export async function getProductById(id: number): Promise<Product | undefined> {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(products).where(eq(products.id, id)).limit(1);
+  return result[0];
+}
+
+export async function createProduct(product: InsertProduct): Promise<Product> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(products).values(product);
+  const insertedId = Number(result[0].insertId);
+  const inserted = await db.select().from(products).where(eq(products.id, insertedId)).limit(1);
+  return inserted[0]!;
+}
+
+export async function updateProduct(id: number, updates: Partial<InsertProduct>): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(products).set(updates).where(eq(products.id, id));
+}
+
+export async function deleteProduct(id: number): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.delete(products).where(eq(products.id, id));
+}
+
+export async function deleteAllProducts(): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.delete(products);
+}
+
+export async function upsertProductBySku(sku: string, productData: InsertProduct): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db.insert(products).values(productData).onDuplicateKeyUpdate({
+    set: {
+      name: productData.name,
+      basePrice: productData.basePrice,
+      sellingPrice: productData.sellingPrice,
+      digiflazzProductName: productData.digiflazzProductName,
+      digiflazzCategory: productData.digiflazzCategory,
+      digiflazzType: productData.digiflazzType,
+      updatedAt: new Date(),
+    }
+  });
+}
+
+// ============= ORDER FUNCTIONS =============
+export async function createOrder(order: InsertOrder): Promise<Order> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(orders).values(order);
+  const insertedId = Number(result[0].insertId);
+  const inserted = await db.select().from(orders).where(eq(orders.id, insertedId)).limit(1);
+  return inserted[0]!;
+}
+
+export async function getOrderByNumber(orderNumber: string): Promise<Order | undefined> {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(orders).where(eq(orders.orderNumber, orderNumber)).limit(1);
+  return result[0];
+}
+
+export async function getOrderById(id: number): Promise<Order | undefined> {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(orders).where(eq(orders.id, id)).limit(1);
+  return result[0];
+}
+
+export async function updateOrder(id: number, updates: Partial<InsertOrder>): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(orders).set(updates).where(eq(orders.id, id));
+}
+
+export async function getAllOrders(limit = 100): Promise<Order[]> {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(orders).orderBy(desc(orders.createdAt)).limit(limit);
+}
+
+export async function getRecentCompletedOrders(limit = 10): Promise<any[]> {
+  const db = await getDb();
+  if (!db) return [];
+  
+  const result = await db.select({
+    ...getTableColumns(orders),
+    brandName: brands.name
+  })
+  .from(orders)
+  .leftJoin(products, eq(orders.productId, products.id))
+  .leftJoin(brands, eq(products.brandId, brands.id))
+  .where(eq(orders.status, 'completed'))
+  .orderBy(desc(orders.createdAt))
+  .limit(limit);
+  
+  return result as (Order & { brandName?: string })[];
+}
+
+export async function getOrderStats(): Promise<{ totalOrders: number; totalSales: string; completedOrders: number }> {
+  const db = await getDb();
+  if (!db) return { totalOrders: 0, totalSales: "0", completedOrders: 0 };
+  
+  const stats = await db.select({
+    totalOrders: sql<number>`COUNT(*)`,
+    totalSales: sql<string>`COALESCE(SUM(${orders.totalAmount}), 0)`,
+    completedOrders: sql<number>`SUM(CASE WHEN ${orders.status} = 'completed' THEN 1 ELSE 0 END)`,
+  }).from(orders);
+  
+  return stats[0] || { totalOrders: 0, totalSales: "0", completedOrders: 0 };
+}
+
+export async function deleteOrder(id: number): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.delete(orders).where(eq(orders.id, id));
+}
+
+export async function deleteAllOrders(): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.delete(orders);
+}
+
+// ============= TRANSACTION FUNCTIONS =============
+export async function createTransaction(transaction: InsertTransaction): Promise<Transaction> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(transactions).values(transaction);
+  const insertedId = Number(result[0].insertId);
+  const inserted = await db.select().from(transactions).where(eq(transactions.id, insertedId)).limit(1);
+  return inserted[0]!;
+}
+
+export async function getTransactionByNumber(transactionNumber: string): Promise<Transaction | undefined> {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(transactions).where(eq(transactions.transactionNumber, transactionNumber)).limit(1);
+  return result[0];
+}
+
+export async function getTransactionsByOrderId(orderId: number): Promise<Transaction[]> {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(transactions).where(eq(transactions.orderId, orderId));
+}
+
+export async function updateTransaction(id: number, updates: Partial<InsertTransaction>): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(transactions).set(updates).where(eq(transactions.id, id));
+}
+
+// ============= SETTINGS FUNCTIONS =============
+export async function getSetting(key: string): Promise<Setting | undefined> {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(settings).where(eq(settings.key, key)).limit(1);
+  return result[0];
+}
+
+export async function getPublicSettings(): Promise<Setting[]> {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(settings).where(eq(settings.isPublic, true));
+}
+
+export async function getAllSettings(): Promise<Setting[]> {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(settings).orderBy(settings.category, settings.key);
+}
+
+export async function upsertSetting(key: string, value: string, description?: string, category?: string, isPublic = false): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  await db.insert(settings).values({
+    key,
+    value,
+    description,
+    category,
+    isPublic,
+  }).onDuplicateKeyUpdate({
+    set: {
+      value,
+      description,
+      category,
+      isPublic,
+      updatedAt: new Date(),
+    }
+  });
+}
+
+// ============= CHAT FUNCTIONS =============
+export async function createChatMessage(message: InsertChatMessage): Promise<ChatMessage> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(chatMessages).values(message);
+  const insertedId = Number(result[0].insertId);
+  const inserted = await db.select().from(chatMessages).where(eq(chatMessages.id, insertedId)).limit(1);
+  return inserted[0]!;
+}
+
+export async function getChatMessagesBySession(sessionId: string, limit = 50): Promise<ChatMessage[]> {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(chatMessages).where(eq(chatMessages.sessionId, sessionId)).orderBy(chatMessages.createdAt).limit(limit);
+}
+
+export async function markChatMessagesAsRead(sessionId: string): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(chatMessages).set({ isRead: true }).where(and(eq(chatMessages.sessionId, sessionId), eq(chatMessages.isRead, false)));
+}
+
+// ============= SYNC LOG FUNCTIONS =============
+export async function createSyncLog(log: InsertSyncLog): Promise<SyncLog> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(syncLogs).values(log);
+  const insertedId = Number(result[0].insertId);
+  const inserted = await db.select().from(syncLogs).where(eq(syncLogs.id, insertedId)).limit(1);
+  return inserted[0]!;
+}
+
+export async function getRecentSyncLogs(limit = 10): Promise<SyncLog[]> {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(syncLogs).orderBy(desc(syncLogs.createdAt)).limit(limit);
+}
+
+export async function updateSyncLog(id: number, updates: Partial<InsertSyncLog>): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(syncLogs).set(updates).where(eq(syncLogs.id, id));
+}
+
+// ============= BANNER FUNCTIONS =============
+export async function getAllBanners(): Promise<Banner[]> {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(banners).orderBy(banners.displayOrder);
+}
+
+export async function getActiveBanners(): Promise<Banner[]> {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(banners).where(eq(banners.isActive, true)).orderBy(banners.displayOrder);
+}
+
+export async function getBannerById(id: number): Promise<Banner | undefined> {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(banners).where(eq(banners.id, id)).limit(1);
+  return result[0];
+}
+
+export async function createBanner(banner: InsertBanner): Promise<Banner> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(banners).values(banner);
+  const insertedId = Number(result[0].insertId);
+  const inserted = await db.select().from(banners).where(eq(banners.id, insertedId)).limit(1);
+  return inserted[0]!;
+}
+
+export async function updateBanner(id: number, updates: Partial<InsertBanner>): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(banners).set(updates).where(eq(banners.id, id));
+}
+
+export async function deleteBanner(id: number): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.delete(banners).where(eq(banners.id, id));
+}
