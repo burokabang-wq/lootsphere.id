@@ -950,3 +950,16 @@
 - [x] Fix getAllHotPromos to join with products and brands tables
 - [x] Update Home.tsx to use promo.product instead of searching allProducts
 - [x] Fix navigation from Hot Promo to brand detail page with correct brandSlug
+
+## Phase 87 - Fix Hot Promo Add Error
+- [ ] Fix SQL query error when adding promo (selecting non-existent fields)
+- [ ] Update backend query to only select existing schema fields
+- [ ] Test adding promo in admin panel
+
+## Phase 87 - Fix Hot Promo Add Error
+- [x] Debug SQL error when adding promo (NaN insertId issue)
+- [x] Fix createHotPromo function to properly handle MySQL insert result
+- [x] Test adding promo in admin panel without errors
+- [x] Verify promo counter updates correctly
+- [x] Added fallback logic for insertId: (result as any)[0]?.insertId || (result as any).insertId
+- [x] Successfully added Garena 33 Shell promo with 15% discount

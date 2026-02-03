@@ -559,7 +559,14 @@ export async function createHotPromo(data: InsertHotPromo): Promise<HotPromo> {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
   const result = await db.insert(hotPromos).values(data);
-  const newPromo = await getHotPromoById(Number((result as any).insertId));
+  
+  // MySQL returns insertId in result[0].insertId for mysql2 driver
+  const insertId = (result as any)[0]?.insertId || (result as any).insertId;
+  if (!insertId) {
+    throw new Error("Failed to get insertId from database");
+  }
+  
+  const newPromo = await getHotPromoById(Number(insertId));
   if (!newPromo) throw new Error("Failed to create hot promo");
   return newPromo;
 }
