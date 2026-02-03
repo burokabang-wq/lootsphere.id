@@ -349,6 +349,55 @@ export const appRouter = router({
         await db.deleteAllOrders();
         return { success: true };
       }),
+    
+    retry: adminProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        const order = await db.getOrderById(input.id);
+        if (!order) {
+          throw new TRPCError({ code: 'NOT_FOUND', message: 'Order not found' });
+        }
+        
+        // Only allow retry for failed orders
+        if (order.status !== 'failed') {
+          throw new TRPCError({ 
+            code: 'BAD_REQUEST', 
+            message: 'Only failed orders can be retried' 
+          });
+        }
+        
+        // Update status to processing
+        await db.updateOrder(order.id, { status: 'processing' });
+        
+        // TODO: Retry DigiFlazz transaction here
+        // For now, just return success
+        return { success: true, message: 'Order retry initiated' };
+      }),
+    
+    cancel: adminProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        const order = await db.getOrderById(input.id);
+        if (!order) {
+          throw new TRPCError({ code: 'NOT_FOUND', message: 'Order not found' });
+        }
+        
+        // Only allow cancel for pending/processing orders
+        if (order.status === 'completed' || order.status === 'failed') {
+          throw new TRPCError({ 
+            code: 'BAD_REQUEST', 
+            message: 'Cannot cancel completed or failed orders' 
+          });
+        }
+        
+        // Mark as failed (payment received but order cancelled by admin)
+        await db.updateOrder(order.id, { 
+          status: 'failed',
+          notes: (order.notes || '') + '\n[Admin cancelled order]'
+        });
+        
+        return { success: true, message: 'Order cancelled successfully' };
+      }),
   }),
 
   transactions: router({

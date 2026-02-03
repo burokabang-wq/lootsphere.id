@@ -36,6 +36,7 @@ export default function AdminProducts() {
   const [editingProduct, setEditingProduct] = useState<any>(null);
   const [editForm, setEditForm] = useState({ logoUrl: '', description: '' });
   const [isBulkFetching, setIsBulkFetching] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
   const bulkFetchImagesMutation = trpc.upload.bulkFetchProductImages.useMutation({
     // Increase timeout to 5 minutes for bulk operations
     context: {
@@ -176,11 +177,38 @@ export default function AdminProducts() {
               </div>
             </div>
 
+            {/* Search Bar */}
+            <div className="flex items-center gap-4 mb-6">
+              <Input
+                placeholder="Search brands by name..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="max-w-md"
+              />
+              {searchQuery && (
+                <Button
+                  variant="ghost"
+                  onClick={() => setSearchQuery("")}
+                >
+                  Clear
+                </Button>
+              )}
+            </div>
+
             {brandsQuery.isLoading ? (
               <div className="text-center py-8">Loading brands...</div>
             ) : brandsQuery.data && brandsQuery.data.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {brandsQuery.data.map((brand) => (
+              (() => {
+                const filteredBrands = brandsQuery.data.filter((brand) =>
+                  brand.name.toLowerCase().includes(searchQuery.toLowerCase())
+                );
+                return filteredBrands.length === 0 ? (
+                  <div className="text-center py-12">
+                    <p className="text-muted-foreground">No brands found matching "{searchQuery}"</p>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {filteredBrands.map((brand) => (
                   <Card
                     key={brand.id}
                     className="cursor-pointer hover:border-primary transition-colors"
@@ -209,7 +237,9 @@ export default function AdminProducts() {
                     </CardHeader>
                   </Card>
                 ))}
-              </div>
+                  </div>
+                );
+               })()
             ) : (
               <Card>
                 <CardContent className="py-8 text-center">

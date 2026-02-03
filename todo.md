@@ -963,3 +963,33 @@
 - [x] Verify promo counter updates correctly
 - [x] Added fallback logic for insertId: (result as any)[0]?.insertId || (result as any).insertId
 - [x] Successfully added Garena 33 Shell promo with 15% discount
+
+## Phase 88 - Admin Search, Hot Promo Fixes & Order Management
+- [ ] Add search bar to admin Brands page with real-time filtering
+- [ ] Add search bar to admin Products page with real-time filtering  
+- [ ] Filter brands/products as user types in search input
+- [ ] Hide non-matching items from display
+- [ ] Fix Hot Promo delete functionality (currently not working)
+- [ ] Add manual retry order processing button in admin Orders page
+- [ ] Add cancel order button (payment received but mark as failed)
+- [ ] Add edit order status dialog with status dropdown
+- [ ] Implement retry logic: only set success if Digiflazz transaction succeeds
+- [ ] Prevent status change to success if order processing fails
+- [ ] Add order action buttons (Retry, Cancel, Edit Status) in Orders table
+- [ ] Test search functionality in Brands and Products pages
+- [ ] Test Hot Promo delete and logo display
+- [ ] Test order retry, cancel, and manual status change
+
+## Phase 87 - Order Management & Testing
+- [x] Add retry and cancel buttons to Orders admin page
+- [x] Test search functionality in Brands admin page - WORKING ✅
+- [x] Test search functionality in Products admin page - WORKING ✅
+- [ ] Fix Hot Promo delete button (not responding to clicks)
+- [ ] Test order retry functionality (no test orders available)
+- [ ] Test order cancel functionality (no test orders available)
+
+**Testing Results:**
+- ✅ Brands search: Typing "mobile" correctly filters to show only 5 brands containing "mobile"
+- ✅ Products search: Typing "garena" correctly filters to show only GARENA brand
+- ❌ Hot Promo delete: Button exists but click event not triggering network request (needs investigation)
+- ⏸️ Order retry/cancel: Cannot test without failed/pending orders in database

@@ -26,6 +26,8 @@ export default function AdminOrders() {
   const { data: allOrders, isLoading, refetch } = trpc.orders.list.useQuery({ limit: 100 });
   const deleteOrderMutation = trpc.orders.delete.useMutation();
   const deleteAllOrdersMutation = trpc.orders.deleteAll.useMutation();
+  const retryOrderMutation = trpc.orders.retry.useMutation();
+  const cancelOrderMutation = trpc.orders.cancel.useMutation();
   
   const orders = allOrders?.filter(order => 
     statusFilter === 'all' || order.status === statusFilter
@@ -152,7 +154,53 @@ export default function AdminOrders() {
                         Rp {Number(order.totalAmount).toLocaleString('id-ID')}
                       </span>
                     </div>
-                    <div className="pt-2">
+                    <div className="pt-2 flex gap-2 flex-wrap">
+                      {order.status === 'failed' && (
+                        <Button 
+                          variant="default"
+                          size="sm"
+                          onClick={async () => {
+                            try {
+                              await retryOrderMutation.mutateAsync({ id: order.id });
+                              refetch();
+                            } catch (error: any) {
+                              alert(error.message || 'Failed to retry order');
+                            }
+                          }}
+                          disabled={retryOrderMutation.isPending}
+                        >
+                          {retryOrderMutation.isPending ? (
+                            <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                          ) : (
+                            <Package className="h-4 w-4 mr-2" />
+                          )}
+                          Retry Order
+                        </Button>
+                      )}
+                      {(order.status === 'pending' || order.status === 'processing') && (
+                        <Button 
+                          variant="outline"
+                          size="sm"
+                          onClick={async () => {
+                            if (confirm('Cancel this order? Payment will be received but order will be marked as failed.')) {
+                              try {
+                                await cancelOrderMutation.mutateAsync({ id: order.id });
+                                refetch();
+                              } catch (error: any) {
+                                alert(error.message || 'Failed to cancel order');
+                              }
+                            }
+                          }}
+                          disabled={cancelOrderMutation.isPending}
+                        >
+                          {cancelOrderMutation.isPending ? (
+                            <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                          ) : (
+                            <XCircle className="h-4 w-4 mr-2" />
+                          )}
+                          Cancel Order
+                        </Button>
+                      )}
                       <Button 
                         variant="destructive"
                         size="sm"
@@ -162,7 +210,7 @@ export default function AdminOrders() {
                         }}
                       >
                         <Trash2 className="h-4 w-4 mr-2" />
-                        Delete Order
+                        Delete
                       </Button>
                     </div>
                   </div>

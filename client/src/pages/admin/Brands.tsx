@@ -25,6 +25,7 @@ export default function AdminBrands() {
   const [deletingBrandId, setDeletingBrandId] = useState<number | null>(null);
   const [autoFetchName, setAutoFetchName] = useState("");
   const [isFetchingLogo, setIsFetchingLogo] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
 
   const brandsQuery = trpc.brands.list.useQuery();
   const updateBrandMutation = trpc.brands.update.useMutation();
@@ -129,6 +130,11 @@ export default function AdminBrands() {
     }
   };
 
+  // Filter brands based on search query
+  const filteredBrands = brandsQuery.data?.filter((brand) =>
+    brand.name.toLowerCase().includes(searchQuery.toLowerCase())
+  ) || [];
+
   return (
     <SimpleAdminLayout>
       <div className="space-y-6">
@@ -137,8 +143,31 @@ export default function AdminBrands() {
           <p className="text-muted-foreground">Manage brand logos and information</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {brandsQuery.data?.map((brand) => (
+        {/* Search Bar */}
+        <div className="flex items-center gap-4">
+          <Input
+            placeholder="Search brands by name..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="max-w-md"
+          />
+          {searchQuery && (
+            <Button
+              variant="ghost"
+              onClick={() => setSearchQuery("")}
+            >
+              Clear
+            </Button>
+          )}
+        </div>
+
+        {filteredBrands.length === 0 ? (
+          <div className="text-center py-12">
+            <p className="text-muted-foreground">No brands found matching "{searchQuery}"</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredBrands.map((brand) => (
             <Card key={brand.id}>
               <CardHeader>
                 <div className="flex items-start justify-between">
@@ -187,7 +216,8 @@ export default function AdminBrands() {
               </CardContent>
             </Card>
           ))}
-        </div>
+          </div>
+        )}
 
         {/* Edit Logo Dialog */}
         <Dialog open={!!editingBrand} onOpenChange={(open) => !open && setEditingBrand(null)}>
