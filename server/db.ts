@@ -11,7 +11,8 @@ import {
   chatMessages, InsertChatMessage, ChatMessage,
   syncLogs, InsertSyncLog, SyncLog,
   banners, InsertBanner, Banner,
-  hotPromos, InsertHotPromo, HotPromo
+  hotPromos, InsertHotPromo, HotPromo,
+  testimonials, InsertTestimonial, Testimonial
 } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
@@ -607,4 +608,45 @@ export async function deleteHotPromo(id: number): Promise<void> {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
   await db.delete(hotPromos).where(eq(hotPromos.id, id));
+}
+
+// ============= TESTIMONIAL FUNCTIONS =============
+export async function getAllTestimonials(): Promise<Testimonial[]> {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(testimonials).where(eq(testimonials.isActive, true)).orderBy(desc(testimonials.createdAt));
+}
+
+export async function getTestimonialById(id: number): Promise<Testimonial | undefined> {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(testimonials).where(eq(testimonials.id, id));
+  return result[0];
+}
+
+export async function createTestimonial(data: InsertTestimonial): Promise<Testimonial> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const result = await db.insert(testimonials).values(data);
+  const insertId = result[0].insertId;
+  if (!insertId) {
+    throw new Error("Failed to get insertId from database");
+  }
+  
+  const newTestimonial = await getTestimonialById(Number(insertId));
+  if (!newTestimonial) throw new Error("Failed to create testimonial");
+  return newTestimonial;
+}
+
+export async function updateTestimonial(id: number, data: Partial<InsertTestimonial>): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(testimonials).set(data).where(eq(testimonials.id, id));
+}
+
+export async function deleteTestimonial(id: number): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.delete(testimonials).where(eq(testimonials.id, id));
 }

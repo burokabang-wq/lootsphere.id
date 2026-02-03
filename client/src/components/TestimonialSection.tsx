@@ -1,0 +1,87 @@
+import { trpc } from "@/lib/trpc";
+import { Card, CardContent } from "@/components/ui/card";
+import { Star, Quote, Loader2 } from "lucide-react";
+
+export default function TestimonialSection() {
+  const { data: testimonials, isLoading } = trpc.testimonials.list.useQuery();
+
+  const renderStars = (rating: number) => {
+    return (
+      <div className="flex gap-1">
+        {[1, 2, 3, 4, 5].map((star) => (
+          <Star
+            key={star}
+            className={`h-4 w-4 ${
+              star <= rating
+                ? "fill-yellow-500 text-yellow-500"
+                : "text-muted-foreground"
+            }`}
+          />
+        ))}
+      </div>
+    );
+  };
+
+  if (isLoading) {
+    return (
+      <div className="flex justify-center py-12">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+      </div>
+    );
+  }
+
+  if (!testimonials || testimonials.length === 0) {
+    return null;
+  }
+
+  return (
+    <section className="py-12 bg-card/30">
+      <div className="container">
+        <div className="text-center mb-8">
+          <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
+            Apa Kata Mereka? ⭐
+          </h2>
+          <p className="text-muted-foreground">
+            Testimoni dari pelanggan yang puas dengan layanan kami
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {testimonials.slice(0, 6).map((testimonial) => (
+            <Card
+              key={testimonial.id}
+              className="bg-card border-border hover:border-primary/50 transition-all relative overflow-hidden"
+            >
+              <div className="absolute top-4 right-4 text-primary/20">
+                <Quote className="h-12 w-12" />
+              </div>
+              <CardContent className="p-6 relative z-10">
+                <div className="flex items-start gap-4 mb-4">
+                  <div className="flex-shrink-0">
+                    <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold text-lg">
+                      {testimonial.customerName.charAt(0).toUpperCase()}
+                    </div>
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="font-bold text-foreground mb-1">
+                      {testimonial.customerName}
+                    </h3>
+                    {renderStars(testimonial.rating)}
+                  </div>
+                </div>
+                <p className="text-muted-foreground text-sm mb-3 line-clamp-4">
+                  "{testimonial.reviewText}"
+                </p>
+                {testimonial.productName && (
+                  <div className="text-xs text-muted-foreground/70 border-t border-border pt-3">
+                    Produk: <span className="text-primary">{testimonial.productName}</span>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

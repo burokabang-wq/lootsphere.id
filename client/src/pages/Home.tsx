@@ -5,6 +5,9 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import PopupBanner from "@/components/PopupBanner";
 import { ChatWidget } from "@/components/ChatWidget";
 import { BannerCarousel } from "@/components/BannerCarousel";
+import TrustBadges from "@/components/TrustBadges";
+import TestimonialSection from "@/components/TestimonialSection";
+import LiveTransactionNotification from "@/components/LiveTransactionNotification";
 
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -52,6 +55,7 @@ export default function Home() {
       <WhatsAppButton />
       <PopupBanner />
       <ChatWidget />
+      <LiveTransactionNotification />
 
       <main className="flex-1">
         {/* Banner Carousel */}
@@ -64,7 +68,12 @@ export default function Home() {
         {/* SEO H1 Heading - Hidden but readable by search engines */}
         <h1 className="sr-only">Lootsphere ID - Top Up Game & Voucher Digital Termurah Indonesia</h1>
 
-
+        {/* Trust Badges */}
+        <section className="py-8 bg-background">
+          <div className="container">
+            <TrustBadges />
+          </div>
+        </section>
 
         {/* Categories Quick Access */}
         <section className="py-12 bg-card/50">
@@ -218,6 +227,9 @@ export default function Home() {
             </div>
           </section>
         )}
+
+        {/* Testimonials */}
+        <TestimonialSection />
 
         {/* All Brands by Category - Only show Games, Vouchers, PPOB */}
         {categories?.filter(cat => ['Games', 'Vouchers', 'PPOB'].includes(cat.name)).map((category) => {

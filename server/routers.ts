@@ -721,6 +721,61 @@ export const appRouter = router({
         return { success: true };
       }),
   }),
+
+  testimonials: router({
+    list: publicProcedure.query(async () => {
+      return await db.getAllTestimonials();
+    }),
+
+    getById: publicProcedure
+      .input(z.object({ id: z.number() }))
+      .query(async ({ input }) => {
+        return await db.getTestimonialById(input.id);
+      }),
+
+    create: adminProcedure
+      .input(z.object({
+        customerName: z.string(),
+        rating: z.number().min(1).max(5),
+        reviewText: z.string(),
+        productName: z.string().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        return await db.createTestimonial(input);
+      }),
+
+    update: adminProcedure
+      .input(z.object({
+        id: z.number(),
+        customerName: z.string().optional(),
+        rating: z.number().min(1).max(5).optional(),
+        reviewText: z.string().optional(),
+        productName: z.string().optional(),
+        isActive: z.boolean().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        const { id, ...data } = input;
+        return await db.updateTestimonial(id, data);
+      }),
+
+    delete: adminProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        await db.deleteTestimonial(input.id);
+        return { success: true };
+      }),
+
+    toggleActive: adminProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        const testimonial = await db.getTestimonialById(input.id);
+        if (!testimonial) {
+          throw new TRPCError({ code: 'NOT_FOUND', message: 'Testimonial not found' });
+        }
+        await db.updateTestimonial(input.id, { isActive: !testimonial.isActive });
+        return { success: true };
+      }),
+  }),
 });
 
 export type AppRouter = typeof appRouter;
