@@ -53,7 +53,7 @@ export default function Navigation() {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="sm" className="text-foreground">
-                  <Calculator className="h-4 w-4 mr-2" />
+                  <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663330970657/KzyfdXenodhEbNsD.png" alt="MLBB" className="h-4 w-4 mr-2" />
                   Kalkulator MLBB
                 </Button>
               </DropdownMenuTrigger>
@@ -110,7 +110,8 @@ export default function Navigation() {
                 Cek Transaksi
               </Link>
               
-              <div className="text-sm font-semibold text-muted-foreground py-2">
+              <div className="text-sm font-semibold text-muted-foreground py-2 flex items-center gap-2">
+                <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663330970657/KzyfdXenodhEbNsD.png" alt="MLBB" className="h-4 w-4" />
                 Kalkulator MLBB
               </div>
               <Link href="/calculator/winrate" className="block py-2 pl-4 text-foreground hover:text-primary transition-colors">

@@ -1306,3 +1306,9 @@
 - [x] Find navigation component with Kalkulator menu
 - [x] Change label from "Kalkulator" to "Kalkulator MLBB"
 - [x] Test on homepage
+
+## Phase 138 - Add Mobile Legends Logo to Kalkulator MLBB Menu
+- [x] Search and download Mobile Legends logo image
+- [x] Upload logo to CDN using manus-upload-file
+- [x] Add logo image next to "Kalkulator MLBB" text in Navigation component
+- [x] Test on desktop and mobile
