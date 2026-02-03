@@ -439,3 +439,10 @@
 - [x] Fix redirect logic to admin panel after login
 - [x] Verify AdminRoute component checks session correctly
 - [x] Test complete login flow from login page to admin panel
+
+## Phase 51 - Fix Admin Panel Access After Login
+- [x] Debug why admin redirects to homepage after successful login
+- [x] Check App.tsx routing for /admin routes
+- [x] Verify AdminRoute wrapper is applied correctly
+- [x] Fix redirect logic to stay in admin panel
+- [x] Test admin panel pages (orders, brands, products, settings)

@@ -7,7 +7,7 @@ interface AdminRouteProps {
 }
 
 export default function AdminRoute({ children }: AdminRouteProps) {
-  const [, setLocation] = useLocation();
+  const [location, setLocation] = useLocation();
   const [isChecking, setIsChecking] = useState(true);
   const [isAdmin, setIsAdmin] = useState(false);
 
@@ -26,7 +26,7 @@ export default function AdminRoute({ children }: AdminRouteProps) {
     // Admin session found
     setIsAdmin(true);
     setIsChecking(false);
-  }, [setLocation]);
+  }, [location, setLocation]);
 
   if (isChecking) {
     return (
