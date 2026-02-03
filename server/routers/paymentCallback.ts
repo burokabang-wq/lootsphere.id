@@ -69,7 +69,7 @@ export const paymentCallbackRouter = router({
 
         // Send email notification for payment confirmed
         if (order.customerEmail) {
-          const emailHtml = generatePaymentConfirmedEmail({
+          const emailHtml = await generatePaymentConfirmedEmail({
             orderNumber: order.orderNumber,
             customerName: order.customerName || 'Customer',
             productName: order.productName,
@@ -193,7 +193,7 @@ async function processTopUp(orderId: number) {
 
       // Send email notification for order completed
       if (order.customerEmail) {
-        const emailHtml = generateOrderCompletedEmail({
+        const emailHtml = await generateOrderCompletedEmail({
           orderNumber: order.orderNumber,
           customerName: order.customerName || 'Customer',
           productName: order.productName,

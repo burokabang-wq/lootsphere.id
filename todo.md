@@ -1179,3 +1179,17 @@
 - [x] Sort each category by price (cheapest to most expensive)
 - [x] Update BrandDetail page UI with grouped display
 - [x] Test on Mobile Legends brand page
+
+## Phase 118 - Configurable Auto-Sync Scheduler & Email Enhancement
+- [x] Add auto-sync interval setting in admin panel (1h, 3h, 6h, 12h, 24h, 3d, 7d, 1m)
+- [x] Implement background scheduler with configurable intervals
+- [x] Update sync logic to auto-detect new products
+- [x] Auto-add new products to brands, products, homepage
+- [x] Auto-sort brands alphabetically
+- [x] Auto-detect denomination categories (Diamond, Pass, etc.)
+- [x] Auto-sort products by price (cheapest to most expensive)
+- [x] Update email templates with website URL from settings
+- [x] Add logo URL to email templates
+- [x] Improve email layout for user-friendly invoice display
+- [x] Test auto-sync with different intervals
+- [x] Test email notifications with logo and website URL

@@ -44,6 +44,7 @@ export default function AdminSettings() {
   const [websiteUrl, setWebsiteUrl] = useState("");
   const [discordChatLinkUrl, setDiscordChatLinkUrl] = useState("");
   const [logoUrl, setLogoUrl] = useState("");
+  const [autoSyncInterval, setAutoSyncInterval] = useState("3600000"); // default 1 hour in milliseconds
 
   const settingsQuery = trpc.settings.getAll.useQuery();
   const updateSettingMutation = trpc.settings.update.useMutation();
@@ -84,6 +85,7 @@ export default function AdminSettings() {
       setWebsiteUrl(settings.find(s => s.key === 'website_url')?.value || '');
       setDiscordChatLinkUrl(settings.find(s => s.key === 'discord_chat_link_url')?.value || '');
       setLogoUrl(settings.find(s => s.key === 'logo_url')?.value || '');
+      setAutoSyncInterval(settings.find(s => s.key === 'auto_sync_interval')?.value || '3600000');
     }
   }, [settingsQuery.data]);
 
@@ -322,6 +324,39 @@ export default function AdminSettings() {
                   />
                   <p className="text-sm text-muted-foreground mt-2">
                     Markup percentage will be applied to all products synced from Digiflazz
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>Auto-Sync Configuration</CardTitle>
+                <CardDescription>Configure automatic product synchronization interval</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div>
+                  <Label htmlFor="auto_sync_interval">Auto-Sync Interval</Label>
+                  <select
+                    id="auto_sync_interval"
+                    value={autoSyncInterval}
+                    onChange={(e) => {
+                      setAutoSyncInterval(e.target.value);
+                      handleSaveSetting('auto_sync_interval', e.target.value);
+                    }}
+                    className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  >
+                    <option value="3600000">1 Jam</option>
+                    <option value="10800000">3 Jam</option>
+                    <option value="21600000">6 Jam</option>
+                    <option value="43200000">12 Jam</option>
+                    <option value="86400000">24 Jam (1 Hari)</option>
+                    <option value="259200000">3 Hari</option>
+                    <option value="604800000">7 Hari (1 Minggu)</option>
+                    <option value="2592000000">30 Hari (1 Bulan)</option>
+                  </select>
+                  <p className="text-sm text-muted-foreground mt-2">
+                    Produk akan otomatis disinkronkan dari Digiflazz sesuai interval yang dipilih
                   </p>
                 </div>
               </CardContent>

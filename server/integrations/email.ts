@@ -59,12 +59,16 @@ export async function sendEmail(options: EmailOptions): Promise<boolean> {
   }
 }
 
-export function generateOrderConfirmationEmail(data: {
+export async function generateOrderConfirmationEmail(data: {
   orderNumber: string;
   customerName: string;
   productName: string;
   amount: number;
-}): string {
+}): Promise<string> {
+  // Get website URL and logo from settings
+  const websiteUrl = (await db.getSetting('website_url'))?.value || 'https://lootsphere.my.id';
+  const logoUrl = (await db.getSetting('logo_url'))?.value || process.env.VITE_APP_LOGO || 'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=200';
+  const storeName = (await db.getSetting('store_name'))?.value || 'Lootsphere ID';
   return `
     <!DOCTYPE html>
     <html>
@@ -85,38 +89,38 @@ export function generateOrderConfirmationEmail(data: {
     <body>
       <div class="container">
         <div class="header">
-          <img src="${process.env.VITE_APP_LOGO || 'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=200'}" alt="Lootsphere ID" style="max-width: 120px; height: auto; margin-bottom: 20px; border-radius: 8px;" />
-          <h1>✅ Order Confirmed!</h1>
-          <p>Thank you for your order at Lootsphere ID</p>
+          <img src="${logoUrl}" alt="${storeName}" style="max-width: 120px; height: auto; margin-bottom: 20px; border-radius: 8px;" />
+          <h1>✅ Pesanan Dikonfirmasi!</h1>
+          <p>Terima kasih telah berbelanja di ${storeName}</p>
         </div>
         <div class="content">
-          <p>Hi ${data.customerName},</p>
-          <p>Your order has been received and is being processed. Here are your order details:</p>
+          <p>Halo ${data.customerName},</p>
+          <p>Pesanan Anda telah diterima dan sedang diproses. Berikut detail pesanan Anda:</p>
           
           <div class="order-details">
             <div class="detail-row">
-              <span class="detail-label">Order Number:</span>
+              <span class="detail-label">Nomor Pesanan:</span>
               <span class="detail-value">${data.orderNumber}</span>
             </div>
             <div class="detail-row">
-              <span class="detail-label">Product:</span>
+              <span class="detail-label">Produk:</span>
               <span class="detail-value">${data.productName}</span>
             </div>
             <div class="detail-row">
-              <span class="detail-label">Amount:</span>
+              <span class="detail-label">Total:</span>
               <span class="detail-value">Rp ${data.amount.toLocaleString('id-ID')}</span>
             </div>
           </div>
 
-          <p>Please complete your payment to process this order. You will receive another email once payment is confirmed.</p>
+          <p>Silakan selesaikan pembayaran untuk memproses pesanan ini. Anda akan menerima email lain setelah pembayaran dikonfirmasi.</p>
           
           <div style="text-align: center;">
-            <a href="https://lootsphere.id/check-transaction" class="button">Track Your Order</a>
+            <a href="${websiteUrl}/check-transaction" class="button">Lacak Pesanan Anda</a>
           </div>
         </div>
         <div class="footer">
-          <p>Lootsphere ID - Top Up All Games</p>
-          <p>Murah, Cepat, dan Aman</p>
+          <p>${storeName} - Store Top-Up Game & Voucher Digital Terpercaya</p>
+          <p>Harga Termurah, Proses Cepat, Aman Terpercaya</p>
         </div>
       </div>
     </body>
@@ -124,12 +128,16 @@ export function generateOrderConfirmationEmail(data: {
   `;
 }
 
-export function generatePaymentConfirmedEmail(data: {
+export async function generatePaymentConfirmedEmail(data: {
   orderNumber: string;
   customerName: string;
   productName: string;
   amount: number;
-}): string {
+}): Promise<string> {
+  // Get website URL and logo from settings
+  const websiteUrl = (await db.getSetting('website_url'))?.value || 'https://lootsphere.my.id';
+  const logoUrl = (await db.getSetting('logo_url'))?.value || process.env.VITE_APP_LOGO || 'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=200';
+  const storeName = (await db.getSetting('store_name'))?.value || 'Lootsphere ID';
   return `
     <!DOCTYPE html>
     <html>
@@ -149,34 +157,34 @@ export function generatePaymentConfirmedEmail(data: {
     <body>
       <div class="container">
         <div class="header">
-          <img src="${process.env.VITE_APP_LOGO || 'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=200'}" alt="Lootsphere ID" style="max-width: 120px; height: auto; margin-bottom: 20px; border-radius: 8px;" />
-          <h1>💳 Payment Confirmed!</h1>
-          <p>Your payment has been received</p>
+          <img src="${logoUrl}" alt="${storeName}" style="max-width: 120px; height: auto; margin-bottom: 20px; border-radius: 8px;" />
+          <h1>💳 Pembayaran Dikonfirmasi!</h1>
+          <p>Pembayaran Anda telah diterima</p>
         </div>
         <div class="content">
-          <p>Hi ${data.customerName},</p>
-          <p>Great news! Your payment has been confirmed and we are now processing your order.</p>
+          <p>Halo ${data.customerName},</p>
+          <p>Kabar baik! Pembayaran Anda telah dikonfirmasi dan kami sedang memproses pesanan Anda.</p>
           
           <div class="order-details">
             <div class="detail-row">
-              <span class="detail-label">Order Number:</span>
+              <span class="detail-label">Nomor Pesanan:</span>
               <span class="detail-value">${data.orderNumber}</span>
             </div>
             <div class="detail-row">
-              <span class="detail-label">Product:</span>
+              <span class="detail-label">Produk:</span>
               <span class="detail-value">${data.productName}</span>
             </div>
             <div class="detail-row">
-              <span class="detail-label">Amount Paid:</span>
+              <span class="detail-label">Total Dibayar:</span>
               <span class="detail-value">Rp ${data.amount.toLocaleString('id-ID')}</span>
             </div>
           </div>
 
-          <p>Your top-up is being processed and you will receive the voucher code or serial number shortly via email.</p>
+          <p>Top-up Anda sedang diproses dan Anda akan menerima kode voucher atau serial number segera melalui email.</p>
         </div>
         <div class="footer">
-          <p>Lootsphere ID - Top Up All Games</p>
-          <p>Murah, Cepat, dan Aman</p>
+          <p>${storeName} - Store Top-Up Game & Voucher Digital Terpercaya</p>
+          <p>Harga Termurah, Proses Cepat, Aman Terpercaya</p>
         </div>
       </div>
     </body>
@@ -184,12 +192,16 @@ export function generatePaymentConfirmedEmail(data: {
   `;
 }
 
-export function generateOrderCompletedEmail(data: {
+export async function generateOrderCompletedEmail(data: {
   orderNumber: string;
   customerName: string;
   productName: string;
   serialNumber: string;
-}): string {
+}): Promise<string> {
+  // Get website URL and logo from settings
+  const websiteUrl = (await db.getSetting('website_url'))?.value || 'https://lootsphere.my.id';
+  const logoUrl = (await db.getSetting('logo_url'))?.value || process.env.VITE_APP_LOGO || 'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=200';
+  const storeName = (await db.getSetting('store_name'))?.value || 'Lootsphere ID';
   return `
     <!DOCTYPE html>
     <html>
@@ -211,36 +223,36 @@ export function generateOrderCompletedEmail(data: {
     <body>
       <div class="container">
         <div class="header">
-          <img src="${process.env.VITE_APP_LOGO || 'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=200'}" alt="Lootsphere ID" style="max-width: 120px; height: auto; margin-bottom: 20px; border-radius: 8px;" />
-          <h1>🎉 Order Completed!</h1>
-          <p>Your voucher code is ready</p>
+          <img src="${logoUrl}" alt="${storeName}" style="max-width: 120px; height: auto; margin-bottom: 20px; border-radius: 8px;" />
+          <h1>🎉 Pesanan Selesai!</h1>
+          <p>Kode voucher Anda sudah siap</p>
         </div>
         <div class="content">
-          <p>Hi ${data.customerName},</p>
-          <p>Your order has been completed successfully! Here is your voucher code:</p>
+          <p>Halo ${data.customerName},</p>
+          <p>Pesanan Anda telah selesai diproses! Berikut kode voucher Anda:</p>
           
           <div class="sn-box">
-            <p style="margin: 0 0 10px 0; color: #92400e; font-weight: bold;">Your Voucher Code:</p>
+            <p style="margin: 0 0 10px 0; color: #92400e; font-weight: bold;">Kode Voucher Anda:</p>
             <div class="sn-code">${data.serialNumber}</div>
           </div>
 
           <div class="order-details">
             <div class="detail-row">
-              <span class="detail-label">Order Number:</span>
+              <span class="detail-label">Nomor Pesanan:</span>
               <span class="detail-value">${data.orderNumber}</span>
             </div>
             <div class="detail-row">
-              <span class="detail-label">Product:</span>
+              <span class="detail-label">Produk:</span>
               <span class="detail-value">${data.productName}</span>
             </div>
           </div>
 
-          <p><strong>Important:</strong> Please save this code. You can use it to redeem your purchase in the game.</p>
-          <p>Thank you for shopping with us! We hope to serve you again soon.</p>
+          <p><strong>Penting:</strong> Harap simpan kode ini dengan baik. Anda dapat menggunakannya untuk redeem pembelian Anda di game.</p>
+          <p>Terima kasih telah berbelanja dengan kami! Kami berharap dapat melayani Anda lagi.</p>
         </div>
         <div class="footer">
-          <p>Lootsphere ID - Top Up All Games</p>
-          <p>Murah, Cepat, dan Aman</p>
+          <p>${storeName} - Store Top-Up Game & Voucher Digital Terpercaya</p>
+          <p>Harga Termurah, Proses Cepat, Aman Terpercaya</p>
         </div>
       </div>
     </body>

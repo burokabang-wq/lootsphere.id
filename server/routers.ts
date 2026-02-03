@@ -289,7 +289,7 @@ export const appRouter = router({
         
         // Send order confirmation email
         if (input.customerEmail) {
-          const emailHtml = generateOrderConfirmationEmail({
+          const emailHtml = await generateOrderConfirmationEmail({
             orderNumber,
             customerName: input.customerName,
             productName: product.name,

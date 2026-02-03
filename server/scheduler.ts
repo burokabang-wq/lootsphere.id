@@ -1,62 +1,79 @@
-import { CronJob } from 'cron';
 import * as db from './db';
 import { createDigiflazzClient } from './integrations/digiflazz';
 
-let syncJob: CronJob | null = null;
+let syncInterval: NodeJS.Timeout | null = null;
+let currentIntervalMs: number = 3600000; // default 1 hour
 
 /**
  * Start the auto-sync scheduler
- * Syncs products from Digiflazz every hour
+ * Syncs products from Digiflazz based on configurable interval
  */
 export async function startScheduler() {
-  // Check if scheduler is enabled
-  const schedulerEnabled = await db.getSetting('auto_sync_enabled');
-  if (schedulerEnabled?.value !== 'true') {
-    console.log('[Scheduler] Auto-sync is disabled');
-    return;
+  // Stop existing scheduler if running
+  if (syncInterval) {
+    clearInterval(syncInterval);
+    syncInterval = null;
   }
 
-  // Get sync interval (default: 1 hour)
-  const syncInterval = await db.getSetting('auto_sync_interval');
-  const intervalHours = syncInterval?.value ? parseInt(syncInterval.value) : 1;
+  // Get interval from settings (in milliseconds)
+  const intervalSetting = await db.getSetting('auto_sync_interval');
+  currentIntervalMs = parseInt(intervalSetting?.value || '3600000', 10);
 
-  // Stop existing job if any
-  if (syncJob) {
-    syncJob.stop();
+  const intervalMinutes = currentIntervalMs / 1000 / 60;
+  const intervalHours = intervalMinutes / 60;
+  
+  console.log(`[Scheduler] Starting auto-sync scheduler with interval: ${currentIntervalMs}ms (${intervalHours.toFixed(2)} hours)`);
+
+  // Run initial sync
+  try {
+    console.log('[Scheduler] Running initial sync...');
+    await syncProducts();
+    console.log('[Scheduler] Initial sync completed');
+  } catch (error) {
+    console.error('[Scheduler] Initial sync failed:', error);
   }
 
-  // Create cron expression for every N hours
-  // Format: "0 0 */N * * *" = every N hours at minute 0
-  const cronExpression = `0 0 */${intervalHours} * * *`;
-
-  console.log(`[Scheduler] Starting auto-sync scheduler (every ${intervalHours} hour(s))`);
-
-  syncJob = new CronJob(
-    cronExpression,
-    async () => {
-      console.log('[Scheduler] Running auto-sync...');
-      try {
-        await syncProducts();
-        console.log('[Scheduler] Auto-sync completed successfully');
-      } catch (error) {
-        console.error('[Scheduler] Auto-sync failed:', error);
-      }
-    },
-    null, // onComplete
-    true, // start
-    'Asia/Jakarta' // timezone
-  );
+  // Set up recurring sync
+  syncInterval = setInterval(async () => {
+    try {
+      console.log('[Scheduler] Running scheduled sync...');
+      await syncProducts();
+      console.log('[Scheduler] Scheduled sync completed');
+    } catch (error) {
+      console.error('[Scheduler] Scheduled sync failed:', error);
+    }
+  }, currentIntervalMs);
 }
 
 /**
  * Stop the scheduler
  */
 export function stopScheduler() {
-  if (syncJob) {
-    syncJob.stop();
-    syncJob = null;
+  if (syncInterval) {
+    clearInterval(syncInterval);
+    syncInterval = null;
     console.log('[Scheduler] Stopped');
   }
+}
+
+/**
+ * Restart the scheduler with new interval (called when settings change)
+ */
+export async function restartScheduler() {
+  console.log('[Scheduler] Restarting with new settings...');
+  await startScheduler();
+}
+
+/**
+ * Get current scheduler status
+ */
+export function getSchedulerStatus() {
+  return {
+    isRunning: syncInterval !== null,
+    intervalMs: currentIntervalMs,
+    intervalMinutes: currentIntervalMs / 1000 / 60,
+    intervalHours: currentIntervalMs / 1000 / 60 / 60,
+  };
 }
 
 /**
@@ -119,6 +136,9 @@ async function syncProducts() {
       // Check if product exists
       const existingProduct = await db.getProductByDigiflazzSku(product.buyer_sku_code);
 
+      // Auto-generate product description
+      const autoDescription = `Top up ${brand.name} ${product.product_name} dengan harga termurah dan proses tercepat. Dapatkan ${product.product_name} secara instan setelah pembayaran berhasil. Aman, terpercaya, dan tersedia 24/7.`;
+
       if (existingProduct) {
         // Update existing product
         await db.updateProduct(existingProduct.id, {
@@ -127,6 +147,7 @@ async function syncProducts() {
           sellingPrice: sellingPrice.toString(),
           stock: product.unlimited_stock ? 999999 : product.stock,
           isActive: product.buyer_product_status && product.seller_product_status,
+          description: autoDescription,
         });
       } else {
         // Create new product
@@ -134,13 +155,15 @@ async function syncProducts() {
           brandId: brand.id,
           name: product.product_name,
           slug: `${brand.slug}-${product.buyer_sku_code.toLowerCase()}`,
-          description: product.desc || product.product_name,
+          description: autoDescription,
           basePrice: basePrice.toString(),
           sellingPrice: sellingPrice.toString(),
           stock: product.unlimited_stock ? 999999 : product.stock,
           digiflazzSku: product.buyer_sku_code,
           isActive: true,
         });
+        
+        console.log(`[Scheduler] New product created: ${brand.name} - ${product.product_name}`);
       }
 
       syncedCount++;
