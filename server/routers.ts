@@ -649,14 +649,12 @@ export const appRouter = router({
           throw new TRPCError({ code: 'NOT_FOUND', message: 'Product not found' });
         }
         
-        // Calculate discount from markup, not from selling price
-        // markup = sellingPrice - basePrice
-        // discountAmount = markup * (discountPercent / 100)
+        // Calculate discount from selling price
+        // Example: 30,000 -> 28,000 = 6.67% discount
+        // discountAmount = sellingPrice * (discountPercent / 100)
         // discountedPrice = sellingPrice - discountAmount
-        const basePrice = Number(product.basePrice);
         const sellingPrice = Number(product.sellingPrice);
-        const markup = sellingPrice - basePrice;
-        const discountAmount = markup * (input.discountPercent / 100);
+        const discountAmount = sellingPrice * (input.discountPercent / 100);
         const discountedPrice = sellingPrice - discountAmount;
         
         return await db.createHotPromo({
@@ -685,14 +683,12 @@ export const appRouter = router({
           throw new TRPCError({ code: 'NOT_FOUND', message: 'Product not found' });
         }
         
-        // Calculate discount from markup, not from selling price
-        // markup = sellingPrice - basePrice
-        // discountAmount = markup * (discountPercent / 100)
+        // Calculate discount from selling price
+        // Example: 30,000 -> 28,000 = 6.67% discount
+        // discountAmount = sellingPrice * (discountPercent / 100)
         // discountedPrice = sellingPrice - discountAmount
-        const basePrice = Number(product.basePrice);
         const sellingPrice = Number(product.sellingPrice);
-        const markup = sellingPrice - basePrice;
-        const discountAmount = markup * (input.discountPercent / 100);
+        const discountAmount = sellingPrice * (input.discountPercent / 100);
         const discountedPrice = sellingPrice - discountAmount;
         
         await db.updateHotPromo(input.id, {
@@ -773,6 +769,72 @@ export const appRouter = router({
           throw new TRPCError({ code: 'NOT_FOUND', message: 'Testimonial not found' });
         }
         await db.updateTestimonial(input.id, { isActive: !testimonial.isActive });
+        return { success: true };
+      }),
+  }),
+
+  productPromos: router({
+    list: publicProcedure.query(async () => {
+      return await db.getAllProductPromos();
+    }),
+
+    getActive: publicProcedure.query(async () => {
+      return await db.getActiveProductPromos();
+    }),
+
+    getById: publicProcedure
+      .input(z.object({ id: z.number() }))
+      .query(async ({ input }) => {
+        return await db.getProductPromoById(input.id);
+      }),
+
+    getByProductId: publicProcedure
+      .input(z.object({ productId: z.number() }))
+      .query(async ({ input }) => {
+        return await db.getPromosByProductId(input.productId);
+      }),
+
+    create: adminProcedure
+      .input(z.object({
+        productId: z.number(),
+        discountPercentage: z.number().min(0).max(100),
+        startDate: z.date(),
+        endDate: z.date(),
+      }))
+      .mutation(async ({ input }) => {
+        return await db.createProductPromo(input);
+      }),
+
+    update: adminProcedure
+      .input(z.object({
+        id: z.number(),
+        productId: z.number().optional(),
+        discountPercentage: z.number().min(0).max(100).optional(),
+        startDate: z.date().optional(),
+        endDate: z.date().optional(),
+        isActive: z.boolean().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        const { id, ...data } = input;
+        await db.updateProductPromo(id, data);
+        return { success: true };
+      }),
+
+    delete: adminProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        await db.deleteProductPromo(input.id);
+        return { success: true };
+      }),
+
+    toggleActive: adminProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        const promo = await db.getProductPromoById(input.id);
+        if (!promo) {
+          throw new TRPCError({ code: 'NOT_FOUND', message: 'Promo not found' });
+        }
+        await db.updateProductPromo(input.id, { isActive: !promo.isActive });
         return { success: true };
       }),
   }),

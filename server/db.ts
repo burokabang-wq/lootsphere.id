@@ -1,4 +1,4 @@
-import { eq, desc, asc, and, like, sql, getTableColumns } from "drizzle-orm";
+import { eq, desc, asc, and, like, sql, getTableColumns, lte, gte } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import { 
   InsertUser, users, 
@@ -12,7 +12,8 @@ import {
   syncLogs, InsertSyncLog, SyncLog,
   banners, InsertBanner, Banner,
   hotPromos, InsertHotPromo, HotPromo,
-  testimonials, InsertTestimonial, Testimonial
+  testimonials, InsertTestimonial, Testimonial,
+  productPromos, InsertProductPromo, ProductPromo
 } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
@@ -653,4 +654,73 @@ export async function deleteTestimonial(id: number): Promise<void> {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
   await db.delete(testimonials).where(eq(testimonials.id, id));
+}
+
+
+// ============= PRODUCT PROMO FUNCTIONS =============
+export async function getAllProductPromos(): Promise<ProductPromo[]> {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(productPromos).orderBy(desc(productPromos.createdAt));
+}
+
+export async function getActiveProductPromos(): Promise<ProductPromo[]> {
+  const db = await getDb();
+  if (!db) return [];
+  const now = new Date();
+  return await db.select().from(productPromos)
+    .where(
+      and(
+        eq(productPromos.isActive, true),
+        lte(productPromos.startDate, now),
+        gte(productPromos.endDate, now)
+      )
+    );
+}
+
+export async function getProductPromoById(id: number): Promise<ProductPromo | undefined> {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(productPromos).where(eq(productPromos.id, id)).limit(1);
+  return result[0];
+}
+
+export async function getPromosByProductId(productId: number): Promise<ProductPromo[]> {
+  const db = await getDb();
+  if (!db) return [];
+  const now = new Date();
+  return await db.select().from(productPromos)
+    .where(
+      and(
+        eq(productPromos.productId, productId),
+        eq(productPromos.isActive, true),
+        lte(productPromos.startDate, now),
+        gte(productPromos.endDate, now)
+      )
+    )
+    .orderBy(desc(productPromos.discountPercentage));
+}
+
+export async function createProductPromo(data: InsertProductPromo): Promise<ProductPromo> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  const result = await db.insert(productPromos).values(data);
+  const insertId = result[0].insertId;
+  
+  const newPromo = await getProductPromoById(Number(insertId));
+  if (!newPromo) throw new Error("Failed to create product promo");
+  return newPromo;
+}
+
+export async function updateProductPromo(id: number, data: Partial<InsertProductPromo>): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(productPromos).set(data).where(eq(productPromos.id, id));
+}
+
+export async function deleteProductPromo(id: number): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.delete(productPromos).where(eq(productPromos.id, id));
 }

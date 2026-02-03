@@ -27,6 +27,8 @@ import AdminChat from "./pages/admin/Chat";
 import AdminLogin from "./pages/admin/AdminLogin";
 import AdminFeaturedBrands from "./pages/admin/FeaturedBrands";
 import AdminHotPromo from "./pages/admin/HotPromo";
+import AdminProductPromos from "./pages/admin/ProductPromos";
+import AdminTestimonials from "./pages/admin/Testimonials";
 
 import SearchResults from "./pages/SearchResults";
 import { AdminRoute } from "./components/AdminRoute";
@@ -113,6 +115,20 @@ function Router() {
         {() => (
           <AdminRoute>
             <AdminHotPromo />
+          </AdminRoute>
+        )}
+      </Route>
+      <Route path="/admin/product-promos">
+        {() => (
+          <AdminRoute>
+            <AdminProductPromos />
+          </AdminRoute>
+        )}
+      </Route>
+      <Route path="/admin/testimonials">
+        {() => (
+          <AdminRoute>
+            <AdminTestimonials />
           </AdminRoute>
         )}
       </Route>

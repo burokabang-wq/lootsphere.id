@@ -1350,3 +1350,28 @@
 - [x] Add API response validation to prevent "products is not iterable" error
 - [x] Test manual sync to verify no duplicates created (ready for user testing)
 - [x] Test auto sync interval to verify it respects configuration (verified in logs - 24 hours, no initial sync)
+
+## Phase 144 - Change Sync to Only Add New Products
+- [ ] Modify scheduler.ts to skip existing products (no update)
+- [ ] Only create new products that don't exist yet
+- [ ] Update sync counters to track new products added vs skipped
+- [ ] Test sync to verify existing products are not modified
+
+## Phase 145 - Promo Countdown Timer System
+- [x] Add productPromos table to database schema (productId, discountPercentage, startDate, endDate, isActive)
+- [x] Generate migration SQL and apply to database
+- [x] Add promo CRUD functions to db.ts
+- [x] Create tRPC endpoints for promo management
+- [x] Create admin panel page for managing product promos
+- [x] Create CountdownTimer component for displaying time remaining
+- [x] Create PromoBadge component with discount and countdown
+- [ ] Update product cards to show promo badge and countdown
+- [ ] Update product detail page to show promo countdown
+- [ ] Test promo system with different time ranges
+
+## Phase 146 - UI Fixes (Testimonial Layout, Hot Promo Calculation, Admin Menu)
+- [x] Change testimonial section from 2 columns to 3 columns per row (responsive: 1 col mobile, 2 col tablet, 3 col desktop)
+- [x] Fix hot promo discount percentage calculation formula (now uses actual % from selling price)
+- [x] Add Product Promo and Testimonials menu links to admin sidebar navigation
+- [x] Add routes for /admin/product-promos and /admin/testimonials in App.tsx
+- [x] Test all changes

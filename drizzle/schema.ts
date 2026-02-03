@@ -295,3 +295,20 @@ export const testimonials = mysqlTable("testimonials", {
 
 export type Testimonial = typeof testimonials.$inferSelect;
 export type InsertTestimonial = typeof testimonials.$inferInsert;
+
+/**
+ * Product promos with time-limited discounts
+ */
+export const productPromos = mysqlTable("productPromos", {
+  id: int("id").autoincrement().primaryKey(),
+  productId: int("productId").notNull(),
+  discountPercentage: int("discountPercentage").notNull(), // 0-100
+  startDate: timestamp("startDate").notNull(),
+  endDate: timestamp("endDate").notNull(),
+  isActive: boolean("isActive").default(true).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type ProductPromo = typeof productPromos.$inferSelect;
+export type InsertProductPromo = typeof productPromos.$inferInsert;
