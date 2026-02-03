@@ -1,0 +1,13 @@
+{
+  "query": "SELECT COUNT(*) as total FROM brands;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3YwhzD4WBVhoxxj.root --database TsfpQeBhvsiWm92FvRhwoU --execute SELECT COUNT(*) as total FROM brands;",
+  "rows": [
+    {
+      "total": "36"
+    }
+  ],
+  "messages": [],
+  "stdout": "total\n36\n",
+  "stderr": "",
+  "execution_time_ms": 349
+}

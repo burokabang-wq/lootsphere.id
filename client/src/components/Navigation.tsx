@@ -22,19 +22,17 @@ export default function Navigation() {
       <div className="container">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link href="/">
-            <a className="flex items-center space-x-2">
-              {logoUrl ? (
-                <img src={logoUrl} alt="Logo" className="w-10 h-10 rounded-lg object-cover" />
-              ) : (
-                <div className="w-10 h-10 gaming-gradient rounded-lg flex items-center justify-center">
-                  <span className="text-white font-bold text-xl">L</span>
-                </div>
-              )}
-              <span className="text-xl font-bold text-foreground hidden sm:inline">
-                Lootsphere ID
-              </span>
-            </a>
+          <Link href="/" className="flex items-center space-x-2">
+            {logoUrl ? (
+              <img src={logoUrl} alt="Logo" className="w-10 h-10 rounded-lg object-cover" />
+            ) : (
+              <div className="w-10 h-10 gaming-gradient rounded-lg flex items-center justify-center">
+                <span className="text-white font-bold text-xl">L</span>
+              </div>
+            )}
+            <span className="text-xl font-bold text-foreground hidden sm:inline">
+              Lootsphere ID
+            </span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -53,10 +51,8 @@ export default function Navigation() {
 
           {/* Desktop Menu Items */}
           <div className="hidden md:flex items-center space-x-4">
-            <Link href="/check-transaction">
-              <a className="text-foreground hover:text-primary transition-colors">
-                Cek Transaksi
-              </a>
+            <Link href="/check-transaction" className="text-foreground hover:text-primary transition-colors">
+              Cek Transaksi
             </Link>
 
             <DropdownMenu>
@@ -68,18 +64,18 @@ export default function Navigation() {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-48">
                 <DropdownMenuItem asChild>
-                  <Link href="/calculator/winrate">
-                    <a className="w-full">Win Rate</a>
+                  <Link href="/calculator/winrate" className="w-full">
+                    Win Rate
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                  <Link href="/calculator/magic-wheel">
-                    <a className="w-full">Magic Wheel</a>
+                  <Link href="/calculator/magic-wheel" className="w-full">
+                    Magic Wheel
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
-                  <Link href="/calculator/zodiac">
-                    <a className="w-full">Zodiac Skins</a>
+                  <Link href="/calculator/zodiac" className="w-full">
+                    Zodiac Skins
                   </Link>
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -112,29 +108,21 @@ export default function Navigation() {
             </div>
 
             <div className="space-y-2">
-              <Link href="/check-transaction">
-                <a className="block py-2 text-foreground hover:text-primary transition-colors">
-                  Cek Transaksi
-                </a>
+              <Link href="/check-transaction" className="block py-2 text-foreground hover:text-primary transition-colors">
+                Cek Transaksi
               </Link>
               
               <div className="text-sm font-semibold text-muted-foreground py-2">
                 Kalkulator
               </div>
-              <Link href="/calculator/winrate">
-                <a className="block py-2 pl-4 text-foreground hover:text-primary transition-colors">
-                  Win Rate
-                </a>
+              <Link href="/calculator/winrate" className="block py-2 pl-4 text-foreground hover:text-primary transition-colors">
+                Win Rate
               </Link>
-              <Link href="/calculator/magic-wheel">
-                <a className="block py-2 pl-4 text-foreground hover:text-primary transition-colors">
-                  Magic Wheel
-                </a>
+              <Link href="/calculator/magic-wheel" className="block py-2 pl-4 text-foreground hover:text-primary transition-colors">
+                Magic Wheel
               </Link>
-              <Link href="/calculator/zodiac">
-                <a className="block py-2 pl-4 text-foreground hover:text-primary transition-colors">
-                  Zodiac Skins
-                </a>
+              <Link href="/calculator/zodiac" className="block py-2 pl-4 text-foreground hover:text-primary transition-colors">
+                Zodiac Skins
               </Link>
             </div>
           </div>

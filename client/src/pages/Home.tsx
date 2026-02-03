@@ -13,8 +13,10 @@ import { Loader2, Gamepad2, Gift, CreditCard } from "lucide-react";
 
 export default function Home() {
   const { data: categories, isLoading: categoriesLoading } = trpc.categories.list.useQuery();
-  const { data: featuredBrands, isLoading: brandsLoading } = trpc.brands.list.useQuery({ isFeatured: true });
-  const { data: allBrands } = trpc.brands.list.useQuery();
+  const { data: allBrands, isLoading: brandsLoading } = trpc.brands.list.useQuery();
+  
+  // Show top 10 brands as "featured" for now
+  const featuredBrands = allBrands?.slice(0, 10);
 
   return (
     <div className="min-h-screen flex flex-col bg-background">

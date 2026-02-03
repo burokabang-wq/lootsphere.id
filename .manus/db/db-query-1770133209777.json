@@ -1,0 +1,50 @@
+{
+  "query": "SELECT id, name, slug, categoryId, isFeatured, logoUrl FROM brands LIMIT 5;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3YwhzD4WBVhoxxj.root --database TsfpQeBhvsiWm92FvRhwoU --execute SELECT id, name, slug, categoryId, isFeatured, logoUrl FROM brands LIMIT 5;",
+  "rows": [
+    {
+      "id": "1",
+      "name": "INDOSAT",
+      "slug": "indosat",
+      "categoryId": "3",
+      "isFeatured": "0",
+      "logoUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/20/f0/89/20f089b9-4027-37fd-cda0-55ec4cfa76fb/myIM3AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg"
+    },
+    {
+      "id": "2",
+      "name": "ARENA OF VALOR",
+      "slug": "arena-of-valor",
+      "categoryId": "1",
+      "isFeatured": "0",
+      "logoUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d2/09/f4/d209f4d9-a3fc-7bb7-3f77-01fc4f85593a/AppIcon-1x_U007emarketing-0-11-0-85-220-0.png/512x512bb.jpg"
+    },
+    {
+      "id": "3",
+      "name": "AU2 MOBILE",
+      "slug": "au2-mobile",
+      "categoryId": "1",
+      "isFeatured": "0",
+      "logoUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6bNOqOJvDCL47xQbFPj9LhXEE3y3n6wCvug&s"
+    },
+    {
+      "id": "4",
+      "name": "AXIS",
+      "slug": "axis",
+      "categoryId": "3",
+      "isFeatured": "0",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Axis_logo_2015.svg/1280px-Axis_logo_2015.svg.png"
+    },
+    {
+      "id": "5",
+      "name": "by.U",
+      "slug": "by-u",
+      "categoryId": "3",
+      "isFeatured": "0",
+      "logoUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/11/77/0f/11770f3c-3869-e4ec-3fea-6d3afba931a4/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/512x512bb.jpg"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tname\tslug\tcategoryId\tisFeatured\tlogoUrl\n1\tINDOSAT\tindosat\t3\t0\thttps://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/20/f0/89/20f089b9-4027-37fd-cda0-55ec4cfa76fb/myIM3AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg\n2\tARENA OF VALOR\tarena-of-valor\t1\t0\thttps://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d2/09/f4/d209f4d9-a3fc-7bb7-3f77-01fc4f85593a/AppIcon-1x_U007emarketing-0-11-0-85-220-0.png/512x512bb.jpg\n3\tAU2 MOBILE\tau2-mobile\t1\t0\thttps://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6bNOqOJvDCL47xQbFPj9LhXEE3y3n6wCvug&s\n4\tAXIS\taxis\t3\t0\thttps://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Axis_logo_2015.svg/1280px-Axis_logo_2015.svg.png\n5\tby.U\tby-u\t3\t0\thttps://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/11/77/0f/11770f3c-3869-e4ec-3fea-6d3afba931a4/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/512x512bb.jpg\n",
+  "stderr": "",
+  "execution_time_ms": 348
+}
