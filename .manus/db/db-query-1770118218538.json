@@ -1,0 +1,17 @@
+{
+  "query": "SELECT id, username, twoFactorEnabled, isActive, createdAt FROM adminUsers LIMIT 5;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3YwhzD4WBVhoxxj.root --database TsfpQeBhvsiWm92FvRhwoU --execute SELECT id, username, twoFactorEnabled, isActive, createdAt FROM adminUsers LIMIT 5;",
+  "rows": [
+    {
+      "id": "1",
+      "username": "yamta12vip",
+      "twoFactorEnabled": "1",
+      "isActive": "1",
+      "createdAt": "2026-02-03 01:22:13"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tusername\ttwoFactorEnabled\tisActive\tcreatedAt\n1\tyamta12vip\t1\t1\t2026-02-03 01:22:13\n",
+  "stderr": "",
+  "execution_time_ms": 357
+}
