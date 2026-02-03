@@ -1,0 +1,84 @@
+import mysql from 'mysql2/promise';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+async function runMigrations() {
+  const DATABASE_URL = process.env.DATABASE_URL;
+  
+  if (!DATABASE_URL) {
+    console.error('❌ DATABASE_URL environment variable is not set!');
+    process.exit(1);
+  }
+
+  console.log('🔄 Connecting to Railway MySQL...');
+  
+  let connection;
+  try {
+    connection = await mysql.createConnection(DATABASE_URL);
+    console.log('✅ Connected to database');
+
+    // Read all migration files in order
+    const migrationsDir = path.join(__dirname, 'drizzle');
+    const migrationFiles = fs.readdirSync(migrationsDir)
+      .filter(f => f.endsWith('.sql'))
+      .sort(); // Sort to ensure correct order
+
+    console.log(`📂 Found ${migrationFiles.length} migration files`);
+
+    for (const file of migrationFiles) {
+      console.log(`\n🔄 Running migration: ${file}`);
+      const sql = fs.readFileSync(path.join(migrationsDir, file), 'utf8');
+      
+      // Split by statement breakpoint and filter empty statements
+      const statements = sql
+        .split('--> statement-breakpoint')
+        .map(s => s.trim())
+        .filter(s => s.length > 0 && !s.startsWith('--'));
+
+      for (let i = 0; i < statements.length; i++) {
+        const statement = statements[i];
+        if (statement) {
+          try {
+            await connection.query(statement);
+            console.log(`  ✅ Statement ${i + 1}/${statements.length} executed`);
+          } catch (error) {
+            // Ignore "table already exists" errors
+            if (error.code === 'ER_TABLE_EXISTS_ERROR' || error.message.includes('already exists')) {
+              console.log(`  ⚠️  Statement ${i + 1}/${statements.length} skipped (already exists)`);
+            } else {
+              console.error(`  ❌ Error executing statement ${i + 1}:`, error.message);
+              throw error;
+            }
+          }
+        }
+      }
+      
+      console.log(`✅ Migration ${file} completed`);
+    }
+
+    console.log('\n🎉 All migrations completed successfully!');
+
+    // Verify tables
+    const [tables] = await connection.query('SHOW TABLES');
+    console.log(`\n📊 Database now has ${tables.length} tables:`);
+    tables.forEach(row => {
+      const tableName = Object.values(row)[0];
+      console.log(`  - ${tableName}`);
+    });
+
+  } catch (error) {
+    console.error('\n❌ Migration failed:', error.message);
+    console.error(error);
+    process.exit(1);
+  } finally {
+    if (connection) {
+      await connection.end();
+      console.log('\n🔌 Database connection closed');
+    }
+  }
+}
+
+runMigrations();
