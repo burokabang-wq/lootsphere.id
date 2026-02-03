@@ -1104,4 +1104,14 @@
 - [x] Update themes.ts with OKLCH color values for all 5 themes
 - [x] Test color changes when switching between themes (Gaming, Neon, Minimalist verified)
 - [x] Verify all themes display distinct color palettes (orange/blue Gaming, purple/magenta Neon, monochrome Minimalist)
-- [ ] Deploy fixed theme system
+- [x] Deploy fixed theme system (checkpoint ab20d164)
+
+## Phase 106 - Move Theme Switcher to Admin Panel
+- [x] Remove ThemeSwitcher component from Navigation.tsx
+- [x] Create admin theme settings page (admin/ThemeSettings.tsx) with preview cards for all 5 themes
+- [x] Add database table/field to store selected theme (using existing settings table)
+- [x] Create tRPC procedures for getting/setting theme (settings.getByKey and settings.upsert)
+- [x] Update ThemeContext to load theme from database via tRPC
+- [x] Add theme settings link to admin navigation (DashboardLayout with Palette icon)
+- [x] Test admin-only theme control (verified Gaming theme applied, no switcher in public nav)
+- [ ] Deploy admin theme settings

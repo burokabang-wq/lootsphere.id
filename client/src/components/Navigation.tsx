@@ -11,7 +11,7 @@ import {
 import { Calculator, Menu, X, Search } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { SearchWithSuggestions } from "@/components/SearchWithSuggestions";
-import { ThemeSwitcher } from "@/components/ThemeSwitcher";
+
 
 export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -48,7 +48,7 @@ export default function Navigation() {
             <Link href="/check-transaction" className="text-foreground hover:text-primary transition-colors">
               Cek Transaksi
             </Link>
-            <ThemeSwitcher />
+
 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>

@@ -21,7 +21,7 @@ import {
 } from "@/components/ui/sidebar";
 import { getLoginUrl } from "@/const";
 import { useIsMobile } from "@/hooks/useMobile";
-import { LayoutDashboard, LogOut, PanelLeft, Package, ShoppingCart, RefreshCw, Settings, Image, ImageIcon, MessageCircle } from "lucide-react";
+import { LayoutDashboard, LogOut, PanelLeft, Package, ShoppingCart, RefreshCw, Settings, Image, ImageIcon, MessageCircle, Palette } from "lucide-react";
 import { CSSProperties, useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
 import { DashboardLayoutSkeleton } from './DashboardLayoutSkeleton';
@@ -35,6 +35,7 @@ const menuItems = [
   { icon: ShoppingCart, label: "Orders", path: "/admin/orders" },
   { icon: MessageCircle, label: "Live Chat", path: "/admin/chat" },
   { icon: RefreshCw, label: "Sync", path: "/admin/sync" },
+  { icon: Palette, label: "Theme", path: "/admin/theme" },
   { icon: Settings, label: "Settings", path: "/admin/settings" },
 ];
 

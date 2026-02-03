@@ -1,5 +1,6 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 import { ThemeName, themes } from '@/lib/themes';
+import { trpc } from '@/lib/trpc';
 
 type Theme = 'dark' | 'light';
 
@@ -33,10 +34,22 @@ export function ThemeProvider({
     return defaultTheme;
   });
 
+  // Load theme from database
+  const { data: themeData } = trpc.settings.getByKey.useQuery({ key: 'theme' });
+  
   const [themeName, setThemeName] = useState<ThemeName>(() => {
     const stored = localStorage.getItem('themeName') as ThemeName;
     return stored || 'modern';
   });
+  
+  // Update theme when database value changes
+  useEffect(() => {
+    if (themeData?.value) {
+      const dbTheme = themeData.value as ThemeName;
+      setThemeName(dbTheme);
+      localStorage.setItem('themeName', dbTheme);
+    }
+  }, [themeData]);
 
   useEffect(() => {
     const root = window.document.documentElement;

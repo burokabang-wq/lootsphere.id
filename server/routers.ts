@@ -446,6 +446,12 @@ export const appRouter = router({
         return await db.getSetting(input.key);
       }),
     
+    getByKey: publicProcedure
+      .input(z.object({ key: z.string() }))
+      .query(async ({ input }) => {
+        return await db.getSetting(input.key);
+      }),
+    
     update: adminProcedure
       .input(z.object({
         key: z.string(),
@@ -453,6 +459,16 @@ export const appRouter = router({
       }))
       .mutation(async ({ input }) => {
         return await db.upsertSetting(input.key, input.value);
+      }),
+    
+    upsert: adminProcedure
+      .input(z.object({
+        key: z.string(),
+        value: z.string(),
+        description: z.string().optional(),
+      }))
+      .mutation(async ({ input }) => {
+        return await db.upsertSetting(input.key, input.value, input.description);
       }),
     
     getServerInfo: publicProcedure.query(async ({ ctx }) => {
