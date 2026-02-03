@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Loader2, Gamepad2, ShoppingCart, CreditCard } from "lucide-react";
+import { Loader2, Gamepad2, ShoppingCart, CreditCard, Package, Tag, Info } from "lucide-react";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { PAYMENT_LOGOS } from "@/lib/paymentLogos";
 import { Link } from "wouter";
@@ -121,9 +121,7 @@ export default function ProductDetail() {
           <div className="text-center">
             <h1 className="text-2xl font-bold text-foreground mb-4">Produk tidak ditemukan</h1>
             <Link href="/">
-              <a>
-                <Button>Kembali ke Home</Button>
-              </a>
+              <Button>Kembali ke Home</Button>
             </Link>
           </div>
         </div>
@@ -132,129 +130,213 @@ export default function ProductDetail() {
     );
   }
 
+  const brand = product.brand;
+
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Navigation />
 
       <main className="flex-1 py-12">
-        <div className="container max-w-4xl">
-          <div className="grid md:grid-cols-2 gap-8">
-            {/* Product Image & Description */}
-            <div className="space-y-6">
-              <Card className="bg-card border-border">
-                <CardContent className="p-8">
-                  <div className="aspect-square bg-secondary rounded-lg flex items-center justify-center p-8">
-                    {product.logoUrl ? (
+        <div className="container max-w-5xl">
+          {/* Enhanced Product Header with Brand Info */}
+          <Card className="bg-gradient-to-br from-primary/5 via-background to-accent/5 border-primary/20 mb-8">
+            <CardContent className="p-8">
+              <div className="flex flex-col md:flex-row gap-8 items-start">
+                {/* Brand Logo - Now using brand.logoUrl instead of product.logoUrl */}
+                <div className="flex-shrink-0">
+                  <div className="w-32 h-32 bg-secondary/50 backdrop-blur-sm rounded-2xl flex items-center justify-center p-6 border-2 border-primary/10">
+                    {brand?.logoUrl ? (
                       <img
-                        src={product.logoUrl}
-                        alt={product.name}
-                        className="w-full h-full object-contain"
+                        src={brand.logoUrl}
+                        alt={brand.name}
+                        className="w-full h-full object-contain drop-shadow-lg"
                       />
                     ) : (
-                      <Gamepad2 className="h-32 w-32 text-muted-foreground" />
+                      <Gamepad2 className="h-20 w-20 text-primary/50" />
                     )}
                   </div>
-                </CardContent>
-              </Card>
+                </div>
 
-              {/* Product Description */}
-              {product.description && (
+                {/* Product Details */}
+                <div className="flex-1 space-y-4">
+                  {/* Brand Name */}
+                  {brand && (
+                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                      <Tag className="h-4 w-4" />
+                      <span className="font-medium">{brand.name}</span>
+                    </div>
+                  )}
+
+                  {/* Product Name */}
+                  <div>
+                    <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-2">
+                      {product.name}
+                    </h1>
+                    <p className="text-muted-foreground">
+                      Denominasi: <span className="font-semibold text-foreground">{product.name}</span>
+                    </p>
+                  </div>
+
+                  {/* Price & Stock */}
+                  <div className="flex flex-wrap items-center gap-6">
+                    <div>
+                      <p className="text-sm text-muted-foreground mb-1">Harga</p>
+                      <p className="text-4xl font-bold text-primary">
+                        Rp {Number(product.sellingPrice).toLocaleString('id-ID')}
+                      </p>
+                    </div>
+                    <div className="h-12 w-px bg-border" />
+                    <div>
+                      <p className="text-sm text-muted-foreground mb-1">Ketersediaan</p>
+                      <div className="flex items-center gap-2">
+                        <Package className="h-5 w-5 text-green-500" />
+                        <p className="text-lg font-semibold text-foreground">
+                          {(product.stock ?? 0) > 1000 ? 'Stok Tersedia' : `${product.stock ?? 0} Tersisa`}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          <div className="grid md:grid-cols-5 gap-8">
+            {/* Left Column: Product Description (if exists) */}
+            {product.description && (
+              <div className="md:col-span-2 space-y-6">
                 <Card className="bg-card border-border">
                   <CardHeader>
-                    <CardTitle className="text-lg">Deskripsi Produk</CardTitle>
+                    <CardTitle className="flex items-center gap-2">
+                      <Info className="h-5 w-5 text-primary" />
+                      Informasi Produk
+                    </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-sm text-muted-foreground whitespace-pre-line">
+                    <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed">
                       {product.description}
                     </p>
                   </CardContent>
                 </Card>
-              )}
-            </div>
 
-            {/* Product Info & Order Form */}
-            <div className="space-y-6">
-              <Card className="bg-card border-border">
-                <CardHeader>
-                  <CardTitle className="text-2xl">{product.name}</CardTitle>
+                {/* Additional Info Card */}
+                <Card className="bg-accent/5 border-accent/20">
+                  <CardContent className="p-6">
+                    <div className="space-y-3 text-sm">
+                      <div className="flex items-start gap-3">
+                        <CheckCircle2 className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
+                        <div>
+                          <p className="font-semibold text-foreground">Proses Otomatis</p>
+                          <p className="text-muted-foreground">Transaksi diproses secara otomatis 24/7</p>
+                        </div>
+                      </div>
+                      <div className="flex items-start gap-3">
+                        <CheckCircle2 className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
+                        <div>
+                          <p className="font-semibold text-foreground">Aman & Terpercaya</p>
+                          <p className="text-muted-foreground">Pembayaran aman dengan berbagai metode</p>
+                        </div>
+                      </div>
+                      <div className="flex items-start gap-3">
+                        <CheckCircle2 className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
+                        <div>
+                          <p className="font-semibold text-foreground">Customer Support</p>
+                          <p className="text-muted-foreground">Tim support siap membantu Anda</p>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            )}
+
+            {/* Right Column: Order Form */}
+            <div className={product.description ? "md:col-span-3" : "md:col-span-5"}>
+              <Card className="bg-card border-border sticky top-24">
+                <CardHeader className="bg-primary/5 border-b border-border">
+                  <CardTitle className="text-xl">Form Pemesanan</CardTitle>
+                  <p className="text-sm text-muted-foreground">Lengkapi data di bawah untuk melanjutkan pembelian</p>
                 </CardHeader>
-                <CardContent>
-                  <div className="text-3xl font-bold text-primary mb-4">
-                    Rp {Number(product.sellingPrice).toLocaleString('id-ID')}
-                  </div>
-                  <div className="text-sm text-muted-foreground">
-                    Stok: {(product.stock ?? 0) > 1000 ? 'Tersedia' : product.stock ?? 0}
-                  </div>
-                </CardContent>
-              </Card>
+                <CardContent className="p-6 space-y-5">
+                  <div className="space-y-4">
+                    <div>
+                      <Label htmlFor="gameUserId" className="text-base font-semibold">
+                        User ID Game *
+                      </Label>
+                      <p className="text-xs text-muted-foreground mb-2">Masukkan User ID akun game Anda</p>
+                      <Input
+                        id="gameUserId"
+                        value={gameUserId}
+                        onChange={(e) => setGameUserId(e.target.value)}
+                        placeholder="Contoh: 123456789"
+                        className="h-11"
+                      />
+                    </div>
 
-              <Card className="bg-card border-border">
-                <CardHeader>
-                  <CardTitle>Form Pemesanan</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div>
-                    <Label htmlFor="gameUserId">User ID Game *</Label>
-                    <Input
-                      id="gameUserId"
-                      value={gameUserId}
-                      onChange={(e) => setGameUserId(e.target.value)}
-                      placeholder="Masukkan User ID"
-                    />
-                  </div>
-
-                  <div>
-                    <Label htmlFor="gameZoneId">Zone ID (jika ada)</Label>
-                    <Input
-                      id="gameZoneId"
-                      value={gameZoneId}
-                      onChange={(e) => setGameZoneId(e.target.value)}
-                      placeholder="Masukkan Zone ID"
-                    />
+                    <div>
+                      <Label htmlFor="gameZoneId" className="text-base font-semibold">
+                        Zone ID / Server ID
+                      </Label>
+                      <p className="text-xs text-muted-foreground mb-2">Isi jika diperlukan (opsional)</p>
+                      <Input
+                        id="gameZoneId"
+                        value={gameZoneId}
+                        onChange={(e) => setGameZoneId(e.target.value)}
+                        placeholder="Contoh: 1234"
+                        className="h-11"
+                      />
+                    </div>
                   </div>
 
-                  <div>
-                    <Label htmlFor="customerName">Nama *</Label>
-                    <Input
-                      id="customerName"
-                      value={customerName}
-                      onChange={(e) => setCustomerName(e.target.value)}
-                      placeholder="Nama lengkap"
-                    />
+                  <div className="border-t border-border pt-5 space-y-4">
+                    <h3 className="font-semibold text-base">Data Pembeli</h3>
+                    
+                    <div>
+                      <Label htmlFor="customerName">Nama Lengkap *</Label>
+                      <Input
+                        id="customerName"
+                        value={customerName}
+                        onChange={(e) => setCustomerName(e.target.value)}
+                        placeholder="Nama lengkap Anda"
+                        className="h-11"
+                      />
+                    </div>
+
+                    <div>
+                      <Label htmlFor="customerEmail">Email *</Label>
+                      <Input
+                        id="customerEmail"
+                        type="email"
+                        value={customerEmail}
+                        onChange={(e) => setCustomerEmail(e.target.value)}
+                        placeholder="email@example.com"
+                        className="h-11"
+                      />
+                    </div>
+
+                    <div>
+                      <Label htmlFor="customerPhone">No. WhatsApp</Label>
+                      <Input
+                        id="customerPhone"
+                        value={customerPhone}
+                        onChange={(e) => setCustomerPhone(e.target.value)}
+                        placeholder="08xxxxxxxxxx"
+                        className="h-11"
+                      />
+                    </div>
                   </div>
 
-                  <div>
-                    <Label htmlFor="customerEmail">Email *</Label>
-                    <Input
-                      id="customerEmail"
-                      type="email"
-                      value={customerEmail}
-                      onChange={(e) => setCustomerEmail(e.target.value)}
-                      placeholder="email@example.com"
-                    />
-                  </div>
-
-                  <div>
-                    <Label htmlFor="customerPhone">No. WhatsApp</Label>
-                    <Input
-                      id="customerPhone"
-                      value={customerPhone}
-                      onChange={(e) => setCustomerPhone(e.target.value)}
-                      placeholder="08xxxxxxxxxx"
-                    />
-                  </div>
-
-                  <div className="space-y-3">
-                    <Label className="flex items-center gap-2">
-                      <CreditCard className="h-4 w-4" />
-                      Metode Pembayaran *
+                  <div className="border-t border-border pt-5 space-y-3">
+                    <Label className="flex items-center gap-2 text-base font-semibold">
+                      <CreditCard className="h-5 w-5 text-primary" />
+                      Pilih Metode Pembayaran *
                     </Label>
-                    <RadioGroup value={paymentMethod} onValueChange={setPaymentMethod} className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                    <RadioGroup value={paymentMethod} onValueChange={setPaymentMethod} className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                       {Object.entries(PAYMENT_LOGOS).map(([method, logoUrl]) => (
                         <label
                           key={method}
                           htmlFor={method.toLowerCase()}
-                          className="flex items-center gap-3 p-3 border rounded-lg cursor-pointer hover:bg-accent/50 transition-colors has-[:checked]:border-primary has-[:checked]:bg-accent"
+                          className="flex items-center gap-3 p-3 border-2 rounded-xl cursor-pointer hover:bg-accent/50 hover:border-primary/50 transition-all has-[:checked]:border-primary has-[:checked]:bg-primary/5 has-[:checked]:shadow-sm"
                         >
                           <RadioGroupItem value={method} id={method.toLowerCase()} className="shrink-0" />
                           <img src={logoUrl} alt={method} className="h-6 w-auto object-contain" />
@@ -265,34 +347,28 @@ export default function ProductDetail() {
 
                   <Button
                     onClick={handleCheckout}
-                    className="w-full bg-accent hover:bg-accent/90 text-accent-foreground"
+                    size="lg"
+                    className="w-full h-12 text-base font-semibold bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg hover:shadow-xl transition-all"
                     disabled={createOrderMutation.isPending || createPaymentMutation.isPending}
                   >
                     {createOrderMutation.isPending || createPaymentMutation.isPending ? (
                       <>
-                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                        Processing...
+                        <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                        Memproses...
                       </>
                     ) : (
                       <>
-                        <ShoppingCart className="mr-2 h-4 w-4" />
-                        Beli Sekarang
+                        <ShoppingCart className="mr-2 h-5 w-5" />
+                        Beli Sekarang - Rp {Number(product.sellingPrice).toLocaleString('id-ID')}
                       </>
                     )}
                   </Button>
+
+                  <p className="text-xs text-center text-muted-foreground">
+                    Dengan melanjutkan, Anda menyetujui <Link href="/terms"><span className="text-primary hover:underline">Syarat & Ketentuan</span></Link> kami
+                  </p>
                 </CardContent>
               </Card>
-
-              {product.description && (
-                <Card className="bg-card border-border">
-                  <CardHeader>
-                    <CardTitle>Deskripsi Produk</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-muted-foreground">{product.description}</p>
-                  </CardContent>
-                </Card>
-              )}
             </div>
           </div>
         </div>
@@ -300,101 +376,56 @@ export default function ProductDetail() {
 
       <Footer />
 
-      {/* Order Confirmation Dialog */}
+      {/* Confirmation Dialog */}
       <Dialog open={showConfirmDialog} onOpenChange={setShowConfirmDialog}>
-        <DialogContent className="max-w-md">
+        <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <AlertCircle className="h-5 w-5 text-primary" />
               Konfirmasi Pesanan
             </DialogTitle>
-            <DialogDescription>
-              Pastikan data pesanan Anda sudah benar sebelum melanjutkan pembayaran
-            </DialogDescription>
-          </DialogHeader>
-
-          <div className="space-y-4 py-4">
-            {/* Product Info */}
-            <div className="space-y-2">
-              <div className="flex items-center gap-2 text-sm font-medium text-foreground">
-                <Gamepad2 className="h-4 w-4" />
-                Produk
-              </div>
-              <div className="pl-6 space-y-1">
-                <p className="text-sm font-semibold text-foreground">{product?.name}</p>
-                <p className="text-xs text-muted-foreground">Denominasi: {product?.name}</p>
-              </div>
-            </div>
-
-            {/* Price */}
-            <div className="space-y-2">
-              <div className="text-sm font-medium text-foreground">Total Pembayaran</div>
-              <div className="pl-6">
-                <p className="text-2xl font-bold text-primary">
-                  Rp {Number(product?.sellingPrice || 0).toLocaleString('id-ID')}
-                </p>
-              </div>
-            </div>
-
-            {/* Game Account Info */}
-            <div className="space-y-2 bg-secondary/50 p-3 rounded-lg">
-              <div className="text-sm font-medium text-foreground">Informasi Akun Game</div>
-              <div className="pl-3 space-y-1">
+            <DialogDescription className="space-y-3 pt-4">
+              <div className="bg-accent/20 rounded-lg p-4 space-y-2">
+                <div className="flex justify-between text-sm">
+                  <span className="text-muted-foreground">Produk:</span>
+                  <span className="font-semibold text-foreground">{product.name}</span>
+                </div>
+                {brand && (
+                  <div className="flex justify-between text-sm">
+                    <span className="text-muted-foreground">Brand:</span>
+                    <span className="font-semibold text-foreground">{brand.name}</span>
+                  </div>
+                )}
+                <div className="flex justify-between text-sm">
+                  <span className="text-muted-foreground">Harga:</span>
+                  <span className="font-bold text-primary">Rp {Number(product.sellingPrice).toLocaleString('id-ID')}</span>
+                </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">User ID:</span>
-                  <span className="font-medium text-foreground">{gameUserId}</span>
+                  <span className="font-semibold text-foreground">{gameUserId}</span>
                 </div>
                 {gameZoneId && (
                   <div className="flex justify-between text-sm">
                     <span className="text-muted-foreground">Zone ID:</span>
-                    <span className="font-medium text-foreground">{gameZoneId}</span>
+                    <span className="font-semibold text-foreground">{gameZoneId}</span>
                   </div>
                 )}
-                <div className="flex items-start gap-2 mt-2 text-xs text-muted-foreground">
-                  <CheckCircle2 className="h-3 w-3 mt-0.5 shrink-0" />
-                  <span>Pastikan User ID dan Zone ID sudah benar. Kami tidak bertanggung jawab atas kesalahan input.</span>
+                <div className="flex justify-between text-sm">
+                  <span className="text-muted-foreground">Pembayaran:</span>
+                  <span className="font-semibold text-foreground">{getPaymentMethodName(paymentMethod)}</span>
                 </div>
               </div>
-            </div>
-
-            {/* Payment Method */}
-            <div className="space-y-2">
-              <div className="text-sm font-medium text-foreground">Metode Pembayaran</div>
-              <div className="pl-6 flex items-center gap-3">
-                <img src={PAYMENT_LOGOS[paymentMethod as keyof typeof PAYMENT_LOGOS]} alt={paymentMethod} className="h-8 w-auto object-contain" />
-                <span className="text-sm font-medium text-foreground">{getPaymentMethodName(paymentMethod)}</span>
-              </div>
-            </div>
-
-            {/* Customer Info */}
-            <div className="space-y-2">
-              <div className="text-sm font-medium text-foreground">Data Pembeli</div>
-              <div className="pl-6 space-y-1 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Nama:</span>
-                  <span className="font-medium text-foreground">{customerName}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Email:</span>
-                  <span className="font-medium text-foreground">{customerEmail}</span>
-                </div>
-                {customerPhone && (
-                  <div className="flex justify-between">
-                    <span className="text-muted-foreground">WhatsApp:</span>
-                    <span className="font-medium text-foreground">{customerPhone}</span>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-
-          <DialogFooter className="gap-2">
+              <p className="text-sm text-muted-foreground">
+                Pastikan semua data sudah benar sebelum melanjutkan. Pesanan tidak dapat dibatalkan setelah pembayaran.
+              </p>
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter className="gap-2 sm:gap-0">
             <Button
               variant="outline"
               onClick={() => setShowConfirmDialog(false)}
-              disabled={createOrderMutation.isPending || createPaymentMutation.isPending}
             >
-              Batal
+              Periksa Kembali
             </Button>
             <Button
               onClick={confirmOrder}
@@ -404,12 +435,12 @@ export default function ProductDetail() {
               {createOrderMutation.isPending || createPaymentMutation.isPending ? (
                 <>
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Processing...
+                  Memproses...
                 </>
               ) : (
                 <>
                   <CheckCircle2 className="mr-2 h-4 w-4" />
-                  Lanjutkan Pembayaran
+                  Ya, Lanjutkan
                 </>
               )}
             </Button>

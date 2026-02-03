@@ -218,11 +218,22 @@ export async function getAllProducts(filters?: { brandId?: number; search?: stri
   return db.select().from(products).where(and(...conditions)).orderBy(asc(products.sellingPrice), desc(products.createdAt));
 }
 
-export async function getProductBySlug(slug: string): Promise<Product | undefined> {
+export async function getProductBySlug(slug: string): Promise<(Product & { brand?: Brand }) | undefined> {
   const db = await getDb();
   if (!db) return undefined;
-  const result = await db.select().from(products).where(eq(products.slug, slug)).limit(1);
-  return result[0];
+  const result = await db
+    .select()
+    .from(products)
+    .leftJoin(brands, eq(products.brandId, brands.id))
+    .where(eq(products.slug, slug))
+    .limit(1);
+  
+  if (!result[0]) return undefined;
+  
+  return {
+    ...result[0].products,
+    brand: result[0].brands || undefined,
+  } as Product & { brand?: Brand };
 }
 
 export async function getProductByDigiflazzSku(sku: string): Promise<Product | undefined> {
