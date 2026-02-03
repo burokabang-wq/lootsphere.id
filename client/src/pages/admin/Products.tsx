@@ -36,7 +36,12 @@ export default function AdminProducts() {
   const [editingProduct, setEditingProduct] = useState<any>(null);
   const [editForm, setEditForm] = useState({ logoUrl: '', description: '' });
   const [isBulkFetching, setIsBulkFetching] = useState(false);
-  const bulkFetchImagesMutation = trpc.upload.bulkFetchProductImages.useMutation();
+  const bulkFetchImagesMutation = trpc.upload.bulkFetchProductImages.useMutation({
+    // Increase timeout to 5 minutes for bulk operations
+    context: {
+      timeout: 300000, // 5 minutes in milliseconds
+    },
+  });
 
   const brandsQuery = trpc.brands.list.useQuery();
   const productsQuery = trpc.products.list.useQuery(

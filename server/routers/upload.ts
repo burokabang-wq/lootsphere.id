@@ -165,6 +165,8 @@ export const uploadRouter = router({
       let failedCount = 0;
       let totalProcessed = 0;
       
+      console.log(`[Bulk Fetch] Starting bulk fetch for ${allBrands.length} brands`);
+      
       for (const brand of allBrands) {
         try {
           // Get products for this brand that don't have logos
@@ -219,8 +221,8 @@ export const uploadRouter = router({
             totalProcessed += productsWithoutLogo.length;
           }
           
-          // Add delay to avoid rate limiting
-          await new Promise(resolve => setTimeout(resolve, 500));
+          // Add delay to avoid rate limiting (reduced to 200ms for faster processing)
+          await new Promise(resolve => setTimeout(resolve, 200));
         } catch (error) {
           console.error(`[Bulk Fetch] Error processing brand ${brand.name}:`, error);
           const brandProducts = await db.select()
@@ -231,6 +233,8 @@ export const uploadRouter = router({
           totalProcessed += productsWithoutLogo.length;
         }
       }
+      
+      console.log(`[Bulk Fetch] Completed! Success: ${successCount}, Failed: ${failedCount}, Total: ${totalProcessed}`);
       
       return {
         success: successCount,
