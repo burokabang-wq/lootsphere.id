@@ -1,14 +1,76 @@
 import bcrypt from 'bcrypt';
 import speakeasy from 'speakeasy';
 import { getDb } from '../db';
-import { adminUsers } from '../../drizzle/schema';
-import { eq } from 'drizzle-orm';
+import { adminUsers, adminLoginAttempts } from '../../drizzle/schema';
+import { eq, and, gte, sql } from 'drizzle-orm';
 import { randomBytes } from 'crypto';
 
 // Temporary sessions for 2FA verification (in-memory for simplicity)
 const tempSessions = new Map<string, { username: string; expiresAt: number }>();
 
-export async function authenticateAdmin(username: string, password: string) {
+// Rate limiting configuration
+const MAX_ATTEMPTS = 5;
+const LOCKOUT_DURATION_MS = 15 * 60 * 1000; // 15 minutes
+
+export async function checkRateLimit(username: string, ipAddress: string): Promise<{ allowed: boolean; remainingAttempts?: number; lockoutUntil?: Date }> {
+  const db = await getDb();
+  if (!db) return { allowed: true };
+
+  const fifteenMinutesAgo = new Date(Date.now() - LOCKOUT_DURATION_MS);
+
+  // Count failed attempts in last 15 minutes
+  const recentAttempts = await db
+    .select()
+    .from(adminLoginAttempts)
+    .where(
+      and(
+        eq(adminLoginAttempts.username, username),
+        eq(adminLoginAttempts.ipAddress, ipAddress),
+        eq(adminLoginAttempts.success, false),
+        gte(adminLoginAttempts.attemptedAt, fifteenMinutesAgo)
+      )
+    );
+
+  if (recentAttempts.length >= MAX_ATTEMPTS) {
+    const oldestAttempt = recentAttempts[0];
+    const lockoutUntil = new Date(oldestAttempt.attemptedAt.getTime() + LOCKOUT_DURATION_MS);
+    return {
+      allowed: false,
+      remainingAttempts: 0,
+      lockoutUntil,
+    };
+  }
+
+  return {
+    allowed: true,
+    remainingAttempts: MAX_ATTEMPTS - recentAttempts.length,
+  };
+}
+
+export async function logLoginAttempt(username: string, ipAddress: string, userAgent: string, success: boolean, failureReason?: string) {
+  const db = await getDb();
+  if (!db) return;
+
+  await db.insert(adminLoginAttempts).values({
+    username,
+    ipAddress,
+    userAgent,
+    success,
+    failureReason,
+  });
+}
+
+export async function cleanupOldAttempts() {
+  const db = await getDb();
+  if (!db) return;
+
+  const oneDayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000);
+  await db
+    .delete(adminLoginAttempts)
+    .where(sql`attemptedAt < ${oneDayAgo}`);
+}
+
+export async function authenticateAdmin(username: string, password: string, ipAddress: string, userAgent: string) {
   // Find admin user
   const db = await getDb();
   if (!db) throw new Error('Database not available');
@@ -20,14 +82,19 @@ export async function authenticateAdmin(username: string, password: string) {
     .limit(1);
 
   if (!admin || !admin.isActive) {
+    await logLoginAttempt(username, ipAddress, userAgent, false, 'User not found or inactive');
     throw new Error('Invalid credentials');
   }
 
   // Verify password
   const isValidPassword = await bcrypt.compare(password, admin.passwordHash);
   if (!isValidPassword) {
+    await logLoginAttempt(username, ipAddress, userAgent, false, 'Invalid password');
     throw new Error('Invalid credentials');
   }
+
+  // Log successful password verification (2FA still required)
+  await logLoginAttempt(username, ipAddress, userAgent, true, 'Password verified, awaiting 2FA');
 
   // Generate temporary session for 2FA
   const tempSessionId = randomBytes(32).toString('hex');
@@ -120,3 +187,13 @@ setInterval(() => {
     }
   }
 }, 60 * 1000); // Every minute
+
+// Cleanup old login attempts every hour
+setInterval(async () => {
+  try {
+    await cleanupOldAttempts();
+    console.log('[AdminAuth] Cleaned up old login attempts');
+  } catch (error) {
+    console.error('[AdminAuth] Failed to cleanup old attempts:', error);
+  }
+}, 60 * 60 * 1000); // Every hour

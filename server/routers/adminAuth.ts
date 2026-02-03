@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { publicProcedure, router } from '../_core/trpc';
-import { authenticateAdmin, verify2FA } from '../services/adminAuth';
+import { authenticateAdmin, verify2FA, checkRateLimit } from '../services/adminAuth';
 import { sendDiscordNotification } from '../integrations/discord';
 import * as db from '../db';
 
@@ -12,9 +12,106 @@ export const adminAuthRouter = router({
         password: z.string().min(1),
       })
     )
-    .mutation(async ({ input }) => {
-      const result = await authenticateAdmin(input.username, input.password);
-      return result;
+    .mutation(async ({ input, ctx }) => {
+      // Get IP address and user agent
+      const ip = ctx.req.headers['x-forwarded-for'] || ctx.req.socket.remoteAddress || 'Unknown';
+      const ipAddress = Array.isArray(ip) ? ip[0] : ip;
+      const userAgent = ctx.req.headers['user-agent'] || 'Unknown';
+      
+      // Check rate limit
+      const rateLimit = await checkRateLimit(input.username, ipAddress);
+      if (!rateLimit.allowed) {
+        // Send Discord notification for rate limit exceeded
+        try {
+          const webhookSetting = await db.getSetting('discord_webhook_admin_login');
+          if (webhookSetting?.value) {
+            const embed = {
+              title: '🚨 Admin Login Rate Limit Exceeded',
+              color: 0xff0000, // Red
+              fields: [
+                {
+                  name: '👤 Username',
+                  value: input.username,
+                  inline: true,
+                },
+                {
+                  name: '🌍 IP Address',
+                  value: ipAddress,
+                  inline: true,
+                },
+                {
+                  name: '⏰ Lockout Until',
+                  value: rateLimit.lockoutUntil!.toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' }),
+                  inline: false,
+                },
+                {
+                  name: '📊 Failed Attempts',
+                  value: '5+ attempts in 15 minutes',
+                  inline: false,
+                },
+              ],
+              footer: {
+                text: 'Possible brute force attack detected',
+              },
+              timestamp: new Date().toISOString(),
+            };
+            await sendDiscordNotification(webhookSetting.value, { embeds: [embed] });
+          }
+        } catch (error) {
+          console.error('Failed to send Discord notification for rate limit:', error);
+        }
+        
+        const minutesRemaining = Math.ceil((rateLimit.lockoutUntil!.getTime() - Date.now()) / 60000);
+        throw new Error(`Too many failed login attempts. Please try again in ${minutesRemaining} minutes.`);
+      }
+      
+      try {
+        const result = await authenticateAdmin(input.username, input.password, ipAddress, userAgent);
+        return result;
+      } catch (error) {
+        // Send Discord notification for failed login (only if close to rate limit)
+        if (rateLimit.remainingAttempts && rateLimit.remainingAttempts <= 2) {
+          try {
+            const webhookSetting = await db.getSetting('discord_webhook_admin_login');
+            if (webhookSetting?.value) {
+              const embed = {
+                title: '⚠️ Admin Login Failed',
+                color: 0xffa500, // Orange
+                fields: [
+                  {
+                    name: '👤 Username',
+                    value: input.username,
+                    inline: true,
+                  },
+                  {
+                    name: '🌍 IP Address',
+                    value: ipAddress,
+                    inline: true,
+                  },
+                  {
+                    name: '⚠️ Remaining Attempts',
+                    value: `${rateLimit.remainingAttempts} attempts left`,
+                    inline: false,
+                  },
+                  {
+                    name: '🕐 Timestamp',
+                    value: new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' }),
+                    inline: false,
+                  },
+                ],
+                footer: {
+                  text: 'Suspicious login activity',
+                },
+                timestamp: new Date().toISOString(),
+              };
+              await sendDiscordNotification(webhookSetting.value, { embeds: [embed] });
+            }
+          } catch (notifError) {
+            console.error('Failed to send Discord notification for failed login:', notifError);
+          }
+        }
+        throw error;
+      }
     }),
 
   verify2FA: publicProcedure

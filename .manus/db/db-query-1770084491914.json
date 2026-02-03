@@ -1,0 +1,9 @@
+{
+  "query": "CREATE TABLE `adminLoginAttempts` (\n\t`id` int AUTO_INCREMENT NOT NULL,\n\t`username` varchar(100) NOT NULL,\n\t`ipAddress` varchar(45) NOT NULL,\n\t`userAgent` text,\n\t`success` boolean NOT NULL,\n\t`failureReason` varchar(255),\n\t`attemptedAt` timestamp NOT NULL DEFAULT (now()),\n\tCONSTRAINT `adminLoginAttempts_id` PRIMARY KEY(`id`)\n);",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3YwhzD4WBVhoxxj.root --database TsfpQeBhvsiWm92FvRhwoU --execute CREATE TABLE `adminLoginAttempts` (\n\t`id` int AUTO_INCREMENT NOT NULL,\n\t`username` varchar(100) NOT NULL,\n\t`ipAddress` varchar(45) NOT NULL,\n\t`userAgent` text,\n\t`success` boolean NOT NULL,\n\t`failureReason` varchar(255),\n\t`attemptedAt` timestamp NOT NULL DEFAULT (now()),\n\tCONSTRAINT `adminLoginAttempts_id` PRIMARY KEY(`id`)\n);",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 522
+}

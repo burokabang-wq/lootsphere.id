@@ -474,3 +474,14 @@
 - [x] Verify passwords are hashed in database (not plain text)
 - [x] Clean temporary files and chat history
 - [x] Ensure no credentials in git history or code comments
+
+
+## Phase 65 - Admin Login Rate Limiting & Brute Force Protection
+- [x] Create adminLoginAttempts table in database schema
+- [x] Implement rate limiting logic (5 attempts per 15 minutes per IP)
+- [x] Add lockout mechanism after 5 failed attempts
+- [x] Track failed login attempts with IP, timestamp, username
+- [x] Add Discord notification for suspicious login attempts (5+ failures)
+- [x] Clear old login attempts records (older than 24 hours)
+- [ ] Test rate limiting with multiple failed logins
+- [x] Show user-friendly error message when rate limited

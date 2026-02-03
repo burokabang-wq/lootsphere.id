@@ -225,4 +225,20 @@ export const adminUsers = mysqlTable("adminUsers", {
 export type AdminUser = typeof adminUsers.$inferSelect;
 export type InsertAdminUser = typeof adminUsers.$inferInsert;
 
+/**
+ * Admin login attempts for rate limiting and security monitoring
+ */
+export const adminLoginAttempts = mysqlTable("adminLoginAttempts", {
+  id: int("id").autoincrement().primaryKey(),
+  username: varchar("username", { length: 100 }).notNull(),
+  ipAddress: varchar("ipAddress", { length: 45 }).notNull(), // IPv6 max length
+  userAgent: text("userAgent"),
+  success: boolean("success").notNull(),
+  failureReason: varchar("failureReason", { length: 255 }),
+  attemptedAt: timestamp("attemptedAt").defaultNow().notNull(),
+});
+
+export type AdminLoginAttempt = typeof adminLoginAttempts.$inferSelect;
+export type InsertAdminLoginAttempt = typeof adminLoginAttempts.$inferInsert;
+
 

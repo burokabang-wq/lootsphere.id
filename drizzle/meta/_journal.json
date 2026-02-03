@@ -71,6 +71,13 @@
       "when": 1770081638804,
       "tag": "0009_melted_cloak",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "5",
+      "when": 1770084482207,
+      "tag": "0010_panoramic_jimmy_woo",
+      "breakpoints": true
     }
   ]
 }
