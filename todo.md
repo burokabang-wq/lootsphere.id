@@ -1248,3 +1248,10 @@
 - [x] Add purpose dropdown (Seputar Orderan, Pertanyaan Produk, Keluhan/Komplain, Lainnya)
 - [x] Integrate pre-chat modal with existing live chat system
 - [x] Test WhatsApp redirect and live chat form submission
+
+## Phase 129 - Optimize Live Chat Widget Size for Mobile
+- [x] Reduce chat widget width on mobile devices
+- [x] Adjust chat widget height for mobile
+- [x] Decrease font sizes for mobile
+- [x] Make floating button smaller on mobile
+- [x] Test on mobile devices
