@@ -1329,3 +1329,10 @@
 - [x] Implement live transaction notification popup system with random timing
 - [x] Create admin panel for managing testimonials (CRUD operations)
 - [x] Test all trust-building features
+
+## Phase 141 - Fix Order Form Input Fields Based on Product Category
+- [x] Update ProductDetail component to detect product category (Games vs non-Games)
+- [x] Show User ID and Zone ID fields for game products
+- [x] Show only phone number field for non-game products (Pulsa, Voucher, PPOB)
+- [x] Test with game products (Mobile Legends, Free Fire, etc)
+- [x] Test with non-game products (Pulsa, Paket Data, Voucher)

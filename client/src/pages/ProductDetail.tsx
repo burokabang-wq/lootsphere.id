@@ -31,6 +31,9 @@ export default function ProductDetail() {
   const createOrderMutation = trpc.orders.create.useMutation();
   const createPaymentMutation = trpc.payment.createPayment.useMutation();
 
+  // Check if product is a game (based on category)
+  const isGameProduct = product?.brand?.category?.name === "Games";
+
   const handleCheckout = () => {
     if (!product) return;
 
@@ -39,9 +42,18 @@ export default function ProductDetail() {
       return;
     }
 
-    if (!gameUserId) {
-      toast.error("Mohon masukkan User ID game");
-      return;
+    // Validate based on product type
+    if (isGameProduct) {
+      if (!gameUserId) {
+        toast.error("Mohon masukkan User ID game");
+        return;
+      }
+    } else {
+      // For non-game products (pulsa, voucher, PPOB), phone is required
+      if (!customerPhone) {
+        toast.error("Mohon masukkan nomor HP/tujuan");
+        return;
+      }
     }
 
     // Show confirmation dialog
@@ -282,8 +294,8 @@ export default function ProductDetail() {
                     <div className="flex gap-3">
                       <div className="flex-shrink-0 w-6 h-6 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs font-bold">1</div>
                       <div>
-                        <p className="font-semibold text-foreground">Masukkan User ID</p>
-                        <p className="text-muted-foreground text-xs">Isi User ID dan Zone ID (jika diperlukan) dengan benar</p>
+                        <p className="font-semibold text-foreground">{isGameProduct ? 'Masukkan User ID' : 'Masukkan Nomor HP'}</p>
+                        <p className="text-muted-foreground text-xs">{isGameProduct ? 'Isi User ID dan Zone ID (jika diperlukan) dengan benar' : 'Isi nomor HP tujuan yang akan di top-up'}</p>
                       </div>
                     </div>
                     <div className="flex gap-3">
@@ -350,33 +362,54 @@ export default function ProductDetail() {
                 </CardHeader>
                 <CardContent className="p-6 space-y-5">
                   <div className="space-y-4">
-                    <div>
-                      <Label htmlFor="gameUserId" className="text-base font-semibold">
-                        User ID Game *
-                      </Label>
-                      <p className="text-xs text-muted-foreground mb-2">Masukkan User ID akun game Anda</p>
-                      <Input
-                        id="gameUserId"
-                        value={gameUserId}
-                        onChange={(e) => setGameUserId(e.target.value)}
-                        placeholder="Contoh: 123456789"
-                        className="h-11"
-                      />
-                    </div>
+                    {isGameProduct ? (
+                      // Game products: Show User ID and Zone ID
+                      <>
+                        <div>
+                          <Label htmlFor="gameUserId" className="text-base font-semibold">
+                            User ID Game *
+                          </Label>
+                          <p className="text-xs text-muted-foreground mb-2">Masukkan User ID akun game Anda</p>
+                          <Input
+                            id="gameUserId"
+                            value={gameUserId}
+                            onChange={(e) => setGameUserId(e.target.value)}
+                            placeholder="Contoh: 123456789"
+                            className="h-11"
+                          />
+                        </div>
 
-                    <div>
-                      <Label htmlFor="gameZoneId" className="text-base font-semibold">
-                        Zone ID / Server ID
-                      </Label>
-                      <p className="text-xs text-muted-foreground mb-2">Isi jika diperlukan (opsional)</p>
-                      <Input
-                        id="gameZoneId"
-                        value={gameZoneId}
-                        onChange={(e) => setGameZoneId(e.target.value)}
-                        placeholder="Contoh: 1234"
-                        className="h-11"
-                      />
-                    </div>
+                        <div>
+                          <Label htmlFor="gameZoneId" className="text-base font-semibold">
+                            Zone ID / Server ID
+                          </Label>
+                          <p className="text-xs text-muted-foreground mb-2">Isi jika diperlukan (opsional)</p>
+                          <Input
+                            id="gameZoneId"
+                            value={gameZoneId}
+                            onChange={(e) => setGameZoneId(e.target.value)}
+                            placeholder="Contoh: 1234"
+                            className="h-11"
+                          />
+                        </div>
+                      </>
+                    ) : (
+                      // Non-game products (Pulsa, Voucher, PPOB): Show only phone number
+                      <div>
+                        <Label htmlFor="targetPhone" className="text-base font-semibold">
+                          Nomor HP / Nomor Tujuan *
+                        </Label>
+                        <p className="text-xs text-muted-foreground mb-2">Masukkan nomor HP yang akan di top-up</p>
+                        <Input
+                          id="targetPhone"
+                          value={customerPhone}
+                          onChange={(e) => setCustomerPhone(e.target.value)}
+                          placeholder="Contoh: 081234567890"
+                          className="h-11"
+                          type="tel"
+                        />
+                      </div>
+                    )}
                   </div>
 
                   <div className="border-t border-border pt-5 space-y-4">
@@ -495,14 +528,23 @@ export default function ProductDetail() {
                   <span className="text-muted-foreground">Harga:</span>
                   <span className="font-bold text-primary">Rp {Number(product.sellingPrice).toLocaleString('id-ID')}</span>
                 </div>
-                <div className="flex justify-between text-sm">
-                  <span className="text-muted-foreground">User ID:</span>
-                  <span className="font-semibold text-foreground">{gameUserId}</span>
-                </div>
-                {gameZoneId && (
+                {isGameProduct ? (
+                  <>
+                    <div className="flex justify-between text-sm">
+                      <span className="text-muted-foreground">User ID:</span>
+                      <span className="font-semibold text-foreground">{gameUserId}</span>
+                    </div>
+                    {gameZoneId && (
+                      <div className="flex justify-between text-sm">
+                        <span className="text-muted-foreground">Zone ID:</span>
+                        <span className="font-semibold text-foreground">{gameZoneId}</span>
+                      </div>
+                    )}
+                  </>
+                ) : (
                   <div className="flex justify-between text-sm">
-                    <span className="text-muted-foreground">Zone ID:</span>
-                    <span className="font-semibold text-foreground">{gameZoneId}</span>
+                    <span className="text-muted-foreground">Nomor HP:</span>
+                    <span className="font-semibold text-foreground">{customerPhone}</span>
                   </div>
                 )}
                 <div className="flex justify-between text-sm">

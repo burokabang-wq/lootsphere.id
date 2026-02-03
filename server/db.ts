@@ -219,13 +219,14 @@ export async function getAllProducts(filters?: { brandId?: number; search?: stri
   return db.select().from(products).where(and(...conditions)).orderBy(asc(products.sellingPrice), desc(products.createdAt));
 }
 
-export async function getProductBySlug(slug: string): Promise<(Product & { brand?: Brand }) | undefined> {
+export async function getProductBySlug(slug: string): Promise<(Product & { brand?: Brand & { category?: Category } }) | undefined> {
   const db = await getDb();
   if (!db) return undefined;
   const result = await db
     .select()
     .from(products)
     .leftJoin(brands, eq(products.brandId, brands.id))
+    .leftJoin(categories, eq(brands.categoryId, categories.id))
     .where(eq(products.slug, slug))
     .limit(1);
   
@@ -233,8 +234,11 @@ export async function getProductBySlug(slug: string): Promise<(Product & { brand
   
   return {
     ...result[0].products,
-    brand: result[0].brands || undefined,
-  } as Product & { brand?: Brand };
+    brand: result[0].brands ? {
+      ...result[0].brands,
+      category: result[0].categories || undefined,
+    } : undefined,
+  } as Product & { brand?: Brand & { category?: Category } };
 }
 
 export async function getProductByDigiflazzSku(sku: string): Promise<Product | undefined> {
