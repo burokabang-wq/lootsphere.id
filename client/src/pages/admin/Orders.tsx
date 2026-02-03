@@ -1,5 +1,5 @@
 import { useAuth } from "@/_core/hooks/useAuth";
-import DashboardLayout from "@/components/DashboardLayout";
+import SimpleAdminLayout from "@/components/SimpleAdminLayout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -59,7 +59,7 @@ export default function AdminOrders() {
   };
 
   return (
-    <DashboardLayout>
+    <SimpleAdminLayout>
       <div className="space-y-6">
         <div>
           <h1 className="text-3xl font-bold text-foreground">Orders</h1>
@@ -242,6 +242,6 @@ export default function AdminOrders() {
           </AlertDialogContent>
         </AlertDialog>
       </div>
-    </DashboardLayout>
+    </SimpleAdminLayout>
   );
 }

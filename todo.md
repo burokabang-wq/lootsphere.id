@@ -390,3 +390,10 @@
 ## Phase 44 - Dynamic Favicon from Admin Settings
 - [x] Update index.html to use VITE_APP_LOGO as favicon
 - [x] Test favicon display in browser tab
+
+## Phase 57 - Remove Manus OAuth from Admin Panel
+- [x] Create SimpleAdminLayout component without OAuth dependency
+- [x] Replace DashboardLayout with SimpleAdminLayout in all admin pages
+- [x] Remove useAuth() checks from admin pages
+- [x] Test admin panel access without Manus login
+- [x] Verify all admin features work without OAuth

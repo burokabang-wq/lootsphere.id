@@ -1,5 +1,5 @@
 import { useAuth } from "@/_core/hooks/useAuth";
-import DashboardLayout from "@/components/DashboardLayout";
+import SimpleAdminLayout from "@/components/SimpleAdminLayout";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { trpc } from "@/lib/trpc";
@@ -32,7 +32,7 @@ export default function AdminSync() {
   };
 
   return (
-    <DashboardLayout>
+    <SimpleAdminLayout>
       <div className="space-y-6">
         <div>
           <h1 className="text-3xl font-bold text-foreground">Digiflazz Sync</h1>
@@ -123,6 +123,6 @@ export default function AdminSync() {
           </CardContent>
         </Card>
       </div>
-    </DashboardLayout>
+    </SimpleAdminLayout>
   );
 }

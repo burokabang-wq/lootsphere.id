@@ -1,5 +1,5 @@
 import { useAuth } from "@/_core/hooks/useAuth";
-import DashboardLayout from "@/components/DashboardLayout";
+import SimpleAdminLayout from "@/components/SimpleAdminLayout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { trpc } from "@/lib/trpc";
 import { ShoppingCart, Package, DollarSign, TrendingUp } from "lucide-react";
@@ -15,7 +15,7 @@ export default function AdminDashboard() {
   }
 
   return (
-    <DashboardLayout>
+    <SimpleAdminLayout>
       <div className="space-y-6">
         <div>
           <h1 className="text-3xl font-bold text-foreground">Dashboard</h1>
@@ -66,6 +66,6 @@ export default function AdminDashboard() {
           </Card>
         </div>
       </div>
-    </DashboardLayout>
+    </SimpleAdminLayout>
   );
 }

@@ -1,5 +1,5 @@
 import { useAuth } from "@/_core/hooks/useAuth";
-import DashboardLayout from "@/components/DashboardLayout";
+import SimpleAdminLayout from "@/components/SimpleAdminLayout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -154,7 +154,7 @@ export default function AdminSettings() {
   }
 
   return (
-    <DashboardLayout>
+    <SimpleAdminLayout>
       <div className="space-y-6">
         <div>
           <h1 className="text-3xl font-bold">Settings</h1>
@@ -715,6 +715,6 @@ export default function AdminSettings() {
           </TabsContent>
         </Tabs>
       </div>
-    </DashboardLayout>
+    </SimpleAdminLayout>
   );
 }

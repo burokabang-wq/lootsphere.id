@@ -1,5 +1,5 @@
 import { useAuth } from "@/_core/hooks/useAuth";
-import DashboardLayout from "@/components/DashboardLayout";
+import SimpleAdminLayout from "@/components/SimpleAdminLayout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -92,27 +92,27 @@ export default function AdminBanners() {
 
   if (loading) {
     return (
-      <DashboardLayout>
+      <SimpleAdminLayout>
         <div className="flex items-center justify-center h-96">
           <Loader2 className="h-8 w-8 animate-spin" />
         </div>
-      </DashboardLayout>
+      </SimpleAdminLayout>
     );
   }
 
   if (!user || user.role !== "admin") {
     return (
-      <DashboardLayout>
+      <SimpleAdminLayout>
         <div className="text-center py-12">
           <h2 className="text-2xl font-bold">Access Denied</h2>
           <p className="text-muted-foreground mt-2">You need admin privileges to access this page.</p>
         </div>
-      </DashboardLayout>
+      </SimpleAdminLayout>
     );
   }
 
   return (
-    <DashboardLayout>
+    <SimpleAdminLayout>
       <div className="space-y-6">
         <div className="flex items-center justify-between">
           <div>
@@ -275,6 +275,6 @@ export default function AdminBanners() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </DashboardLayout>
+    </SimpleAdminLayout>
   );
 }

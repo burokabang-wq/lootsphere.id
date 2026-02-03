@@ -1,5 +1,5 @@
 import { useAuth } from "@/_core/hooks/useAuth";
-import DashboardLayout from "@/components/DashboardLayout";
+import SimpleAdminLayout from "@/components/SimpleAdminLayout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { trpc } from "@/lib/trpc";
@@ -116,7 +116,7 @@ export default function AdminProducts() {
   const selectedBrand = brandsQuery.data?.find(b => b.id === selectedBrandId);
 
   return (
-    <DashboardLayout>
+    <SimpleAdminLayout>
       <div className="space-y-6">
         <div className="flex items-center justify-between">
           <div>
@@ -337,6 +337,6 @@ export default function AdminProducts() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </DashboardLayout>
+    </SimpleAdminLayout>
   );
 }
