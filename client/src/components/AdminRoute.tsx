@@ -1,6 +1,5 @@
-import { ReactNode, useEffect } from "react";
+import { ReactNode, useEffect, useState } from "react";
 import { useLocation } from "wouter";
-import { useAuth } from "@/_core/hooks/useAuth";
 import { Loader2 } from "lucide-react";
 
 interface AdminRouteProps {
@@ -8,31 +7,39 @@ interface AdminRouteProps {
 }
 
 export default function AdminRoute({ children }: AdminRouteProps) {
-  const { user, loading } = useAuth();
   const [, setLocation] = useLocation();
+  const [isChecking, setIsChecking] = useState(true);
+  const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
-    if (!loading && !user) {
-      // Not logged in, redirect to admin login
-      setLocation("/admin/login");
-    } else if (!loading && user && user.role !== "admin") {
-      // Logged in but not admin, redirect to home with error
-      setLocation("/?error=unauthorized");
-    }
-  }, [user, loading, setLocation]);
+    // Check localStorage for admin session
+    const adminId = localStorage.getItem("adminId");
+    const adminUsername = localStorage.getItem("adminUsername");
 
-  if (loading) {
+    if (!adminId || !adminUsername) {
+      // Not logged in as admin, redirect to admin login
+      setLocation("/admin/login");
+      setIsChecking(false);
+      return;
+    }
+
+    // Admin session found
+    setIsAdmin(true);
+    setIsChecking(false);
+  }, [setLocation]);
+
+  if (isChecking) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="text-center">
           <Loader2 className="w-8 h-8 animate-spin text-primary mx-auto mb-4" />
-          <p className="text-muted-foreground">Verifying access...</p>
+          <p className="text-muted-foreground">Verifying admin access...</p>
         </div>
       </div>
     );
   }
 
-  if (!user || user.role !== "admin") {
+  if (!isAdmin) {
     return null;
   }
 
