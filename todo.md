@@ -727,3 +727,12 @@
 - [x] Implement actual image fetching from external API or brand logos
 - [x] Test bulk fetch feature in admin panel
 - [x] Deploy to Railway and verify with user
+
+## Phase 71 - Debug Bulk Product Image Fetch Button Not Working
+- [x] Check frontend button implementation in Products.tsx
+- [x] Verify tRPC mutation call is correct
+- [x] Check if upload router is properly exported in routers.ts
+- [x] Verify bulkFetchProductImages procedure exists in upload router
+- [x] Test the mutation locally
+- [x] Fix any issues found
+- [ ] Deploy and verify on production
