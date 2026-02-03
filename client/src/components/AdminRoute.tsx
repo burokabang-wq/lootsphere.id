@@ -14,14 +14,22 @@ export function AdminRoute({ children }: { children: React.ReactNode }) {
       return;
     }
 
-    // Verify session with backend
-    const verifySession = async () => {
+    // Verify session with backend (with retry mechanism)
+    const verifySession = async (retryCount = 0) => {
       try {
         const response = await fetch('/api/trpc/adminAuth.verifySession?input=' + encodeURIComponent(JSON.stringify({ sessionId })));
         const data = await response.json();
         
         if (!data.result?.data?.valid) {
-          // Session invalid or expired
+          // Retry up to 3 times with 1 second delay (for newly created sessions)
+          if (retryCount < 3) {
+            console.log(`Session validation failed, retrying (${retryCount + 1}/3)...`);
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            return verifySession(retryCount + 1);
+          }
+          
+          // Session invalid or expired after retries
+          console.error('Session validation failed after 3 retries');
           localStorage.removeItem("adminSessionId");
           alert("Session expired. Please login again.");
           window.location.href = "/admin/login";
@@ -50,6 +58,12 @@ export function AdminRoute({ children }: { children: React.ReactNode }) {
         return () => clearInterval(intervalId);
       } catch (error) {
         console.error('Failed to verify session:', error);
+        // Retry on network error
+        if (retryCount < 3) {
+          console.log(`Network error, retrying (${retryCount + 1}/3)...`);
+          await new Promise(resolve => setTimeout(resolve, 1000));
+          return verifySession(retryCount + 1);
+        }
         localStorage.removeItem("adminSessionId");
         window.location.href = "/admin/login";
       }

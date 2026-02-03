@@ -51,6 +51,8 @@ export default function AdminLogin() {
         localStorage.setItem("adminSessionId", result.sessionId!);
         localStorage.setItem("adminUsername", username);
         alert(`Welcome back, ${username}!`);
+        // Small delay to ensure session is fully saved in database
+        await new Promise(resolve => setTimeout(resolve, 500));
         window.location.href = "/admin";
       } else {
         setError("Invalid 2FA code");

@@ -122,7 +122,12 @@ export const adminAuthRouter = router({
       })
     )
     .mutation(async ({ input, ctx }) => {
-      const result = await verify2FA(input.tempSessionId, input.token);
+      // Get IP address and user agent
+      const ip = ctx.req.headers['x-forwarded-for'] || ctx.req.socket.remoteAddress || 'Unknown';
+      const ipStr = Array.isArray(ip) ? ip[0] : ip;
+      const userAgent = ctx.req.headers['user-agent'] || 'Unknown';
+      
+      const result = await verify2FA(input.tempSessionId, input.token, ipStr, userAgent);
       
       // Send Discord notification for successful admin login
       if (result.success) {

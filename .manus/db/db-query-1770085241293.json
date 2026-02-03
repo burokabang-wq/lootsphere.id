@@ -1,0 +1,32 @@
+{
+  "query": "SELECT * FROM adminSessions ORDER BY createdAt DESC LIMIT 5;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3YwhzD4WBVhoxxj.root --database TsfpQeBhvsiWm92FvRhwoU --execute SELECT * FROM adminSessions ORDER BY createdAt DESC LIMIT 5;",
+  "rows": [
+    {
+      "id": "2",
+      "sessionId": "67177a8b3698033867a82b11358d6b8a794330ad4f22a2aae4e4645656e20434",
+      "adminId": "1",
+      "username": "yamta12vip",
+      "ipAddress": "Unknown",
+      "userAgent": "Unknown",
+      "createdAt": "2026-02-03 02:17:42",
+      "lastActivityAt": "2026-02-03 02:17:42",
+      "expiresAt": "2026-02-04 02:17:42"
+    },
+    {
+      "id": "1",
+      "sessionId": "0f223f6f0d41412f02e9848b7420caedc4b1ba283e51ffe25badc76c1e4b8542",
+      "adminId": "1",
+      "username": "yamta12vip",
+      "ipAddress": "Unknown",
+      "userAgent": "Unknown",
+      "createdAt": "2026-02-03 02:17:09",
+      "lastActivityAt": "2026-02-03 02:17:09",
+      "expiresAt": "2026-02-04 02:17:09"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tsessionId\tadminId\tusername\tipAddress\tuserAgent\tcreatedAt\tlastActivityAt\texpiresAt\n2\t67177a8b3698033867a82b11358d6b8a794330ad4f22a2aae4e4645656e20434\t1\tyamta12vip\tUnknown\tUnknown\t2026-02-03 02:17:42\t2026-02-03 02:17:42\t2026-02-04 02:17:42\n1\t0f223f6f0d41412f02e9848b7420caedc4b1ba283e51ffe25badc76c1e4b8542\t1\tyamta12vip\tUnknown\tUnknown\t2026-02-03 02:17:09\t2026-02-03 02:17:09\t2026-02-04 02:17:09\n",
+  "stderr": "",
+  "execution_time_ms": 387
+}

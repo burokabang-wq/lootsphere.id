@@ -113,7 +113,7 @@ export async function authenticateAdmin(username: string, password: string, ipAd
   };
 }
 
-export async function verify2FA(tempSessionId: string, token: string) {
+export async function verify2FA(tempSessionId: string, token: string, ipAddress?: string, userAgent?: string) {
   // Check temp session
   const session = tempSessions.get(tempSessionId);
   if (!session || session.expiresAt < Date.now()) {
@@ -166,8 +166,8 @@ export async function verify2FA(tempSessionId: string, token: string) {
       sessionId,
       adminId: admin.id,
       username: admin.username,
-      ipAddress: 'Unknown', // Will be updated from router
-      userAgent: 'Unknown', // Will be updated from router
+      ipAddress: ipAddress || 'Unknown',
+      userAgent: userAgent || 'Unknown',
       createdAt: now,
       lastActivityAt: now,
       expiresAt,
