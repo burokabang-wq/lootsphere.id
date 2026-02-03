@@ -1052,3 +1052,9 @@
 - [ ] Fix Products Catalog not appearing on homepage
 - [ ] Fix tRPC mutation binding issue (affects Hot Promo delete, Activate All Brands)
 - [ ] Deploy fixes and verify all features work correctly on lootsphere.my.id
+
+## Phase 100 - Fix Nested Anchor Tag Error
+- [x] Identify nested <a> tag in Navigation.tsx dropdown menu causing React DOM validation warning
+- [x] Fix nested anchor structure by replacing Link wrappers with onClick handlers using useLocation
+- [x] Test to verify error is resolved (no console errors, navigation works correctly)
+- [ ] Deploy fix to production

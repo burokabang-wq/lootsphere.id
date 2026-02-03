@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -15,6 +15,7 @@ import { SearchWithSuggestions } from "@/components/SearchWithSuggestions";
 export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [, setLocation] = useLocation();
   const { data: settings } = trpc.settings.getAll.useQuery();
   const logoUrl = settings?.find(s => s.key === 'logo_url')?.value || '';
 
@@ -55,20 +56,23 @@ export default function Navigation() {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-48">
-                <DropdownMenuItem asChild>
-                  <Link href="/calculator/winrate" className="w-full">
-                    Win Rate
-                  </Link>
+                <DropdownMenuItem 
+                  className="w-full cursor-pointer"
+                  onClick={() => setLocation('/calculator/winrate')}
+                >
+                  Win Rate
                 </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link href="/calculator/magic-wheel" className="w-full">
-                    Magic Wheel
-                  </Link>
+                <DropdownMenuItem 
+                  className="w-full cursor-pointer"
+                  onClick={() => setLocation('/calculator/magic-wheel')}
+                >
+                  Magic Wheel
                 </DropdownMenuItem>
-                <DropdownMenuItem asChild>
-                  <Link href="/calculator/zodiac" className="w-full">
-                    Zodiac Skins
-                  </Link>
+                <DropdownMenuItem 
+                  className="w-full cursor-pointer"
+                  onClick={() => setLocation('/calculator/zodiac')}
+                >
+                  Zodiac Skins
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
