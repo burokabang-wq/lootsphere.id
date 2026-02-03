@@ -40,35 +40,35 @@ export default function PopupBanner() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="sm:max-w-[500px]">
+      <DialogContent className="max-w-[90vw] sm:max-w-[500px] max-h-[90vh] overflow-y-auto p-4 sm:p-6">
         <Button
           variant="ghost"
           size="icon"
-          className="absolute right-4 top-4"
+          className="absolute right-2 top-2 sm:right-4 sm:top-4 z-50"
           onClick={handleClose}
         >
           <X className="h-4 w-4" />
         </Button>
         
         {imageUrl && (
-          <div className="w-full mb-4">
+          <div className="w-full mb-3 sm:mb-4">
             <img
               src={imageUrl}
               alt={title}
-              className="w-full h-auto rounded-lg object-cover max-h-[300px]"
+              className="w-full h-auto rounded-lg object-contain max-h-[200px] sm:max-h-[300px]"
             />
           </div>
         )}
         
         <DialogHeader>
-          <DialogTitle className="text-2xl">{title}</DialogTitle>
-          <DialogDescription className="text-base mt-2">
+          <DialogTitle className="text-lg sm:text-2xl pr-8">{title}</DialogTitle>
+          <DialogDescription className="text-sm sm:text-base mt-2">
             {description}
           </DialogDescription>
         </DialogHeader>
         
-        <div className="flex justify-end mt-4">
-          <Button onClick={handleClose}>
+        <div className="flex justify-end mt-3 sm:mt-4">
+          <Button onClick={handleClose} className="text-sm sm:text-base">
             Tutup
           </Button>
         </div>
