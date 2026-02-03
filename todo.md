@@ -1312,3 +1312,10 @@
 - [x] Upload logo to CDN using manus-upload-file
 - [x] Add logo image next to "Kalkulator MLBB" text in Navigation component
 - [x] Test on desktop and mobile
+
+## Phase 139 - Breadcrumb Navigation on Calculator Pages
+- [x] Create reusable Breadcrumb component with clickable links
+- [x] Add breadcrumb to Win Rate Calculator page (Home > Kalkulator MLBB > Win Rate)
+- [x] Add breadcrumb to Magic Wheel Calculator page (Home > Kalkulator MLBB > Magic Wheel)
+- [x] Add breadcrumb to Zodiac Skin Calculator page (Home > Kalkulator MLBB > Zodiac Skin)
+- [x] Test breadcrumb navigation on all calculator pages

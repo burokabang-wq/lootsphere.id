@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import { Breadcrumb } from "@/components/Breadcrumb";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -34,6 +35,12 @@ export default function WinRateCalculator() {
       <Navigation />
       <main className="flex-1 py-12">
         <div className="container max-w-2xl">
+          <Breadcrumb
+            items={[
+              { label: "Kalkulator MLBB", href: "/#calculator" },
+              { label: "Win Rate" },
+            ]}
+          />
           <div className="text-center mb-8">
             <Calculator className="h-16 w-16 mx-auto text-primary mb-4" />
             <h1 className="text-4xl font-bold text-foreground mb-2">Kalkulator Win Rate</h1>

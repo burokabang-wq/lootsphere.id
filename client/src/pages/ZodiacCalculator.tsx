@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import { Breadcrumb } from "@/components/Breadcrumb";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
@@ -20,6 +21,12 @@ export default function ZodiacCalculator() {
       <Navigation />
       <main className="flex-1 py-12">
         <div className="container max-w-2xl">
+          <Breadcrumb
+            items={[
+              { label: "Kalkulator MLBB", href: "/#calculator" },
+              { label: "Zodiac Skin" },
+            ]}
+          />
           <div className="text-center mb-8">
             <Star className="h-16 w-16 mx-auto text-primary mb-4" />
             <h1 className="text-4xl font-bold text-foreground mb-2">Zodiac Skins Calculator</h1>
