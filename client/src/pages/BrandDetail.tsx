@@ -158,64 +158,136 @@ export default function BrandDetail() {
                   <Loader2 className="h-8 w-8 animate-spin text-primary" />
                 </div>
               ) : products && products.length > 0 ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {products.sort((a, b) => Number(a.sellingPrice) - Number(b.sellingPrice)).map((product) => {
+                (() => {
+                  // Group products by category automatically
+                  const groupedProducts: Record<string, typeof products> = {};
+                  
+                  products.forEach((product) => {
+                    // Extract category from product name
+                    let category = 'Diamond'; // default
+                    const name = product.name.toLowerCase();
+                    
+                    if (name.includes('weekly') && name.includes('pass')) {
+                      category = 'Weekly Diamond Pass';
+                    } else if (name.includes('monthly') && name.includes('pass')) {
+                      category = 'Monthly Diamond Pass';
+                    } else if (name.includes('twilight') && name.includes('pass')) {
+                      category = 'Twilight Pass';
+                    } else if (name.includes('starlight') && name.includes('pass')) {
+                      category = 'Starlight Pass';
+                    } else if (name.includes('pass')) {
+                      category = 'Pass';
+                    } else if (name.includes('membership')) {
+                      category = 'Membership';
+                    } else if (name.includes('voucher')) {
+                      category = 'Voucher';
+                    } else if (name.includes('bundle')) {
+                      category = 'Bundle';
+                    } else if (name.match(/\d+\s*(diamond|dm|💎)/i)) {
+                      category = 'Diamond';
+                    } else if (name.match(/\d+\s*(uc|unknown cash)/i)) {
+                      category = 'UC';
+                    } else if (name.match(/\d+\s*(cp|cod points)/i)) {
+                      category = 'CP';
+                    } else if (name.match(/\d+\s*(crystal|genesis)/i)) {
+                      category = 'Crystal';
+                    } else if (name.match(/\d+\s*(gold|coin)/i)) {
+                      category = 'Gold/Coin';
+                    }
+                    
+                    if (!groupedProducts[category]) {
+                      groupedProducts[category] = [];
+                    }
+                    groupedProducts[category].push(product);
+                  });
+                  
+                  // Sort each group by price (cheapest to most expensive)
+                  Object.keys(groupedProducts).forEach((category) => {
+                    groupedProducts[category].sort((a, b) => Number(a.sellingPrice) - Number(b.sellingPrice));
+                  });
+                  
+                  // Define category order (Diamond first, then alphabetically)
+                  const categoryOrder = ['Diamond', 'UC', 'CP', 'Crystal', 'Gold/Coin', 'Weekly Diamond Pass', 'Monthly Diamond Pass', 'Starlight Pass', 'Twilight Pass', 'Pass', 'Membership', 'Voucher', 'Bundle'];
+                  const sortedCategories = Object.keys(groupedProducts).sort((a, b) => {
+                    const indexA = categoryOrder.indexOf(a);
+                    const indexB = categoryOrder.indexOf(b);
+                    if (indexA === -1 && indexB === -1) return a.localeCompare(b);
+                    if (indexA === -1) return 1;
+                    if (indexB === -1) return -1;
+                    return indexA - indexB;
+                  });
+                  
+                  return (
+                    <div className="space-y-8">
+                      {sortedCategories.map((category) => (
+                        <div key={category}>
+                          <h3 className="text-xl font-bold text-foreground mb-4 flex items-center gap-2">
+                            <span className="text-primary">●</span>
+                            {category}
+                          </h3>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            {groupedProducts[category].map((product) => {
                     const promo = hotPromos?.find((p: any) => p.productId === product.id);
                     const isPromo = !!promo;
                     const displayPrice = isPromo ? Number(promo.discountedPrice) : Number(product.sellingPrice);
                     const originalPrice = Number(product.sellingPrice);
                     const savings = originalPrice - displayPrice;
 
-                    return (
-                      <Link key={product.id} href={`/product/${product.slug}`}>
-                        <a>
-                          <Card className={`product-card-hover h-full ${
-                            isPromo ? 'bg-orange-500/5 border-orange-500' : 'bg-card border-border'
-                          }`}>
-                            <CardContent className="p-6 relative">
-                              {isPromo && (
-                                <div className="absolute top-2 right-2 bg-red-500 text-white px-2 py-1 rounded-full text-xs font-bold">
-                                  -{promo.discountPercent}%
-                                </div>
-                              )}
-                              
-                              <h3 className="font-bold text-lg text-foreground mb-4">
-                                {product.name}
-                              </h3>
-                              
-                              <div className="flex items-center justify-between">
-                                <div>
-                                  {isPromo && (
-                                    <div className="text-sm text-muted-foreground line-through mb-1">
-                                      Rp {originalPrice.toLocaleString('id-ID')}
-                                    </div>
-                                  )}
-                                  <div className={`text-2xl font-bold ${
-                                    isPromo ? 'text-orange-500' : 'text-primary'
-                                  }`}>
-                                    Rp {displayPrice.toLocaleString('id-ID')}
-                                  </div>
-                                  {isPromo && (
-                                    <div className="text-xs text-green-600 font-medium mt-1">
-                                      Hemat Rp {savings.toLocaleString('id-ID')}
-                                    </div>
-                                  )}
-                                  <div className="text-xs text-muted-foreground mt-1">
-                                    Stok: {(product.stock ?? 0) > 1000 ? 'Tersedia' : product.stock}
-                                  </div>
-                                </div>
-                                <Button size="sm" className="bg-accent hover:bg-accent/90 text-accent-foreground">
-                                  <ShoppingCart className="h-4 w-4 mr-2" />
-                                  Beli
-                                </Button>
-                              </div>
-                            </CardContent>
-                          </Card>
-                        </a>
-                      </Link>
-                    );
-                  })}
-                </div>
+                              return (
+                                <Link key={product.id} href={`/product/${product.slug}`}>
+                                  <a>
+                                    <Card className={`product-card-hover h-full ${
+                                      isPromo ? 'bg-orange-500/5 border-orange-500' : 'bg-card border-border'
+                                    }`}>
+                                      <CardContent className="p-6 relative">
+                                        {isPromo && (
+                                          <div className="absolute top-2 right-2 bg-red-500 text-white px-2 py-1 rounded-full text-xs font-bold">
+                                            -{promo.discountPercent}%
+                                          </div>
+                                        )}
+                                        
+                                        <h3 className="font-bold text-lg text-foreground mb-4">
+                                          {product.name}
+                                        </h3>
+                                        
+                                        <div className="flex items-center justify-between">
+                                          <div>
+                                            {isPromo && (
+                                              <div className="text-sm text-muted-foreground line-through mb-1">
+                                                Rp {originalPrice.toLocaleString('id-ID')}
+                                              </div>
+                                            )}
+                                            <div className={`text-2xl font-bold ${
+                                              isPromo ? 'text-orange-500' : 'text-primary'
+                                            }`}>
+                                              Rp {displayPrice.toLocaleString('id-ID')}
+                                            </div>
+                                            {isPromo && (
+                                              <div className="text-xs text-green-600 font-medium mt-1">
+                                                Hemat Rp {savings.toLocaleString('id-ID')}
+                                              </div>
+                                            )}
+                                            <div className="text-xs text-muted-foreground mt-1">
+                                              Stok: {(product.stock ?? 0) > 1000 ? 'Tersedia' : product.stock}
+                                            </div>
+                                          </div>
+                                          <Button size="sm" className="bg-accent hover:bg-accent/90 text-accent-foreground">
+                                            <ShoppingCart className="h-4 w-4 mr-2" />
+                                            Beli
+                                          </Button>
+                                        </div>
+                                      </CardContent>
+                                    </Card>
+                                  </a>
+                                </Link>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  );
+                })()
               ) : (
                 <div className="text-center py-12">
                   <p className="text-muted-foreground">Belum ada produk tersedia untuk brand ini</p>

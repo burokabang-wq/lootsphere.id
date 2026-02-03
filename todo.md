@@ -1171,3 +1171,11 @@
 - [ ] Test payment creation on production
 - [ ] Verify callback handling works correctly
 - [ ] Deploy fix to production
+
+## Phase 117 - Automatic Denomination Grouping by Category
+- [x] Analyze product data structure and naming patterns
+- [x] Implement automatic category detection logic
+- [x] Group products by category (Diamond, Weekly Pass, Monthly Pass, etc.)
+- [x] Sort each category by price (cheapest to most expensive)
+- [x] Update BrandDetail page UI with grouped display
+- [x] Test on Mobile Legends brand page
