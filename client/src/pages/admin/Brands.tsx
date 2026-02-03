@@ -31,6 +31,7 @@ export default function AdminBrands() {
   const updateBrandMutation = trpc.brands.update.useMutation();
   const deleteBrandMutation = trpc.brands.delete.useMutation();
   const fetchLogoMutation = trpc.brands.fetchLogo.useMutation();
+  const bulkActivateMutation = trpc.brands.bulkActivate.useMutation();
 
   const handleEditBrand = (brand: any) => {
     setEditingBrand(brand);
@@ -143,7 +144,7 @@ export default function AdminBrands() {
           <p className="text-muted-foreground">Manage brand logos and information</p>
         </div>
 
-        {/* Search Bar */}
+        {/* Search Bar and Actions */}
         <div className="flex items-center gap-4">
           <Input
             placeholder="Search brands by name..."
@@ -159,6 +160,23 @@ export default function AdminBrands() {
               Clear
             </Button>
           )}
+          <Button
+            onClick={() => {
+              bulkActivateMutation.mutate(undefined, {
+                onSuccess: (data) => {
+                  toast.success(`Successfully activated ${data.count} brands`);
+                  brandsQuery.refetch();
+                },
+                onError: (error) => {
+                  toast.error(`Failed to activate brands: ${error.message}`);
+                }
+              });
+            }}
+            disabled={bulkActivateMutation.isPending}
+            variant="default"
+          >
+            {bulkActivateMutation.isPending ? "Activating..." : "Activate All Brands"}
+          </Button>
         </div>
 
         {filteredBrands.length === 0 ? (

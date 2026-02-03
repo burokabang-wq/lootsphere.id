@@ -165,6 +165,12 @@ export const appRouter = router({
         return result;
       }),
     
+    bulkActivate: adminProcedure
+      .mutation(async () => {
+        const result = await db.bulkActivateAllBrands();
+        return { success: true, count: result };
+      }),
+    
     toggleFeatured: adminProcedure
       .input(z.object({
         id: z.number(),

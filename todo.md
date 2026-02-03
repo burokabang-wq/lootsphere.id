@@ -1039,3 +1039,9 @@
 - [ ] Fix any other broken features to match development environment
 - [ ] Deploy all fixes to production via GitHub sync
 - [ ] Comprehensive final testing on production
+
+## Phase 93 - Fix Brands isActive Status
+- [x] Add tRPC admin procedure to bulk activate all brands
+- [x] Add "Activate All Brands" button to Brands admin page
+- [ ] Test bulk activate on production
+- [ ] Verify Products Catalog appears on homepage after activation

@@ -186,6 +186,13 @@ export async function deleteBrand(id: number): Promise<void> {
   await db.delete(brands).where(eq(brands.id, id));
 }
 
+export async function bulkActivateAllBrands(): Promise<number> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.update(brands).set({ isActive: true });
+  return result[0]?.affectedRows || 0;
+}
+
 // ============= PRODUCT FUNCTIONS =============
 export async function getAllProducts(filters?: { brandId?: number; search?: string }): Promise<Product[]> {
   const db = await getDb();
