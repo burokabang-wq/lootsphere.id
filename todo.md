@@ -485,3 +485,16 @@
 - [x] Clear old login attempts records (older than 24 hours)
 - [ ] Test rate limiting with multiple failed logins
 - [x] Show user-friendly error message when rate limited
+
+
+## Phase 66 - Admin Session Timeout & Auto-Logout
+- [x] Create adminSessions table in database schema
+- [x] Implement session creation with expiration timestamp
+- [x] Track last activity timestamp on each request
+- [x] Implement session validation and expiration check
+- [x] Add automatic session cleanup (expired sessions)
+- [x] Add frontend session validation on page load
+- [x] Implement auto-logout when session expired
+- [x] Add configurable timeout duration in admin settings (default 24 hours)
+- [ ] Show session expiry warning before auto-logout
+- [ ] Test session timeout with different durations

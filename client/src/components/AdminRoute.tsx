@@ -14,8 +14,48 @@ export function AdminRoute({ children }: { children: React.ReactNode }) {
       return;
     }
 
-    // Session exists, allow access
-    setIsChecking(false);
+    // Verify session with backend
+    const verifySession = async () => {
+      try {
+        const response = await fetch('/api/trpc/adminAuth.verifySession?input=' + encodeURIComponent(JSON.stringify({ sessionId })));
+        const data = await response.json();
+        
+        if (!data.result?.data?.valid) {
+          // Session invalid or expired
+          localStorage.removeItem("adminSessionId");
+          alert("Session expired. Please login again.");
+          window.location.href = "/admin/login";
+          return;
+        }
+        
+        // Session valid, allow access
+        setIsChecking(false);
+        
+        // Set up periodic session check (every 5 minutes)
+        const intervalId = setInterval(async () => {
+          try {
+            const checkResponse = await fetch('/api/trpc/adminAuth.verifySession?input=' + encodeURIComponent(JSON.stringify({ sessionId })));
+            const checkData = await checkResponse.json();
+            
+            if (!checkData.result?.data?.valid) {
+              localStorage.removeItem("adminSessionId");
+              alert("Session expired. Please login again.");
+              window.location.href = "/admin/login";
+            }
+          } catch (error) {
+            console.error('Failed to verify session:', error);
+          }
+        }, 5 * 60 * 1000); // Every 5 minutes
+        
+        return () => clearInterval(intervalId);
+      } catch (error) {
+        console.error('Failed to verify session:', error);
+        localStorage.removeItem("adminSessionId");
+        window.location.href = "/admin/login";
+      }
+    };
+    
+    verifySession();
   }, []);
 
   if (isChecking) {

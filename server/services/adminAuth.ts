@@ -1,9 +1,10 @@
 import bcrypt from 'bcrypt';
 import speakeasy from 'speakeasy';
 import { getDb } from '../db';
-import { adminUsers, adminLoginAttempts } from '../../drizzle/schema';
-import { eq, and, gte, sql } from 'drizzle-orm';
+import { adminUsers, adminLoginAttempts, adminSessions } from '../../drizzle/schema';
+import { eq, and, gte, sql, lt } from 'drizzle-orm';
 import { randomBytes } from 'crypto';
+import * as dbModule from '../db';
 
 // Temporary sessions for 2FA verification (in-memory for simplicity)
 const tempSessions = new Map<string, { username: string; expiresAt: number }>();
@@ -11,6 +12,9 @@ const tempSessions = new Map<string, { username: string; expiresAt: number }>();
 // Rate limiting configuration
 const MAX_ATTEMPTS = 5;
 const LOCKOUT_DURATION_MS = 15 * 60 * 1000; // 15 minutes
+
+// Session configuration
+const DEFAULT_SESSION_TIMEOUT_HOURS = 24;
 
 export async function checkRateLimit(username: string, ipAddress: string): Promise<{ allowed: boolean; remainingAttempts?: number; lockoutUntil?: Date }> {
   const db = await getDb();
@@ -146,35 +150,97 @@ export async function verify2FA(tempSessionId: string, token: string) {
   // Clean up temp session
   tempSessions.delete(tempSessionId);
 
-  // Update last login
-  const dbForUpdate = await getDb();
-  if (dbForUpdate) {
-    await dbForUpdate
+  // Get session timeout from settings (default 24 hours)
+  const timeoutSetting = await dbModule.getSetting('admin_session_timeout_hours');
+  const timeoutHours = timeoutSetting?.value ? parseInt(timeoutSetting.value) : DEFAULT_SESSION_TIMEOUT_HOURS;
+  
+  // Create permanent session in database
+  const sessionId = randomBytes(32).toString('hex');
+  const now = new Date();
+  const expiresAt = new Date(now.getTime() + timeoutHours * 60 * 60 * 1000);
+  
+  // Get IP and user agent from context (will be passed from router)
+  const dbForSession = await getDb();
+  if (dbForSession) {
+    await dbForSession.insert(adminSessions).values({
+      sessionId,
+      adminId: admin.id,
+      username: admin.username,
+      ipAddress: 'Unknown', // Will be updated from router
+      userAgent: 'Unknown', // Will be updated from router
+      createdAt: now,
+      lastActivityAt: now,
+      expiresAt,
+    });
+    
+    // Update last login
+    await dbForSession
       .update(adminUsers)
-      .set({ lastLoginAt: new Date() })
+      .set({ lastLoginAt: now })
       .where(eq(adminUsers.username, session.username));
   }
-
-  // Generate permanent session
-  const sessionId = randomBytes(32).toString('hex');
   
   return {
     success: true,
     sessionId,
     username: session.username,
+    expiresAt,
   };
 }
 
 export async function verifyAdminSession(sessionId: string) {
-  // In a real app, you'd store sessions in database or Redis
-  // For now, we'll just verify the format
   if (!sessionId || sessionId.length !== 64) {
     return null;
   }
 
-  // In production, retrieve from session store
-  // For now, we'll accept any valid-looking session
-  return { sessionId };
+  const db = await getDb();
+  if (!db) return null;
+
+  // Get session from database
+  const [session] = await db
+    .select()
+    .from(adminSessions)
+    .where(eq(adminSessions.sessionId, sessionId))
+    .limit(1);
+
+  if (!session) {
+    return null;
+  }
+
+  // Check if session expired
+  if (new Date() > session.expiresAt) {
+    // Delete expired session
+    await db.delete(adminSessions).where(eq(adminSessions.sessionId, sessionId));
+    return null;
+  }
+
+  // Update last activity
+  await db
+    .update(adminSessions)
+    .set({ lastActivityAt: new Date() })
+    .where(eq(adminSessions.sessionId, sessionId));
+
+  return {
+    sessionId: session.sessionId,
+    username: session.username,
+    adminId: session.adminId,
+    expiresAt: session.expiresAt,
+  };
+}
+
+export async function deleteAdminSession(sessionId: string) {
+  const db = await getDb();
+  if (!db) return;
+
+  await db.delete(adminSessions).where(eq(adminSessions.sessionId, sessionId));
+}
+
+export async function cleanupExpiredSessions() {
+  const db = await getDb();
+  if (!db) return;
+
+  const now = new Date();
+  await db.delete(adminSessions).where(lt(adminSessions.expiresAt, now));
 }
 
 // Cleanup expired temp sessions periodically
@@ -195,5 +261,15 @@ setInterval(async () => {
     console.log('[AdminAuth] Cleaned up old login attempts');
   } catch (error) {
     console.error('[AdminAuth] Failed to cleanup old attempts:', error);
+  }
+}, 60 * 60 * 1000); // Every hour
+
+// Cleanup expired sessions every hour
+setInterval(async () => {
+  try {
+    await cleanupExpiredSessions();
+    console.log('[AdminAuth] Cleaned up expired sessions');
+  } catch (error) {
+    console.error('[AdminAuth] Failed to cleanup expired sessions:', error);
   }
 }, 60 * 60 * 1000); // Every hour

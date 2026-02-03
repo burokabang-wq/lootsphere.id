@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { publicProcedure, router } from '../_core/trpc';
-import { authenticateAdmin, verify2FA, checkRateLimit } from '../services/adminAuth';
+import { authenticateAdmin, verify2FA, checkRateLimit, verifyAdminSession, deleteAdminSession } from '../services/adminAuth';
 import { sendDiscordNotification } from '../integrations/discord';
 import * as db from '../db';
 
@@ -224,5 +224,34 @@ export const adminAuthRouter = router({
       }
       
       return result;
+    }),
+
+  verifySession: publicProcedure
+    .input(
+      z.object({
+        sessionId: z.string(),
+      })
+    )
+    .query(async ({ input }) => {
+      const session = await verifyAdminSession(input.sessionId);
+      if (!session) {
+        return { valid: false };
+      }
+      return {
+        valid: true,
+        username: session.username,
+        expiresAt: session.expiresAt,
+      };
+    }),
+
+  logout: publicProcedure
+    .input(
+      z.object({
+        sessionId: z.string(),
+      })
+    )
+    .mutation(async ({ input }) => {
+      await deleteAdminSession(input.sessionId);
+      return { success: true };
     }),
 });

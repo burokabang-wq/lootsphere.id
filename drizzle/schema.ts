@@ -241,4 +241,22 @@ export const adminLoginAttempts = mysqlTable("adminLoginAttempts", {
 export type AdminLoginAttempt = typeof adminLoginAttempts.$inferSelect;
 export type InsertAdminLoginAttempt = typeof adminLoginAttempts.$inferInsert;
 
+/**
+ * Admin sessions for session management and timeout
+ */
+export const adminSessions = mysqlTable("adminSessions", {
+  id: int("id").autoincrement().primaryKey(),
+  sessionId: varchar("sessionId", { length: 64 }).notNull().unique(),
+  adminId: int("adminId").notNull(),
+  username: varchar("username", { length: 100 }).notNull(),
+  ipAddress: varchar("ipAddress", { length: 45 }).notNull(),
+  userAgent: text("userAgent"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  lastActivityAt: timestamp("lastActivityAt").defaultNow().notNull(),
+  expiresAt: timestamp("expiresAt").notNull(),
+});
+
+export type AdminSession = typeof adminSessions.$inferSelect;
+export type InsertAdminSession = typeof adminSessions.$inferInsert;
+
 

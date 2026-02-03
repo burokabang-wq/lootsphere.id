@@ -1,0 +1,9 @@
+{
+  "query": "INSERT INTO settings (`key`, `value`, `description`, `category`) VALUES ('admin_session_timeout_hours', '24', 'Admin session timeout duration in hours', 'security');",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3YwhzD4WBVhoxxj.root --database TsfpQeBhvsiWm92FvRhwoU --execute INSERT INTO settings (`key`, `value`, `description`, `category`) VALUES ('admin_session_timeout_hours', '24', 'Admin session timeout duration in hours', 'security');",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 364
+}

@@ -1,0 +1,9 @@
+{
+  "query": "CREATE TABLE `adminSessions` (\n\t`id` int AUTO_INCREMENT NOT NULL,\n\t`sessionId` varchar(64) NOT NULL,\n\t`adminId` int NOT NULL,\n\t`username` varchar(100) NOT NULL,\n\t`ipAddress` varchar(45) NOT NULL,\n\t`userAgent` text,\n\t`createdAt` timestamp NOT NULL DEFAULT (now()),\n\t`lastActivityAt` timestamp NOT NULL DEFAULT (now()),\n\t`expiresAt` timestamp NOT NULL,\n\tCONSTRAINT `adminSessions_id` PRIMARY KEY(`id`),\n\tCONSTRAINT `adminSessions_sessionId_unique` UNIQUE(`sessionId`)\n);",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3YwhzD4WBVhoxxj.root --database TsfpQeBhvsiWm92FvRhwoU --execute CREATE TABLE `adminSessions` (\n\t`id` int AUTO_INCREMENT NOT NULL,\n\t`sessionId` varchar(64) NOT NULL,\n\t`adminId` int NOT NULL,\n\t`username` varchar(100) NOT NULL,\n\t`ipAddress` varchar(45) NOT NULL,\n\t`userAgent` text,\n\t`createdAt` timestamp NOT NULL DEFAULT (now()),\n\t`lastActivityAt` timestamp NOT NULL DEFAULT (now()),\n\t`expiresAt` timestamp NOT NULL,\n\tCONSTRAINT `adminSessions_id` PRIMARY KEY(`id`),\n\tCONSTRAINT `adminSessions_sessionId_unique` UNIQUE(`sessionId`)\n);",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 558
+}
