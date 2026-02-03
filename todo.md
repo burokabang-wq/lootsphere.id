@@ -498,3 +498,12 @@
 - [x] Add configurable timeout duration in admin settings (default 24 hours)
 - [ ] Show session expiry warning before auto-logout
 - [ ] Test session timeout with different durations
+
+
+## Phase 67 - Fix Live Chat Widget Text Overflow
+- [x] Fix long bot messages overflowing chat container
+- [x] Add proper word-wrap and text truncation (break-words + overflow-wrap-anywhere)
+- [x] Set max-height for messages container with scroll (ScrollArea component)
+- [x] Ensure input field always visible at bottom (flex layout)
+- [x] Auto-scroll to latest message (useEffect with scrollRef)
+- [ ] Test with very long messages

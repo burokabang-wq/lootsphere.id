@@ -186,7 +186,7 @@ export function ChatWidget() {
                           <p className="text-xs opacity-75 mb-1">
                             {msg.senderName || "Unknown"}
                           </p>
-                          <p className="text-sm whitespace-pre-wrap">{msg.message}</p>
+                          <p className="text-sm whitespace-pre-wrap break-words overflow-wrap-anywhere">{msg.message}</p>
                           <p className="text-xs opacity-50 mt-1">
                             {new Date(msg.createdAt).toLocaleTimeString("id-ID", {
                               hour: "2-digit",
