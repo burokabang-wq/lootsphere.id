@@ -1274,3 +1274,11 @@
 - [x] Directly open chat with previous conversation
 - [x] Auto-restore customer name and purpose from session
 - [x] Test returning user flow
+
+## Phase 133 - Add End Chat Button
+- [x] Add "End Chat" button in chat header
+- [x] Implement confirmation dialog before ending chat
+- [x] Clear localStorage on end chat
+- [x] Reset all chat states
+- [x] Close chat window after ending
+- [x] Test end chat flow

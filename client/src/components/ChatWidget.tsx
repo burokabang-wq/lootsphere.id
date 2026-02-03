@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { MessageCircle, X, Send, Loader2 } from "lucide-react";
+import { MessageCircle, X, Send, Loader2, LogOut } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -108,6 +108,23 @@ export function ChatWidget() {
     }
   };
 
+  const handleEndChat = () => {
+    if (confirm("Apakah Anda yakin ingin mengakhiri chat ini? Riwayat percakapan akan dihapus.")) {
+      // Clear localStorage
+      localStorage.removeItem("chat_session_id");
+      localStorage.removeItem("chat_customer_name");
+      localStorage.removeItem("chat_customer_purpose");
+      
+      // Reset states
+      setSessionId(null);
+      setCustomerName("");
+      setCustomerPurpose("");
+      setMessage("");
+      setIsStarted(false);
+      setIsOpen(false);
+    }
+  };
+
   return (
     <>
       {/* Pre-Chat Modal */}
@@ -147,12 +164,24 @@ export function ChatWidget() {
                 <p className="text-xs opacity-90">Customer Support</p>
               </div>
             </div>
-            <button
-              onClick={() => setIsOpen(false)}
-              className="hover:bg-white/20 rounded-full p-1 transition-colors"
-            >
-              <X className="w-5 h-5" />
-            </button>
+            <div className="flex items-center gap-2">
+              {isStarted && (
+                <button
+                  onClick={handleEndChat}
+                  className="hover:bg-white/20 rounded-full p-1 transition-colors"
+                  title="Akhiri Chat"
+                >
+                  <LogOut className="w-5 h-5" />
+                </button>
+              )}
+              <button
+                onClick={() => setIsOpen(false)}
+                className="hover:bg-white/20 rounded-full p-1 transition-colors"
+                title="Tutup"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
           </div>
 
           {/* Chat Content */}
