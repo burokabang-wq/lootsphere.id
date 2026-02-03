@@ -1215,3 +1215,7 @@
 ## Phase 122 - Fix Hot Promo Grid to 4 Products Per Row
 - [x] Update Hot Promo section grid to 4 products per row on all devices
 - [x] Test on mobile and desktop
+
+## Phase 123 - Fix Category Cards Grid to 4 Columns
+- [x] Update category cards section grid to 4 columns on all devices
+- [x] Test on mobile and desktop
