@@ -80,7 +80,7 @@ export function ChatWidget() {
   };
 
   const handleSendMessage = () => {
-    if (!message.trim() || !sessionId) return;
+    if (!message.trim() || !sessionId || !isStarted) return;
     
     sendMessage.mutate({
       sessionId,
@@ -228,12 +228,12 @@ export function ChatWidget() {
                     disabled={sendMessage.isPending}
                     className="bg-gray-800 border-gray-700 text-white"
                   />
-                  <Button
-                    onClick={handleSendMessage}
-                    disabled={sendMessage.isPending || !message.trim()}
-                    size="icon"
-                    className="bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700"
-                  >
+              <Button
+                onClick={handleSendMessage}
+                disabled={sendMessage.isPending || !sessionId || !isStarted || createSession.isPending}
+                size="icon"
+                className="bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700"
+              >
                     {sendMessage.isPending ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
                     ) : (

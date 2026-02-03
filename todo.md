@@ -1261,3 +1261,9 @@
 - [x] Reduce animation delays
 - [x] Preload settings data for faster WhatsApp number fetch
 - [x] Test popup speed on mobile and desktop
+
+## Phase 131 - Fix Chat Messages Not Showing After Sending
+- [x] Debug why chat messages don't appear after sending
+- [x] Fix session creation timing issue
+- [x] Ensure messages query works properly with new session
+- [x] Test sending messages and seeing them appear
