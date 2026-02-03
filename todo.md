@@ -1301,3 +1301,8 @@
 - [x] Detect if session exists when Live Chat button is clicked
 - [x] Skip name/purpose form and directly call onStartLiveChat with saved data
 - [x] Test flow: back button → Live Chat → should open chat directly
+
+## Phase 137 - Rename Kalkulator Menu to Kalkulator MLBB
+- [x] Find navigation component with Kalkulator menu
+- [x] Change label from "Kalkulator" to "Kalkulator MLBB"
+- [x] Test on homepage

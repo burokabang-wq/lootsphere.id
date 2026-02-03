@@ -54,7 +54,7 @@ export default function Navigation() {
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="sm" className="text-foreground">
                   <Calculator className="h-4 w-4 mr-2" />
-                  Kalkulator
+                  Kalkulator MLBB
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-48">
@@ -111,7 +111,7 @@ export default function Navigation() {
               </Link>
               
               <div className="text-sm font-semibold text-muted-foreground py-2">
-                Kalkulator
+                Kalkulator MLBB
               </div>
               <Link href="/calculator/winrate" className="block py-2 pl-4 text-foreground hover:text-primary transition-colors">
                 Win Rate
