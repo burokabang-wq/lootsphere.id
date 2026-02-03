@@ -1219,3 +1219,10 @@
 ## Phase 123 - Fix Category Cards Grid to 4 Columns
 - [x] Update category cards section grid to 4 columns on all devices
 - [x] Test on mobile and desktop
+
+## Phase 124 - Optimize Hot Promo Cards for Mobile
+- [x] Reduce padding and spacing in Hot Promo cards
+- [x] Decrease font sizes for mobile
+- [x] Reduce image height on mobile devices
+- [x] Create more compact layout for price and discount info
+- [x] Test on mobile devices

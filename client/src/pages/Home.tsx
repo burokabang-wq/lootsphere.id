@@ -128,13 +128,13 @@ export default function Home() {
                       <Link key={promo.id} href={`/brand/${product.brandSlug}`}>
                         <Card className="product-card-hover bg-card border-orange-500/50 overflow-hidden cursor-pointer relative">
                           {/* Discount Badge */}
-                          <div className="absolute top-2 right-2 z-10">
-                            <div className="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-bold shadow-lg">
+                          <div className="absolute top-1 right-1 z-10">
+                            <div className="bg-red-500 text-white px-2 py-0.5 rounded-full text-xs font-bold shadow-lg">
                               -{promo.discountPercent}%
                             </div>
                           </div>
 
-                          <div className="aspect-square bg-secondary flex items-center justify-center p-4">
+                          <div className="aspect-square bg-secondary flex items-center justify-center p-2">
                             {promo.brand?.logoUrl ? (
                               <img
                                 src={promo.brand.logoUrl}
@@ -146,23 +146,23 @@ export default function Home() {
                             )}
                           </div>
 
-                          <CardContent className="p-4">
-                            <h3 className="font-semibold text-sm text-foreground mb-2 line-clamp-2">
+                          <CardContent className="p-2">
+                            <h3 className="font-semibold text-xs text-foreground mb-1 line-clamp-2">
                               {product.name}
                             </h3>
                             
-                            <div className="space-y-1">
-                              <div className="flex items-center gap-2">
-                                <span className="text-xs text-muted-foreground line-through">
+                            <div className="space-y-0.5">
+                              <div className="flex items-center gap-1">
+                                <span className="text-[10px] text-muted-foreground line-through">
                                   Rp {originalPrice.toLocaleString('id-ID')}
                                 </span>
                               </div>
                               <div className="flex items-center justify-between">
-                                <span className="text-lg font-bold text-orange-500">
+                                <span className="text-sm font-bold text-orange-500">
                                   Rp {discountedPrice.toLocaleString('id-ID')}
                                 </span>
                               </div>
-                              <div className="text-xs text-green-500 font-medium">
+                              <div className="text-[10px] text-green-500 font-medium">
                                 Hemat Rp {savings.toLocaleString('id-ID')}
                               </div>
                             </div>
