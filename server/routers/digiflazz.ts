@@ -36,6 +36,16 @@ export const digiflazzRouter = router({
         // Fetch price list from Digiflazz
         console.log('[Digiflazz Sync] Fetching price list...');
         const products = await digiflazz.getPriceList();
+        
+        // Defensive check: ensure products is an array
+        if (!Array.isArray(products)) {
+          console.error('[Digiflazz Sync] getPriceList returned non-array:', products);
+          throw new TRPCError({ 
+            code: 'INTERNAL_SERVER_ERROR', 
+            message: 'Failed to fetch products from Digiflazz API' 
+          });
+        }
+        
         console.log(`[Digiflazz Sync] Fetched ${products.length} products`);
 
         let productsAdded = 0;
