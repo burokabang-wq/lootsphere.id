@@ -1236,3 +1236,7 @@
 - [x] Change Featured Brands grid to 4 products per row
 - [x] Reduce category cards (Games, Vouchers, PPOB) height on mobile
 - [x] Test on mobile and desktop
+
+## Phase 127 - Fix Hot Promo Title Alignment on Mobile
+- [x] Fix Hot Promo section title to display icon and text horizontally
+- [x] Test on mobile devices

@@ -101,11 +101,11 @@ export default function Home() {
         {hotPromos && hotPromos.length > 0 && (
           <section className="py-12 bg-gradient-to-br from-orange-500/10 to-red-500/10">
             <div className="container">
-              <div className="flex items-center gap-3 mb-8">
-                <Flame className="h-8 w-8 text-orange-500" />
-                <h2 className="text-3xl font-bold text-foreground">Hot Promo 🔥</h2>
-                <span className="text-sm text-muted-foreground ml-auto">
-                  {Math.min(hotPromos.length, 4)} dari {hotPromos.length} produk ditampilkan
+              <div className="flex flex-wrap items-center gap-2 md:gap-3 mb-8">
+                <Flame className="h-6 w-6 md:h-8 md:w-8 text-orange-500" />
+                <h2 className="text-xl md:text-3xl font-bold text-foreground">Hot Promo 🔥</h2>
+                <span className="text-xs md:text-sm text-muted-foreground ml-auto">
+                  {Math.min(hotPromos.length, 4)} dari {hotPromos.length} produk
                 </span>
               </div>
 
