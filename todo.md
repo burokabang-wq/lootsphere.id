@@ -1155,5 +1155,19 @@
 - [x] Update page title to 30-60 characters ("Lootsphere ID - Top Up Game & Voucher Digital Termurah" = 54 chars)
 - [x] Add meta description (50-160 characters, 155 chars)
 - [x] Add H1 heading to Home.tsx (sr-only for SEO without affecting design)
-- [ ] Test SEO improvements
-- [ ] Deploy SEO fixes
+- [x] Test SEO improvements (verified in checkpoint 76d871bd)
+- [x] Deploy SEO fixes (checkpoint 76d871bd)
+
+## Phase 112 - Fix TypeScript Errors Preventing Publishing
+- [ ] Fix settings.getByKey procedure export in routers.ts
+- [ ] Verify TypeScript compilation succeeds (0 errors)
+- [ ] Test Settings page and ThemeSettings page
+- [ ] Deploy fix to enable successful publishing
+
+## Phase 113 - Debug Payment Creation Error (Email Works but Payment Fails)
+- [ ] Check production server logs for payment creation errors
+- [ ] Identify root cause of "failed to create payment" error
+- [ ] Fix payment creation flow issue
+- [ ] Test payment creation on production
+- [ ] Verify callback handling works correctly
+- [ ] Deploy fix to production
