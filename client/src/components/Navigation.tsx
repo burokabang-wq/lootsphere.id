@@ -38,8 +38,8 @@ export default function Navigation() {
             </span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-4 flex-1 max-w-2xl mx-8">
+          {/* Search Bar - Visible on all devices */}
+          <div className="flex items-center space-x-4 flex-1 max-w-md md:max-w-2xl mx-4 md:mx-8">
             <SearchWithSuggestions />
           </div>
 

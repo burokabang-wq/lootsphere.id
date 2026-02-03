@@ -71,26 +71,26 @@ export default function Home() {
           <div className="container">
             <div className="grid grid-cols-3 gap-6">
               <Card className="gaming-border bg-card hover:gaming-glow transition-all cursor-pointer">
-                <CardContent className="p-6 text-center">
-                  <Gamepad2 className="h-12 w-12 mx-auto mb-4 text-primary" />
-                  <h3 className="text-xl font-bold text-foreground mb-2">Games</h3>
-                  <p className="text-muted-foreground">100+ Game Populer</p>
+                <CardContent className="p-4 text-center">
+                  <Gamepad2 className="h-8 w-8 mx-auto mb-2 text-primary" />
+                  <h3 className="text-base font-bold text-foreground mb-1">Games</h3>
+                  <p className="text-xs text-muted-foreground">100+ Game Populer</p>
                 </CardContent>
               </Card>
               
               <Card className="gaming-border bg-card hover:gaming-glow transition-all cursor-pointer">
-                <CardContent className="p-6 text-center">
-                  <Gift className="h-12 w-12 mx-auto mb-4 text-primary" />
-                  <h3 className="text-xl font-bold text-foreground mb-2">Vouchers</h3>
-                  <p className="text-muted-foreground">Gift Card & Voucher</p>
+                <CardContent className="p-4 text-center">
+                  <Gift className="h-8 w-8 mx-auto mb-2 text-primary" />
+                  <h3 className="text-base font-bold text-foreground mb-1">Vouchers</h3>
+                  <p className="text-xs text-muted-foreground">Gift Card & Voucher</p>
                 </CardContent>
               </Card>
               
               <Card className="gaming-border bg-card hover:gaming-glow transition-all cursor-pointer">
-                <CardContent className="p-6 text-center">
-                  <CreditCard className="h-12 w-12 mx-auto mb-4 text-primary" />
-                  <h3 className="text-xl font-bold text-foreground mb-2">PPOB</h3>
-                  <p className="text-muted-foreground">Pulsa, Token, & Tagihan</p>
+                <CardContent className="p-4 text-center">
+                  <CreditCard className="h-8 w-8 mx-auto mb-2 text-primary" />
+                  <h3 className="text-base font-bold text-foreground mb-1">PPOB</h3>
+                  <p className="text-xs text-muted-foreground">Pulsa, Token, & Tagihan</p>
                 </CardContent>
               </Card>
             </div>
@@ -190,7 +190,7 @@ export default function Home() {
                   <Loader2 className="h-8 w-8 animate-spin text-primary" />
                 </div>
               ) : (
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                <div className="grid grid-cols-4 gap-4">
                   {featuredBrands.map((brand) => (
                     <Link key={brand.id} href={`/brand/${brand.slug}`}>
                       <Card className="product-card-hover bg-card border-border overflow-hidden cursor-pointer">

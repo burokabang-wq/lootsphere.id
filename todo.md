@@ -1230,3 +1230,9 @@
 ## Phase 125 - Change Category Cards to 3 Columns
 - [x] Update category cards grid from 4 columns to 3 columns
 - [x] Test on mobile and desktop
+
+## Phase 126 - Mobile UI Improvements
+- [x] Show search bar on mobile with appropriate sizing
+- [x] Change Featured Brands grid to 4 products per row
+- [x] Reduce category cards (Games, Vouchers, PPOB) height on mobile
+- [x] Test on mobile and desktop
