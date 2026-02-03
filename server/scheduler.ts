@@ -17,28 +17,23 @@ export async function startScheduler() {
 
   // Get interval from settings (in milliseconds)
   const intervalSetting = await db.getSetting('auto_sync_interval');
-  currentIntervalMs = parseInt(intervalSetting?.value || '3600000', 10);
+  currentIntervalMs = parseInt(intervalSetting?.value || '86400000', 10); // default 24 hours
 
   const intervalMinutes = currentIntervalMs / 1000 / 60;
   const intervalHours = intervalMinutes / 60;
   
   console.log(`[Scheduler] Starting auto-sync scheduler with interval: ${currentIntervalMs}ms (${intervalHours.toFixed(2)} hours)`);
 
-  // Run initial sync
-  try {
-    console.log('[Scheduler] Running initial sync...');
-    await syncProducts();
-    console.log('[Scheduler] Initial sync completed');
-  } catch (error) {
-    console.error('[Scheduler] Initial sync failed:', error);
-  }
+  // Skip initial sync on server start to prevent duplicate syncs on every reload
+  // Initial sync will run on first scheduled interval
+  console.log(`[Scheduler] Scheduler started. First sync will run after ${intervalHours.toFixed(2)} hours`);
 
   // Set up recurring sync
   syncInterval = setInterval(async () => {
     try {
       console.log('[Scheduler] Running scheduled sync...');
-      await syncProducts();
-      console.log('[Scheduler] Scheduled sync completed');
+      const result = await syncProducts();
+      console.log(`[Scheduler] Scheduled sync completed: ${result.syncedCount} products synced, ${result.errorCount} errors`);
     } catch (error) {
       console.error('[Scheduler] Scheduled sync failed:', error);
     }
@@ -96,7 +91,15 @@ async function syncProducts() {
   const digiflazz = createDigiflazzClient(usernameSetting.value, apiKeySetting.value);
 
   // Fetch products
-  const products = await digiflazz.getPriceList();
+  const productsData = await digiflazz.getPriceList();
+  
+  // Ensure products is an array
+  if (!Array.isArray(productsData)) {
+    console.error('[Scheduler] Invalid response from Digiflazz API: products is not an array');
+    throw new Error('Invalid response from Digiflazz API');
+  }
+  
+  const products = productsData;
   
   let syncedCount = 0;
   let errorCount = 0;
@@ -118,15 +121,22 @@ async function syncProducts() {
         });
       }
 
-      // Find or create brand
-      let brand = await db.getBrandBySlug(product.brand.toLowerCase().replace(/\s+/g, '-'));
+      // Find or create brand (upsert to prevent duplicates)
+      const brandSlug = product.brand.toLowerCase().replace(/\s+/g, '-');
+      let brand = await db.getBrandBySlug(brandSlug);
       if (!brand) {
         brand = await db.createBrand({
           name: product.brand,
-          slug: product.brand.toLowerCase().replace(/\s+/g, '-'),
+          slug: brandSlug,
           categoryId: category.id,
           description: `${product.brand} top-up`,
         });
+      } else {
+        // Update brand category if it changed
+        if (brand.categoryId !== category.id) {
+          await db.updateBrand(brand.id, { categoryId: category.id });
+          brand.categoryId = category.id;
+        }
       }
 
       // Calculate selling price with markup
