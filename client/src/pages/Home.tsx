@@ -15,7 +15,6 @@ export default function Home() {
   const { data: categories, isLoading: categoriesLoading } = trpc.categories.list.useQuery();
   const { data: featuredBrands, isLoading: brandsLoading } = trpc.brands.list.useQuery({ isFeatured: true });
   const { data: allBrands } = trpc.brands.list.useQuery();
-  const { data: allProducts, isLoading: productsLoading } = trpc.products.list.useQuery();
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
@@ -107,52 +106,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Popular Products */}
-        <section className="py-12 bg-card/30">
-          <div className="container">
-            <div className="flex items-center justify-between mb-8">
-              <h2 className="text-3xl font-bold text-foreground">Produk Populer</h2>
-            </div>
 
-            {productsLoading ? (
-              <div className="flex justify-center py-12">
-                <Loader2 className="h-8 w-8 animate-spin text-primary" />
-              </div>
-            ) : allProducts && allProducts.length > 0 ? (
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-                {allProducts.slice(0, 20).map((product) => (
-                  <Card key={product.id} className="product-card-hover bg-card border-border overflow-hidden">
-                    <div className="aspect-square bg-secondary flex items-center justify-center p-4">
-                      {product.logoUrl ? (
-                        <img
-                          src={product.logoUrl}
-                          alt={product.name}
-                          className="w-full h-full object-contain"
-                        />
-                      ) : (
-                        <Gamepad2 className="h-16 w-16 text-muted-foreground" />
-                      )}
-                    </div>
-                    <CardContent className="p-3">
-                      <h3 className="font-semibold text-sm text-foreground line-clamp-2 mb-2">
-                        {product.name}
-                      </h3>
-                      <div className="flex items-center justify-between">
-                        <span className="text-primary font-bold text-sm">
-                          Rp {parseFloat(product.sellingPrice).toLocaleString('id-ID')}
-                        </span>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            ) : (
-              <div className="text-center py-12">
-                <p className="text-muted-foreground">Belum ada produk tersedia</p>
-              </div>
-            )}
-          </div>
-        </section>
 
         {/* All Brands by Category */}
         {categories?.map((category) => {
