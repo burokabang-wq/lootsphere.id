@@ -405,3 +405,10 @@
 - [x] Remove loading checks that reference undefined variables
 - [x] Test admin panel access from clean browser without cookies
 - [x] Verify no redirect to login or homepage
+
+## Phase 59 - Fix tRPC Auto-Redirect to OAuth
+- [x] Check tRPC client configuration in client/src/lib/trpc.ts
+- [x] Identified OAuth redirect in main.tsx queryClient error handlers
+- [x] Disable OAuth redirect on 401 UNAUTHORIZED errors
+- [x] Test admin panel loads without redirect to Manus login
+- [x] Verify all admin features work without auth

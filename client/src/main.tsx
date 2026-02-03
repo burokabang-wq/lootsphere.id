@@ -5,26 +5,27 @@ import { httpBatchLink, TRPCClientError } from "@trpc/client";
 import { createRoot } from "react-dom/client";
 import superjson from "superjson";
 import App from "./App";
-import { getLoginUrl } from "./const";
+// import { getLoginUrl } from "./const"; // Disabled for admin panel
 import "./index.css";
 
 const queryClient = new QueryClient();
 
-const redirectToLoginIfUnauthorized = (error: unknown) => {
-  if (!(error instanceof TRPCClientError)) return;
-  if (typeof window === "undefined") return;
+// Disabled OAuth redirect for admin panel
+// const redirectToLoginIfUnauthorized = (error: unknown) => {
+//   if (!(error instanceof TRPCClientError)) return;
+//   if (typeof window === "undefined") return;
 
-  const isUnauthorized = error.message === UNAUTHED_ERR_MSG;
+//   const isUnauthorized = error.message === UNAUTHED_ERR_MSG;
 
-  if (!isUnauthorized) return;
+//   if (!isUnauthorized) return;
 
-  window.location.href = getLoginUrl();
-};
+//   window.location.href = getLoginUrl();
+// };
 
 queryClient.getQueryCache().subscribe(event => {
   if (event.type === "updated" && event.action.type === "error") {
     const error = event.query.state.error;
-    redirectToLoginIfUnauthorized(error);
+    // redirectToLoginIfUnauthorized(error); // Disabled
     console.error("[API Query Error]", error);
   }
 });
@@ -32,7 +33,7 @@ queryClient.getQueryCache().subscribe(event => {
 queryClient.getMutationCache().subscribe(event => {
   if (event.type === "updated" && event.action.type === "error") {
     const error = event.mutation.state.error;
-    redirectToLoginIfUnauthorized(error);
+    // redirectToLoginIfUnauthorized(error); // Disabled
     console.error("[API Mutation Error]", error);
   }
 });
