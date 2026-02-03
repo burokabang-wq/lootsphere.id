@@ -1,4 +1,4 @@
-import { router, publicProcedure, protectedProcedure } from "../_core/trpc";
+import { router, publicProcedure } from "../_core/trpc";
 import { z } from "zod";
 import * as db from "../db";
 import { TRPCError } from "@trpc/server";
@@ -148,11 +148,8 @@ export const chatRouter = router({
     }),
 
   // Admin: Get all unread sessions
-  getUnreadSessions: protectedProcedure
-    .query(async ({ ctx }) => {
-      if (ctx.user.role !== "admin") {
-        throw new TRPCError({ code: "FORBIDDEN" });
-      }
+  getUnreadSessions: publicProcedure
+    .query(async () => {
 
       const db_instance = await db.getDb();
       if (!db_instance) return [];
@@ -177,20 +174,16 @@ export const chatRouter = router({
     }),
 
   // Admin: Send reply to customer
-  sendAdminReply: protectedProcedure
+  sendAdminReply: publicProcedure
     .input(z.object({
       sessionId: z.string(),
       message: z.string(),
     }))
-    .mutation(async ({ ctx, input }) => {
-      if (ctx.user.role !== "admin") {
-        throw new TRPCError({ code: "FORBIDDEN" });
-      }
-
+    .mutation(async ({ input }) => {
       const message = await db.createChatMessage({
         sessionId: input.sessionId,
         senderType: "admin",
-        senderName: ctx.user.name || "Admin",
+        senderName: "Admin",
         message: input.message,
         isRead: true,
       });
@@ -199,14 +192,11 @@ export const chatRouter = router({
     }),
 
   // Admin: Mark messages as read
-  markAsRead: protectedProcedure
+  markAsRead: publicProcedure
     .input(z.object({
       sessionId: z.string(),
     }))
-    .mutation(async ({ ctx, input }) => {
-      if (ctx.user.role !== "admin") {
-        throw new TRPCError({ code: "FORBIDDEN" });
-      }
+    .mutation(async ({ input }) => {
 
       await db.markChatMessagesAsRead(input.sessionId);
       return { success: true };

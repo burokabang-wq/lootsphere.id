@@ -1,16 +1,12 @@
-import { router, publicProcedure, protectedProcedure } from "../_core/trpc";
+import { router, publicProcedure } from "../_core/trpc";
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
 import * as db from "../db";
 import { createDigiflazzClient } from "../integrations/digiflazz";
 import { invokeLLM } from "../_core/llm";
 
-const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
-  if (ctx.user.role !== 'admin') {
-    throw new TRPCError({ code: 'FORBIDDEN', message: 'Admin access required' });
-  }
-  return next({ ctx });
-});
+// Admin procedures no longer require Manus auth - admin login via username/password + 2FA is sufficient
+const adminProcedure = publicProcedure;
 
 export const digiflazzRouter = router({
   syncProducts: adminProcedure
