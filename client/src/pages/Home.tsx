@@ -125,8 +125,8 @@ export default function Home() {
           if (!categoryBrands || categoryBrands.length === 0) return null;
 
           const isExpanded = expandedCategories[category.id] || false;
-          const displayBrands = isExpanded ? categoryBrands : categoryBrands.slice(0, 15);
-          const hasMore = categoryBrands.length > 15;
+          const displayBrands = isExpanded ? categoryBrands : categoryBrands.slice(0, 16);
+          const hasMore = categoryBrands.length > 16;
 
           return (
             <section key={category.id} className="py-12">
@@ -179,7 +179,7 @@ export default function Home() {
                       ) : (
                         <>
                           <ChevronDown className="h-4 w-4" />
-                          Lihat Selengkapnya ({categoryBrands.length - 15} lainnya)
+                          Lihat Selengkapnya ({categoryBrands.length - 16} lainnya)
                         </>
                       )}
                     </Button>

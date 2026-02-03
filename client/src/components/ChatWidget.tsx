@@ -105,7 +105,7 @@ export function ChatWidget() {
 
       {/* Chat Window */}
       {isOpen && (
-        <Card className="fixed bottom-6 right-6 z-50 w-[380px] h-[600px] flex flex-col shadow-2xl border-green-500/20">
+        <Card className="fixed bottom-6 right-6 z-50 w-[380px] h-[600px] max-h-[calc(100vh-3rem)] flex flex-col shadow-2xl border-green-500/20">
           {/* Header */}
           <div className="bg-gradient-to-r from-green-500 to-emerald-600 text-white p-4 rounded-t-lg flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -160,7 +160,7 @@ export function ChatWidget() {
           ) : (
             <>
               {/* Messages */}
-              <ScrollArea className="flex-1 p-4" ref={scrollRef}>
+              <div className="flex-1 overflow-y-auto p-4" ref={scrollRef}>
                 {messagesQuery.isLoading ? (
                   <div className="flex items-center justify-center h-full">
                     <Loader2 className="w-6 h-6 animate-spin text-green-500" />
@@ -186,7 +186,7 @@ export function ChatWidget() {
                           <p className="text-xs opacity-75 mb-1">
                             {msg.senderName || "Unknown"}
                           </p>
-                          <p className="text-sm whitespace-pre-wrap break-words overflow-wrap-anywhere">{msg.message}</p>
+                          <p className="text-sm whitespace-pre-wrap break-words" style={{wordBreak: 'break-word', overflowWrap: 'break-word'}}>{msg.message}</p>
                           <p className="text-xs opacity-50 mt-1">
                             {new Date(msg.createdAt).toLocaleTimeString("id-ID", {
                               hour: "2-digit",
@@ -198,7 +198,7 @@ export function ChatWidget() {
                     ))}
                   </div>
                 )}
-              </ScrollArea>
+              </div>
 
               {/* Input */}
               <div className="p-4 border-t border-gray-800">

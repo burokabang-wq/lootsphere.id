@@ -874,3 +874,21 @@
 - [x] Fix useUtils hook call error in FeaturedBrands.tsx
 - [x] Verify 4 featured brands display correctly on homepage
 - [x] Verify expand/collapse changes button text and icon
+
+## Phase 84 - Product Display & Search & Live Chat Fixes
+- [x] Change homepage product limit from 15 to 16 per category
+- [x] Update "Lihat Selengkapnya" button text to show correct remaining count
+- [x] Implement search functionality to search all brands and products
+- [x] Add autocomplete suggestions dropdown for search input
+- [x] Show matching brand/product names as user types
+- [x] Fix live chat text overflow when bot replies are too long
+- [x] Fix live chat bot error handling
+- [x] Ensure chat input box is always visible and not covered by messages
+- [x] Test homepage with 16 products per category
+- [x] Test search with various keywords
+- [x] Test live chat with long messages
+- [x] Create SearchWithSuggestions component with autocomplete
+- [x] Create SearchResults page for search results display
+- [x] Fix search navigation to use brand slug instead of ID
+- [x] Replace ScrollArea with native overflow-y-auto in ChatWidget
+- [x] Add word-break and overflow-wrap styles to chat messages

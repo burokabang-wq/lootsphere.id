@@ -8,12 +8,12 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Search, Calculator, Menu, X } from "lucide-react";
+import { Calculator, Menu, X } from "lucide-react";
 import { trpc } from "@/lib/trpc";
+import { SearchWithSuggestions } from "@/components/SearchWithSuggestions";
 
 export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
   const { data: settings } = trpc.settings.getAll.useQuery();
   const logoUrl = settings?.find(s => s.key === 'logo_url')?.value || '';
 
@@ -37,16 +37,7 @@ export default function Navigation() {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-4 flex-1 max-w-2xl mx-8">
-            <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
-              <Input
-                type="text"
-                placeholder="Cari produk..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-10 bg-secondary border-border"
-              />
-            </div>
+            <SearchWithSuggestions />
           </div>
 
           {/* Desktop Menu Items */}

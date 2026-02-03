@@ -26,6 +26,7 @@ import AdminBanners from "./pages/admin/Banners";
 import AdminChat from "./pages/admin/Chat";
 import AdminLogin from "./pages/admin/AdminLogin";
 import AdminFeaturedBrands from "./pages/admin/FeaturedBrands";
+import SearchResults from "./pages/SearchResults";
 import { AdminRoute } from "./components/AdminRoute";
 
 function Router() {
@@ -33,6 +34,7 @@ function Router() {
     <Switch>
       {/* Public routes */}
       <Route path={"/"} component={Home} />
+      <Route path={"/search"} component={SearchResults} />
       <Route path={"/brand/:slug"} component={BrandDetail} />
       <Route path={"/product/:slug"} component={ProductDetail} />
       <Route path={"/calculator/winrate"} component={WinRateCalculator} />
