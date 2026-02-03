@@ -117,9 +117,25 @@
   * {
     @apply border-border outline-ring/50;
   }
+  
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-body, 'Inter', sans-serif);
+    font-size: var(--font-size-base, 16px);
   }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading, 'Inter', sans-serif);
+    font-weight: 700;
+  }
+  
+  h1 { font-size: calc(var(--font-size-heading-scale, 1.25) * 2.5rem); }
+  h2 { font-size: calc(var(--font-size-heading-scale, 1.25) * 2rem); }
+  h3 { font-size: calc(var(--font-size-heading-scale, 1.25) * 1.75rem); }
+  h4 { font-size: calc(var(--font-size-heading-scale, 1.25) * 1.5rem); }
+  h5 { font-size: calc(var(--font-size-heading-scale, 1.25) * 1.25rem); }
+  h6 { font-size: calc(var(--font-size-heading-scale, 1.25) * 1.125rem); }
+  
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
   [type="button"]:not(:disabled),
@@ -136,63 +152,72 @@
 @layer components {
   /**
    * Custom container utility that centers content and adds responsive padding.
-   *
-   * This overrides Tailwind's default container behavior to:
-   * - Auto-center content (mx-auto)
-   * - Add responsive horizontal padding
-   * - Set max-width for large screens
-   *
-   * Usage: <div className="container">...</div>
-   *
-   * For custom widths, use max-w-* utilities directly:
-   * <div className="max-w-6xl mx-auto px-4">...</div>
    */
   .container {
-    width: 100%;
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: 1rem; /* 16px - mobile padding */
-    padding-right: 1rem;
+    @apply mx-auto px-4 sm:px-6 lg:px-8;
+    max-width: 1280px;
   }
 
+  /**
+   * Flex utilities with min-width/height: 0 to prevent overflow issues
+   */
   .flex {
-    min-height: 0;
     min-width: 0;
+    min-height: 0;
   }
 
-  @media (min-width: 640px) {
-    .container {
-      padding-left: 1.5rem; /* 24px - tablet padding */
-      padding-right: 1.5rem;
-    }
+  /**
+   * Theme-aware button styles
+   */
+  button, .btn {
+    border-radius: var(--button-radius, 0.75rem) !important;
+    padding: var(--button-padding, 0.75rem 1.5rem);
+    font-weight: var(--button-font-weight, 600);
+    text-transform: var(--button-transform, none);
+    transition: all 0.2s ease;
   }
 
-  @media (min-width: 1024px) {
-    .container {
-      padding-left: 2rem; /* 32px - desktop padding */
-      padding-right: 2rem;
-      max-width: 1280px; /* Standard content width */
-    }
+  /**
+   * Theme-aware card styles
+   */
+  .card, [class*="Card"] {
+    border-radius: var(--card-radius, 1rem) !important;
+    box-shadow: var(--card-shadow, 0 4px 6px -1px rgb(0 0 0 / 0.1));
+    border-width: var(--card-border, 1px);
   }
 
+  /**
+   * Section spacing
+   */
+  .section {
+    padding-top: var(--spacing-section, 4rem);
+    padding-bottom: var(--spacing-section, 4rem);
+  }
+
+  /**
+   * Card padding
+   */
+  .card-content {
+    padding: var(--spacing-card, 1.5rem);
+  }
+
+  /**
+   * Gaming gradient background
+   */
   .gaming-gradient {
-    background: linear-gradient(135deg, oklch(0.45 0.15 150) 0%, oklch(0.65 0.20 50) 100%);
+    background: linear-gradient(135deg, oklch(0.45 0.15 150), oklch(0.65 0.20 50));
   }
+}
 
-  .gaming-border {
-    border: 2px solid oklch(0.45 0.15 150);
-    box-shadow: 0 0 10px oklch(0.45 0.15 150 / 0.3);
+@layer utilities {
+  /**
+   * Hide scrollbar but keep functionality
+   */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
-
-  .gaming-glow {
-    box-shadow: 0 0 20px oklch(0.45 0.15 150 / 0.5);
-  }
-
-  .product-card-hover {
-    @apply transition-all duration-300 hover:scale-105;
-  }
-
-  .product-card-hover:hover {
-    box-shadow: 0 0 20px oklch(0.45 0.15 150 / 0.5);
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
   }
 }
