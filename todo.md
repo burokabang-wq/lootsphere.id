@@ -1211,3 +1211,7 @@
 - [x] Keep maximum 16 products initially displayed
 - [x] Restore "Lihat Selengkapnya" button for categories with more than 16 products
 - [x] Test on mobile and desktop
+
+## Phase 122 - Fix Hot Promo Grid to 4 Products Per Row
+- [x] Update Hot Promo section grid to 4 products per row on all devices
+- [x] Test on mobile and desktop
