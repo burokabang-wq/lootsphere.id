@@ -701,3 +701,11 @@
 - [ ] Add "Auto-Fetch All Product Images" button to Product Management page
 - [ ] Test product display on homepage
 - [ ] Deploy to Railway and verify on lootsphere.my.id
+
+## Phase 68 - URGENT: Fix Railway Data Loss Issue
+- [x] Analyze why user data still gets lost on Railway deployment
+- [x] Disable auto-migration script in Railway deployment
+- [x] Ensure database schema changes don't trigger data wipes
+- [ ] Test deployment without losing user's admin configurations
+- [ ] Verify store settings, brands, banners, and products are preserved
+- [ ] Deploy to Railway and confirm with user that data is intact
