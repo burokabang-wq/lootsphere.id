@@ -1193,3 +1193,9 @@
 - [x] Improve email layout for user-friendly invoice display
 - [x] Test auto-sync with different intervals
 - [x] Test email notifications with logo and website URL
+
+## Phase 119 - Fix Homepage Categories
+- [x] Update homepage to only show 3 categories: Games, Vouchers, PPOB
+- [x] Remove other categories (Data, Pulsa, etc.) from homepage
+- [x] Ensure no new categories appear during auto-sync or manual sync
+- [x] Test homepage display

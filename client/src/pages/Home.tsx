@@ -219,8 +219,8 @@ export default function Home() {
           </section>
         )}
 
-        {/* All Brands by Category */}
-        {categories?.map((category) => {
+        {/* All Brands by Category - Only show Games, Vouchers, PPOB */}
+        {categories?.filter(cat => ['Games', 'Vouchers', 'PPOB'].includes(cat.name)).map((category) => {
           const categoryBrands = allBrands?.filter(b => b.categoryId === category.id).sort((a, b) => a.name.localeCompare(b.name)) || [];
 
           const isExpanded = expandedCategories[category.id] || false;
