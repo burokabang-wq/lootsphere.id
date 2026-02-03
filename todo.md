@@ -605,3 +605,22 @@
 - [x] Fix or create adminLoginAttempts table with correct schema
 - [ ] Test admin login with 2FA flow
 - [ ] Verify admin panel access after successful login
+
+
+## Phase 78 - Migrate All Database Data to Railway
+- [ ] Export all tables from Manus MySQL database
+- [ ] Import all data to Railway MySQL database
+- [ ] Test admin login with imported data
+- [ ] Test website functionality (products, categories, brands)
+- [ ] Verify orders and transactions data
+- [ ] Test payment gateway integration
+
+
+## Phase 79 - Image Upload & Store Settings
+- [x] Create image upload tRPC procedure with S3 storage integration
+- [x] Add store settings page in admin panel (logo, store name, contact info)
+- [x] Implement brand image upload functionality
+- [ ] Create banner management with image upload
+- [ ] Add image optimization (resize, compress) before upload
+- [ ] Test image upload and verify S3 CDN loading speed
+- [ ] Deploy to Railway and test on lootsphere.my.id

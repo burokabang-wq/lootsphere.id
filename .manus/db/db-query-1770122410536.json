@@ -1,0 +1,54 @@
+{
+  "query": "SELECT \n  'adminUsers' as table_name, COUNT(*) as row_count FROM adminUsers\nUNION ALL SELECT 'brands', COUNT(*) FROM brands\nUNION ALL SELECT 'categories', COUNT(*) FROM categories  \nUNION ALL SELECT 'settings', COUNT(*) FROM settings\nUNION ALL SELECT 'products', COUNT(*) FROM products\nUNION ALL SELECT 'banners', COUNT(*) FROM banners\nUNION ALL SELECT 'orders', COUNT(*) FROM orders\nUNION ALL SELECT 'transactions', COUNT(*) FROM transactions\nUNION ALL SELECT 'users', COUNT(*) FROM users\nUNION ALL SELECT 'chatMessages', COUNT(*) FROM chatMessages\nUNION ALL SELECT 'syncLogs', COUNT(*) FROM syncLogs;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3YwhzD4WBVhoxxj.root --database TsfpQeBhvsiWm92FvRhwoU --execute SELECT \n  'adminUsers' as table_name, COUNT(*) as row_count FROM adminUsers\nUNION ALL SELECT 'brands', COUNT(*) FROM brands\nUNION ALL SELECT 'categories', COUNT(*) FROM categories  \nUNION ALL SELECT 'settings', COUNT(*) FROM settings\nUNION ALL SELECT 'products', COUNT(*) FROM products\nUNION ALL SELECT 'banners', COUNT(*) FROM banners\nUNION ALL SELECT 'orders', COUNT(*) FROM orders\nUNION ALL SELECT 'transactions', COUNT(*) FROM transactions\nUNION ALL SELECT 'users', COUNT(*) FROM users\nUNION ALL SELECT 'chatMessages', COUNT(*) FROM chatMessages\nUNION ALL SELECT 'syncLogs', COUNT(*) FROM syncLogs;",
+  "rows": [
+    {
+      "table_name": "adminUsers",
+      "row_count": "1"
+    },
+    {
+      "table_name": "categories",
+      "row_count": "0"
+    },
+    {
+      "table_name": "settings",
+      "row_count": "0"
+    },
+    {
+      "table_name": "brands",
+      "row_count": "0"
+    },
+    {
+      "table_name": "products",
+      "row_count": "0"
+    },
+    {
+      "table_name": "users",
+      "row_count": "2"
+    },
+    {
+      "table_name": "transactions",
+      "row_count": "0"
+    },
+    {
+      "table_name": "banners",
+      "row_count": "0"
+    },
+    {
+      "table_name": "orders",
+      "row_count": "0"
+    },
+    {
+      "table_name": "chatMessages",
+      "row_count": "0"
+    },
+    {
+      "table_name": "syncLogs",
+      "row_count": "0"
+    }
+  ],
+  "messages": [],
+  "stdout": "table_name\trow_count\nadminUsers\t1\ncategories\t0\nsettings\t0\nbrands\t0\nproducts\t0\nusers\t2\ntransactions\t0\nbanners\t0\norders\t0\nchatMessages\t0\nsyncLogs\t0\n",
+  "stderr": "",
+  "execution_time_ms": 407
+}

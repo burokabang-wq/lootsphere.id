@@ -10,6 +10,7 @@ import { digiflazzRouter } from "./routers/digiflazz";
 import { paymentCallbackRouter } from "./routers/paymentCallback";
 import { chatRouter } from "./routers/chat";
 import { adminAuthRouter } from "./routers/adminAuth";
+import { uploadRouter } from "./routers/upload";
 import { generateOrderId } from "./utils/orderIdGenerator";
 import { sendDiscordNotification } from "./integrations/discord";
 import { sendEmail, generateOrderConfirmationEmail } from "./integrations/email";
@@ -24,6 +25,7 @@ export const appRouter = router({
   digiflazz: digiflazzRouter,
   chat: chatRouter,
   adminAuth: adminAuthRouter,
+  upload: uploadRouter,
   
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),

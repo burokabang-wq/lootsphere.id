@@ -1,0 +1,21 @@
+{
+  "query": "SELECT * FROM adminUsers;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3YwhzD4WBVhoxxj.root --database TsfpQeBhvsiWm92FvRhwoU --execute SELECT * FROM adminUsers;",
+  "rows": [
+    {
+      "id": "1",
+      "username": "yamta12vip",
+      "passwordHash": "$2b$10$Y3GIdnV36s8scEbdi97fD.ZbuWp6OgYUjmdq6SsnxO6K/m57eK1Qm",
+      "twoFactorSecret": "JBSWY3DPEHPK3PXP",
+      "twoFactorEnabled": "1",
+      "isActive": "1",
+      "createdAt": "2026-02-03 12:10:22",
+      "updatedAt": "2026-02-03 12:10:22",
+      "lastLoginAt": "NULL"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tusername\tpasswordHash\ttwoFactorSecret\ttwoFactorEnabled\tisActive\tcreatedAt\tupdatedAt\tlastLoginAt\n1\tyamta12vip\t$2b$10$Y3GIdnV36s8scEbdi97fD.ZbuWp6OgYUjmdq6SsnxO6K/m57eK1Qm\tJBSWY3DPEHPK3PXP\t1\t1\t2026-02-03 12:10:22\t2026-02-03 12:10:22\tNULL\n",
+  "stderr": "",
+  "execution_time_ms": 438
+}

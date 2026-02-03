@@ -1,0 +1,25 @@
+{
+  "query": "SELECT \n  (SELECT COUNT(*) FROM adminUsers) as adminUsers,\n  (SELECT COUNT(*) FROM adminLoginAttempts) as adminLoginAttempts,\n  (SELECT COUNT(*) FROM adminSessions) as adminSessions,\n  (SELECT COUNT(*) FROM brands) as brands,\n  (SELECT COUNT(*) FROM categories) as categories,\n  (SELECT COUNT(*) FROM settings) as settings,\n  (SELECT COUNT(*) FROM products) as products,\n  (SELECT COUNT(*) FROM banners) as banners,\n  (SELECT COUNT(*) FROM orders) as orders,\n  (SELECT COUNT(*) FROM transactions) as transactions,\n  (SELECT COUNT(*) FROM users) as users,\n  (SELECT COUNT(*) FROM chatMessages) as chatMessages,\n  (SELECT COUNT(*) FROM syncLogs) as syncLogs;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3YwhzD4WBVhoxxj.root --database TsfpQeBhvsiWm92FvRhwoU --execute SELECT \n  (SELECT COUNT(*) FROM adminUsers) as adminUsers,\n  (SELECT COUNT(*) FROM adminLoginAttempts) as adminLoginAttempts,\n  (SELECT COUNT(*) FROM adminSessions) as adminSessions,\n  (SELECT COUNT(*) FROM brands) as brands,\n  (SELECT COUNT(*) FROM categories) as categories,\n  (SELECT COUNT(*) FROM settings) as settings,\n  (SELECT COUNT(*) FROM products) as products,\n  (SELECT COUNT(*) FROM banners) as banners,\n  (SELECT COUNT(*) FROM orders) as orders,\n  (SELECT COUNT(*) FROM transactions) as transactions,\n  (SELECT COUNT(*) FROM users) as users,\n  (SELECT COUNT(*) FROM chatMessages) as chatMessages,\n  (SELECT COUNT(*) FROM syncLogs) as syncLogs;",
+  "rows": [
+    {
+      "adminUsers": "1",
+      "adminLoginAttempts": "7",
+      "adminSessions": "6",
+      "brands": "0",
+      "categories": "0",
+      "settings": "0",
+      "products": "0",
+      "banners": "0",
+      "orders": "0",
+      "transactions": "0",
+      "users": "2",
+      "chatMessages": "0",
+      "syncLogs": "0"
+    }
+  ],
+  "messages": [],
+  "stdout": "adminUsers\tadminLoginAttempts\tadminSessions\tbrands\tcategories\tsettings\tproducts\tbanners\torders\ttransactions\tusers\tchatMessages\tsyncLogs\n1\t7\t6\t0\t0\t0\t0\t0\t0\t0\t2\t0\t0\n",
+  "stderr": "",
+  "execution_time_ms": 374
+}
