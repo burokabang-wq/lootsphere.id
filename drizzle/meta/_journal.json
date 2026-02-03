@@ -64,6 +64,13 @@
       "when": 1770080550259,
       "tag": "0008_brown_morlocks",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "5",
+      "when": 1770081638804,
+      "tag": "0009_melted_cloak",
+      "breakpoints": true
     }
   ]
 }

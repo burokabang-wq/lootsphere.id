@@ -1,0 +1,8 @@
+{
+  "query": "SELECT username, two_factor_secret FROM admin_users WHERE username = 'yamta12vip';",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3YwhzD4WBVhoxxj.root --database TsfpQeBhvsiWm92FvRhwoU --execute SELECT username, two_factor_secret FROM admin_users WHERE username = 'yamta12vip';",
+  "returncode": 1,
+  "logs": [
+    "ERROR 1146 (42S02) at line 1: Table 'tsfpqebhvsiwm92fvrhwou.admin_users' doesn't exist"
+  ]
+}
