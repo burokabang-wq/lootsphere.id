@@ -223,8 +223,9 @@ export default function Home() {
         {categories?.filter(cat => ['Games', 'Vouchers', 'PPOB'].includes(cat.name)).map((category) => {
           const categoryBrands = allBrands?.filter(b => b.categoryId === category.id).sort((a, b) => a.name.localeCompare(b.name)) || [];
 
-          // Only show 4 products per category
-          const displayBrands = categoryBrands.slice(0, 4);
+          const isExpanded = expandedCategories[category.id] || false;
+          const displayBrands = isExpanded ? categoryBrands : categoryBrands.slice(0, 16);
+          const hasMore = categoryBrands.length > 16;
 
           return (
             <section key={category.id} className="py-12">
@@ -237,7 +238,7 @@ export default function Home() {
                 </div>
 
                 {categoryBrands && categoryBrands.length > 0 ? (
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  <div className="grid grid-cols-4 gap-4">
                     {displayBrands.map((brand) => (
                       <Link key={brand.id} href={`/brand/${brand.slug}`}>
                         <Card className="product-card-hover bg-card border-border overflow-hidden cursor-pointer">
@@ -267,7 +268,28 @@ export default function Home() {
                   </div>
                 )}
 
-
+                {hasMore && (
+                  <div className="flex justify-center mt-8">
+                    <Button
+                      variant="outline"
+                      size="lg"
+                      onClick={() => toggleCategory(category.id)}
+                      className="gap-2"
+                    >
+                      {isExpanded ? (
+                        <>
+                          <ChevronUp className="h-4 w-4" />
+                          Sembunyikan
+                        </>
+                      ) : (
+                        <>
+                          <ChevronDown className="h-4 w-4" />
+                          Lihat Selengkapnya ({categoryBrands.length - 16} lainnya)
+                        </>
+                      )}
+                    </Button>
+                  </div>
+                )}
               </div>
             </section>
           );

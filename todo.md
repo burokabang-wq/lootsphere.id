@@ -1205,3 +1205,9 @@
 - [x] Update grid layout: 2 columns on mobile, 4 columns on desktop
 - [x] Remove "Lihat Selengkapnya" button since only 4 products shown
 - [x] Test on different devices
+
+## Phase 121 - Fix Homepage Grid to 4 Products Per Row
+- [x] Update grid to show 4 products per row on all devices (mobile & desktop)
+- [x] Keep maximum 16 products initially displayed
+- [x] Restore "Lihat Selengkapnya" button for categories with more than 16 products
+- [x] Test on mobile and desktop
