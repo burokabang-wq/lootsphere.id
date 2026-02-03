@@ -1,0 +1,16 @@
+{
+  "query": "SELECT \n  (SELECT COUNT(*) FROM brands) as total_brands,\n  (SELECT COUNT(*) FROM brands WHERE isFeatured = 1) as featured_brands,\n  (SELECT COUNT(*) FROM brands WHERE categoryId IS NOT NULL) as brands_with_category,\n  (SELECT COUNT(*) FROM categories) as total_categories;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3YwhzD4WBVhoxxj.root --database TsfpQeBhvsiWm92FvRhwoU --execute SELECT \n  (SELECT COUNT(*) FROM brands) as total_brands,\n  (SELECT COUNT(*) FROM brands WHERE isFeatured = 1) as featured_brands,\n  (SELECT COUNT(*) FROM brands WHERE categoryId IS NOT NULL) as brands_with_category,\n  (SELECT COUNT(*) FROM categories) as total_categories;",
+  "rows": [
+    {
+      "total_brands": "36",
+      "featured_brands": "0",
+      "brands_with_category": "36",
+      "total_categories": "0"
+    }
+  ],
+  "messages": [],
+  "stdout": "total_brands\tfeatured_brands\tbrands_with_category\ttotal_categories\n36\t0\t36\t0\n",
+  "stderr": "",
+  "execution_time_ms": 351
+}

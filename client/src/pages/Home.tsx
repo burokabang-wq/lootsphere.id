@@ -79,26 +79,24 @@ export default function Home() {
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
                 {featuredBrands?.slice(0, 10).map((brand) => (
                   <Link key={brand.id} href={`/brand/${brand.slug}`}>
-                    <a>
-                      <Card className="product-card-hover bg-card border-border overflow-hidden">
-                        <div className="aspect-square bg-secondary flex items-center justify-center p-4">
-                          {brand.logoUrl ? (
-                            <img
-                              src={brand.logoUrl}
-                              alt={brand.name}
-                              className="w-full h-full object-contain"
-                            />
-                          ) : (
-                            <Gamepad2 className="h-16 w-16 text-muted-foreground" />
-                          )}
-                        </div>
-                        <CardContent className="p-3">
-                          <h3 className="font-semibold text-sm text-foreground text-center line-clamp-2">
-                            {brand.name}
-                          </h3>
-                        </CardContent>
-                      </Card>
-                    </a>
+                    <Card className="product-card-hover bg-card border-border overflow-hidden cursor-pointer">
+                      <div className="aspect-square bg-secondary flex items-center justify-center p-4">
+                        {brand.logoUrl ? (
+                          <img
+                            src={brand.logoUrl}
+                            alt={brand.name}
+                            className="w-full h-full object-contain"
+                          />
+                        ) : (
+                          <Gamepad2 className="h-16 w-16 text-muted-foreground" />
+                        )}
+                      </div>
+                      <CardContent className="p-3">
+                        <h3 className="font-semibold text-sm text-foreground text-center line-clamp-2">
+                          {brand.name}
+                        </h3>
+                      </CardContent>
+                    </Card>
                   </Link>
                 ))}
               </div>
@@ -123,26 +121,24 @@ export default function Home() {
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
                   {categoryBrands.map((brand) => (
                     <Link key={brand.id} href={`/brand/${brand.slug}`}>
-                      <a>
-                        <Card className="product-card-hover bg-card border-border overflow-hidden">
-                          <div className="aspect-square bg-secondary flex items-center justify-center p-4">
-                            {brand.logoUrl ? (
-                              <img
-                                src={brand.logoUrl}
-                                alt={brand.name}
-                                className="w-full h-full object-contain"
-                              />
-                            ) : (
-                              <Gamepad2 className="h-16 w-16 text-muted-foreground" />
-                            )}
-                          </div>
-                          <CardContent className="p-3">
-                            <h3 className="font-semibold text-sm text-foreground text-center line-clamp-2">
-                              {brand.name}
-                            </h3>
-                          </CardContent>
-                        </Card>
-                      </a>
+                      <Card className="product-card-hover bg-card border-border overflow-hidden cursor-pointer">
+                        <div className="aspect-square bg-secondary flex items-center justify-center p-4">
+                          {brand.logoUrl ? (
+                            <img
+                              src={brand.logoUrl}
+                              alt={brand.name}
+                              className="w-full h-full object-contain"
+                            />
+                          ) : (
+                            <Gamepad2 className="h-16 w-16 text-muted-foreground" />
+                          )}
+                        </div>
+                        <CardContent className="p-3">
+                          <h3 className="font-semibold text-sm text-foreground text-center line-clamp-2">
+                            {brand.name}
+                          </h3>
+                        </CardContent>
+                      </Card>
                     </Link>
                   ))}
                 </div>
