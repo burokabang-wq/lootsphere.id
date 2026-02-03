@@ -117,6 +117,38 @@ async function runMigrations() {
       console.log('ℹ️  Admin account already exists, skipping seed');
     }
 
+    // Create adminLoginAttempts table if not exists
+    console.log('\n🔄 Creating adminLoginAttempts table...');
+    await connection.query(`
+      CREATE TABLE IF NOT EXISTS \`adminLoginAttempts\` (
+        \`id\` int AUTO_INCREMENT PRIMARY KEY,
+        \`username\` varchar(100) NOT NULL,
+        \`ipAddress\` varchar(45) NOT NULL,
+        \`userAgent\` text,
+        \`success\` boolean NOT NULL,
+        \`failureReason\` varchar(255),
+        \`attemptedAt\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
+      )
+    `);
+    console.log('✅ adminLoginAttempts table created');
+
+    // Create adminSessions table if not exists
+    console.log('\n🔄 Creating adminSessions table...');
+    await connection.query(`
+      CREATE TABLE IF NOT EXISTS \`adminSessions\` (
+        \`id\` int AUTO_INCREMENT PRIMARY KEY,
+        \`sessionId\` varchar(64) NOT NULL UNIQUE,
+        \`adminId\` int NOT NULL,
+        \`username\` varchar(100) NOT NULL,
+        \`ipAddress\` varchar(45) NOT NULL,
+        \`userAgent\` text,
+        \`createdAt\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        \`lastActivityAt\` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        \`expiresAt\` timestamp NOT NULL
+      )
+    `);
+    console.log('✅ adminSessions table created');
+
     // Verify tables
     const [tables] = await connection.query('SHOW TABLES');
     console.log(`\n📊 Database now has ${tables.length} tables:`);

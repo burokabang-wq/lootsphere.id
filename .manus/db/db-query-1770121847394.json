@@ -1,0 +1,13 @@
+{
+  "query": "SHOW TABLES LIKE 'adminLoginAttempts';",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3YwhzD4WBVhoxxj.root --database TsfpQeBhvsiWm92FvRhwoU --execute SHOW TABLES LIKE 'adminLoginAttempts';",
+  "rows": [
+    {
+      "Tables_in_TsfpQeBhvsiWm92FvRhwoU (adminLoginAttempts)": "adminLoginAttempts"
+    }
+  ],
+  "messages": [],
+  "stdout": "Tables_in_TsfpQeBhvsiWm92FvRhwoU (adminLoginAttempts)\nadminLoginAttempts\n",
+  "stderr": "",
+  "execution_time_ms": 1114
+}

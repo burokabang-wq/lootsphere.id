@@ -598,3 +598,10 @@
 - [ ] Ensure latest schema definition is always used
 - [ ] Test migration with Railway MySQL
 - [ ] Deploy and verify Railway deployment works
+
+
+## Phase 77 - Fix Railway Database Schema Issue
+- [x] Check adminLoginAttempts table schema in Railway MySQL
+- [x] Fix or create adminLoginAttempts table with correct schema
+- [ ] Test admin login with 2FA flow
+- [ ] Verify admin panel access after successful login
