@@ -25,6 +25,7 @@ import AdminSync from "./pages/admin/Sync";
 import AdminBanners from "./pages/admin/Banners";
 import AdminChat from "./pages/admin/Chat";
 import AdminLogin from "./pages/admin/AdminLogin";
+import AdminFeaturedBrands from "./pages/admin/FeaturedBrands";
 import { AdminRoute } from "./components/AdminRoute";
 
 function Router() {
@@ -94,6 +95,13 @@ function Router() {
         {() => (
           <AdminRoute>
             <AdminBanners />
+          </AdminRoute>
+        )}
+      </Route>
+      <Route path="/admin/featured-brands">
+        {() => (
+          <AdminRoute>
+            <AdminFeaturedBrands />
           </AdminRoute>
         )}
       </Route>

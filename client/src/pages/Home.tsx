@@ -9,14 +9,23 @@ import { BannerCarousel } from "@/components/BannerCarousel";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { Loader2, Gamepad2, Gift, CreditCard } from "lucide-react";
+import { Loader2, Gamepad2, Gift, CreditCard, ChevronDown, ChevronUp } from "lucide-react";
+import { useState } from "react";
 
 export default function Home() {
   const { data: categories, isLoading: categoriesLoading } = trpc.categories.list.useQuery();
   const { data: allBrands, isLoading: brandsLoading } = trpc.brands.list.useQuery();
+  const { data: featuredBrands } = trpc.brands.list.useQuery({ isFeatured: true });
   
-  // Show top 10 brands as "featured" for now
-  const featuredBrands = allBrands?.slice(0, 10);
+  // Track which categories are expanded
+  const [expandedCategories, setExpandedCategories] = useState<Record<number, boolean>>({});
+
+  const toggleCategory = (categoryId: number) => {
+    setExpandedCategories(prev => ({
+      ...prev,
+      [categoryId]: !prev[categoryId]
+    }));
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
@@ -67,61 +76,20 @@ export default function Home() {
         </section>
 
         {/* Featured Brands */}
-        <section className="py-12">
-          <div className="container">
-            <div className="flex items-center justify-between mb-8">
-              <h2 className="text-3xl font-bold text-foreground">Brand Unggulan</h2>
-            </div>
-
-            {brandsLoading ? (
-              <div className="flex justify-center py-12">
-                <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        {featuredBrands && featuredBrands.length > 0 && (
+          <section className="py-12">
+            <div className="container">
+              <div className="flex items-center justify-between mb-8">
+                <h2 className="text-3xl font-bold text-foreground">Brand Unggulan</h2>
               </div>
-            ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-                {featuredBrands?.slice(0, 10).map((brand) => (
-                  <Link key={brand.id} href={`/brand/${brand.slug}`}>
-                    <Card className="product-card-hover bg-card border-border overflow-hidden cursor-pointer">
-                      <div className="aspect-square bg-secondary flex items-center justify-center p-4">
-                        {brand.logoUrl ? (
-                          <img
-                            src={brand.logoUrl}
-                            alt={brand.name}
-                            className="w-full h-full object-contain"
-                          />
-                        ) : (
-                          <Gamepad2 className="h-16 w-16 text-muted-foreground" />
-                        )}
-                      </div>
-                      <CardContent className="p-3">
-                        <h3 className="font-semibold text-sm text-foreground text-center line-clamp-2">
-                          {brand.name}
-                        </h3>
-                      </CardContent>
-                    </Card>
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
-        </section>
 
-
-
-        {/* All Brands by Category */}
-        {categories?.map((category) => {
-          const categoryBrands = allBrands?.filter(b => b.categoryId === category.id);
-          if (!categoryBrands || categoryBrands.length === 0) return null;
-
-          return (
-            <section key={category.id} className="py-12">
-              <div className="container">
-                <div className="flex items-center justify-between mb-8">
-                  <h2 className="text-3xl font-bold text-foreground">{category.name}</h2>
+              {brandsLoading ? (
+                <div className="flex justify-center py-12">
+                  <Loader2 className="h-8 w-8 animate-spin text-primary" />
                 </div>
-
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-                  {categoryBrands.map((brand) => (
+              ) : (
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                  {featuredBrands.map((brand) => (
                     <Link key={brand.id} href={`/brand/${brand.slug}`}>
                       <Card className="product-card-hover bg-card border-border overflow-hidden cursor-pointer">
                         <div className="aspect-square bg-secondary flex items-center justify-center p-4">
@@ -144,6 +112,79 @@ export default function Home() {
                     </Link>
                   ))}
                 </div>
+              )}
+            </div>
+          </section>
+        )}
+
+
+
+        {/* All Brands by Category */}
+        {categories?.map((category) => {
+          const categoryBrands = allBrands?.filter(b => b.categoryId === category.id);
+          if (!categoryBrands || categoryBrands.length === 0) return null;
+
+          const isExpanded = expandedCategories[category.id] || false;
+          const displayBrands = isExpanded ? categoryBrands : categoryBrands.slice(0, 15);
+          const hasMore = categoryBrands.length > 15;
+
+          return (
+            <section key={category.id} className="py-12">
+              <div className="container">
+                <div className="flex items-center justify-between mb-8">
+                  <h2 className="text-3xl font-bold text-foreground">{category.name}</h2>
+                  <span className="text-sm text-muted-foreground">
+                    {categoryBrands.length} brands
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                  {displayBrands.map((brand) => (
+                    <Link key={brand.id} href={`/brand/${brand.slug}`}>
+                      <Card className="product-card-hover bg-card border-border overflow-hidden cursor-pointer">
+                        <div className="aspect-square bg-secondary flex items-center justify-center p-4">
+                          {brand.logoUrl ? (
+                            <img
+                              src={brand.logoUrl}
+                              alt={brand.name}
+                              className="w-full h-full object-contain"
+                            />
+                          ) : (
+                            <Gamepad2 className="h-16 w-16 text-muted-foreground" />
+                          )}
+                        </div>
+                        <CardContent className="p-3">
+                          <h3 className="font-semibold text-sm text-foreground text-center line-clamp-2">
+                            {brand.name}
+                          </h3>
+                        </CardContent>
+                      </Card>
+                    </Link>
+                  ))}
+                </div>
+
+                {hasMore && (
+                  <div className="flex justify-center mt-8">
+                    <Button
+                      variant="outline"
+                      size="lg"
+                      onClick={() => toggleCategory(category.id)}
+                      className="gap-2"
+                    >
+                      {isExpanded ? (
+                        <>
+                          <ChevronUp className="h-4 w-4" />
+                          Sembunyikan
+                        </>
+                      ) : (
+                        <>
+                          <ChevronDown className="h-4 w-4" />
+                          Lihat Selengkapnya ({categoryBrands.length - 15} lainnya)
+                        </>
+                      )}
+                    </Button>
+                  </div>
+                )}
               </div>
             </section>
           );

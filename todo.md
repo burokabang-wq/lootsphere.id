@@ -847,3 +847,30 @@
 - [x] Update all brands with correct categoryId
 - [x] Remove .slice(0, 10) limit to show ALL brands per category
 - [x] Verify 46 total brands displaying across all sections
+
+## Phase 83 - Featured Brands Management & View More Functionality
+- [ ] Add isFeatured boolean field to brands table
+- [ ] Create Featured Brands management page in admin panel
+- [ ] Allow admin to select up to 4 brands as featured
+- [ ] Prevent selecting more than 4 featured brands
+- [ ] Update homepage to display only isFeatured brands in Brand Unggulan section
+- [ ] Limit category sections to show only 15 brands initially
+- [ ] Add "Lihat Selengkapnya" (View More) button to each category
+- [ ] Implement expand/collapse functionality for category sections
+- [ ] Test featured brands selection in admin panel
+- [ ] Test view more functionality on homepage
+
+## Phase 83 - Featured Brands Management & View More Functionality
+- [x] Add toggleFeatured procedure to brands router with max 4 validation
+- [x] Create FeaturedBrands admin page at /admin/featured-brands
+- [x] Add Featured Brands menu item to admin sidebar
+- [x] Update homepage to query isFeatured brands
+- [x] Limit category sections to show 15 brands initially
+- [x] Add "Lihat Selengkapnya" button for categories with > 15 brands
+- [x] Implement expand/collapse functionality with state management
+- [x] Test featured brands selection (max 4 validation)
+- [x] Test homepage Brand Unggulan section display
+- [x] Test View More button functionality
+- [x] Fix useUtils hook call error in FeaturedBrands.tsx
+- [x] Verify 4 featured brands display correctly on homepage
+- [x] Verify expand/collapse changes button text and icon

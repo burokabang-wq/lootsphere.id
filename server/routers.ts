@@ -164,6 +164,27 @@ export const appRouter = router({
         const result = await fetchAppLogo(input.appName, input.country);
         return result;
       }),
+    
+    toggleFeatured: adminProcedure
+      .input(z.object({
+        id: z.number(),
+        isFeatured: z.boolean(),
+      }))
+      .mutation(async ({ input }) => {
+        // If setting to featured, check if we already have 4 featured brands
+        if (input.isFeatured) {
+          const featuredBrands = await db.getAllBrands({ isFeatured: true });
+          if (featuredBrands.length >= 4) {
+            throw new TRPCError({
+              code: 'BAD_REQUEST',
+              message: 'Maksimal 4 brand unggulan. Hapus salah satu brand unggulan terlebih dahulu.',
+            });
+          }
+        }
+        
+        await db.updateBrand(input.id, { isFeatured: input.isFeatured });
+        return { success: true };
+      }),
   }),
 
   productsOld: router({
