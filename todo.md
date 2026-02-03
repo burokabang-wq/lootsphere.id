@@ -892,3 +892,28 @@
 - [x] Fix search navigation to use brand slug instead of ID
 - [x] Replace ScrollArea with native overflow-y-auto in ChatWidget
 - [x] Add word-break and overflow-wrap styles to chat messages
+
+## Phase 85 - Admin Sidebar, Sorting, Product Description & Hot Promo
+- [x] Fix admin sidebar visibility in Featured Brands page
+- [x] Fix admin sidebar visibility in Live Chat page
+- [x] Implement alphabetical sorting (A-Z) for brands in each category on homepage
+- [x] Implement price sorting (lowest to highest) for denominations in brand detail
+- [x] Update product detail page left description with user-friendly top-up instructions
+- [x] Remove bottom product description section
+- [x] Create hotPromos table with productId, discountPercent, discountedPrice fields
+- [x] Generate and apply migration for hotPromos table
+- [x] Create Hot Promo admin page at /admin/hot-promo
+- [x] Implement collapsible brand list with denominations in Hot Promo admin
+- [x] Add toggle promo and set discount percentage functionality (1-99%)
+- [x] Create Hot Promo section on homepage showing discounted denominations
+- [x] Display original price with strikethrough and discounted price
+- [x] Add discount badge and savings amount display
+- [x] Test admin sidebar navigation
+- [x] Test alphabetical sorting on homepage
+- [x] Test price sorting in brand detail
+- [x] Test Hot Promo admin panel
+- [x] Test Hot Promo display on homepage
+- [x] Fix React hooks violation in HotPromo.tsx
+- [x] Fix React hooks violation in Home.tsx
+- [x] Add hotPromos router with list, create, delete procedures
+- [x] Add database helpers for Hot Promo CRUD operations

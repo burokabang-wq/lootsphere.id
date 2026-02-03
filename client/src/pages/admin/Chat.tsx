@@ -7,6 +7,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Badge } from "@/components/ui/badge";
 import { Loader2, Send, MessageCircle, User } from "lucide-react";
 import { useLocation } from "wouter";
+import SimpleAdminLayout from "@/components/SimpleAdminLayout";
 
 export default function AdminChat() {
   const [location] = useLocation();
@@ -80,7 +81,8 @@ export default function AdminChat() {
   };
 
   return (
-    <div className="container mx-auto p-6">
+    <SimpleAdminLayout>
+      <div className="container mx-auto p-6">
       <div className="mb-6">
         <h1 className="text-3xl font-bold text-white mb-2">Live Chat Management</h1>
         <p className="text-gray-400">Monitor dan balas chat customer secara real-time</p>
@@ -236,6 +238,7 @@ export default function AdminChat() {
           </CardContent>
         </Card>
       </div>
-    </div>
+      </div>
+    </SimpleAdminLayout>
   );
 }

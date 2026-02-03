@@ -554,6 +554,86 @@ export const appRouter = router({
         return { success: true };
       }),
   }),
+
+  hotPromos: router({
+    list: publicProcedure.query(async () => {
+      return await db.getAllHotPromos();
+    }),
+
+    listByBrand: publicProcedure
+      .input(z.object({ brandId: z.number() }))
+      .query(async ({ input }) => {
+        return await db.getHotPromosByBrand(input.brandId);
+      }),
+
+    create: adminProcedure
+      .input(z.object({
+        productId: z.number(),
+        discountPercent: z.number().min(1).max(99),
+      }))
+      .mutation(async ({ input }) => {
+        // Get product to calculate discounted price
+        const product = await db.getProductById(input.productId);
+        if (!product) {
+          throw new TRPCError({ code: 'NOT_FOUND', message: 'Product not found' });
+        }
+        
+        const discountedPrice = Number(product.sellingPrice) * (1 - input.discountPercent / 100);
+        
+        return await db.createHotPromo({
+          productId: input.productId,
+          discountPercent: input.discountPercent,
+          discountedPrice: discountedPrice.toString(),
+          isActive: true,
+          displayOrder: 0,
+        });
+      }),
+
+    update: adminProcedure
+      .input(z.object({
+        id: z.number(),
+        discountPercent: z.number().min(1).max(99),
+      }))
+      .mutation(async ({ input }) => {
+        // Get hot promo and product to recalculate discounted price
+        const hotPromo = await db.getHotPromoById(input.id);
+        if (!hotPromo) {
+          throw new TRPCError({ code: 'NOT_FOUND', message: 'Hot promo not found' });
+        }
+        
+        const product = await db.getProductById(hotPromo.productId);
+        if (!product) {
+          throw new TRPCError({ code: 'NOT_FOUND', message: 'Product not found' });
+        }
+        
+        const discountedPrice = Number(product.sellingPrice) * (1 - input.discountPercent / 100);
+        
+        await db.updateHotPromo(input.id, {
+          discountPercent: input.discountPercent,
+          discountedPrice: discountedPrice.toString(),
+        });
+        
+        return { success: true };
+      }),
+
+    delete: adminProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        await db.deleteHotPromo(input.id);
+        return { success: true };
+      }),
+
+    toggleActive: adminProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        const hotPromo = await db.getHotPromoById(input.id);
+        if (!hotPromo) {
+          throw new TRPCError({ code: 'NOT_FOUND', message: 'Hot promo not found' });
+        }
+        await db.updateHotPromo(input.id, { isActive: !hotPromo.isActive });
+        return { success: true };
+      }),
+  }),
 });
 
 export type AppRouter = typeof appRouter;

@@ -1,0 +1,9 @@
+{
+  "query": "CREATE TABLE `hotPromos` (\n\t`id` int AUTO_INCREMENT NOT NULL,\n\t`productId` int NOT NULL,\n\t`discountPercent` int NOT NULL,\n\t`discountedPrice` decimal(10,2) NOT NULL,\n\t`isActive` boolean NOT NULL DEFAULT true,\n\t`displayOrder` int DEFAULT 0,\n\t`startDate` timestamp,\n\t`endDate` timestamp,\n\t`createdAt` timestamp NOT NULL DEFAULT (now()),\n\t`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,\n\tCONSTRAINT `hotPromos_id` PRIMARY KEY(`id`)\n);",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3YwhzD4WBVhoxxj.root --database TsfpQeBhvsiWm92FvRhwoU --execute CREATE TABLE `hotPromos` (\n\t`id` int AUTO_INCREMENT NOT NULL,\n\t`productId` int NOT NULL,\n\t`discountPercent` int NOT NULL,\n\t`discountedPrice` decimal(10,2) NOT NULL,\n\t`isActive` boolean NOT NULL DEFAULT true,\n\t`displayOrder` int DEFAULT 0,\n\t`startDate` timestamp,\n\t`endDate` timestamp,\n\t`createdAt` timestamp NOT NULL DEFAULT (now()),\n\t`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,\n\tCONSTRAINT `hotPromos_id` PRIMARY KEY(`id`)\n);",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 503
+}

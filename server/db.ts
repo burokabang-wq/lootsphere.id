@@ -10,7 +10,8 @@ import {
   settings, InsertSetting, Setting,
   chatMessages, InsertChatMessage, ChatMessage,
   syncLogs, InsertSyncLog, SyncLog,
-  banners, InsertBanner, Banner
+  banners, InsertBanner, Banner,
+  hotPromos, InsertHotPromo, HotPromo
 } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
@@ -500,4 +501,63 @@ export async function deleteBanner(id: number): Promise<void> {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
   await db.delete(banners).where(eq(banners.id, id));
+}
+
+// ==================== Hot Promos ====================
+
+export async function getAllHotPromos(): Promise<HotPromo[]> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const results = await db
+    .select()
+    .from(hotPromos)
+    .orderBy(desc(hotPromos.displayOrder), desc(hotPromos.createdAt));
+  return results;
+}
+
+export async function getHotPromosByBrand(brandId: number): Promise<(HotPromo & { product: Product })[]> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const results = await db
+    .select({
+      hotPromo: hotPromos,
+      product: products,
+    })
+    .from(hotPromos)
+    .innerJoin(products, eq(hotPromos.productId, products.id))
+    .where(and(eq(products.brandId, brandId), eq(hotPromos.isActive, true)))
+    .orderBy(desc(hotPromos.displayOrder));
+  
+  return results.map(r => ({
+    ...r.hotPromo,
+    product: r.product,
+  }));
+}
+
+export async function getHotPromoById(id: number): Promise<HotPromo | undefined> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const results = await db.select().from(hotPromos).where(eq(hotPromos.id, id)).limit(1);
+  return results[0];
+}
+
+export async function createHotPromo(data: InsertHotPromo): Promise<HotPromo> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(hotPromos).values(data);
+  const newPromo = await getHotPromoById(Number((result as any).insertId));
+  if (!newPromo) throw new Error("Failed to create hot promo");
+  return newPromo;
+}
+
+export async function updateHotPromo(id: number, data: Partial<InsertHotPromo>): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.update(hotPromos).set(data).where(eq(hotPromos.id, id));
+}
+
+export async function deleteHotPromo(id: number): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  await db.delete(hotPromos).where(eq(hotPromos.id, id));
 }

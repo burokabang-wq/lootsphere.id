@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Loader2, Star, StarOff } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import SimpleAdminLayout from "@/components/SimpleAdminLayout";
 
 export default function FeaturedBrands() {
   const { toast } = useToast();
@@ -38,9 +39,11 @@ export default function FeaturedBrands() {
 
   if (isLoading) {
     return (
-      <div className="flex justify-center items-center min-h-screen">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
-      </div>
+      <SimpleAdminLayout>
+        <div className="flex justify-center items-center min-h-screen">
+          <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        </div>
+      </SimpleAdminLayout>
     );
   }
 
@@ -48,7 +51,8 @@ export default function FeaturedBrands() {
   const canAddMore = featuredCount < 4;
 
   return (
-    <div className="container py-8">
+    <SimpleAdminLayout>
+      <div className="container py-8">
       <Card>
         <CardHeader>
           <CardTitle>Brand Unggulan</CardTitle>
@@ -151,6 +155,7 @@ export default function FeaturedBrands() {
           </div>
         </CardContent>
       </Card>
-    </div>
+      </div>
+    </SimpleAdminLayout>
   );
 }

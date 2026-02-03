@@ -85,6 +85,25 @@ export type Product = typeof products.$inferSelect;
 export type InsertProduct = typeof products.$inferInsert;
 
 /**
+ * Hot Promos (promotional discounts for specific products)
+ */
+export const hotPromos = mysqlTable("hotPromos", {
+  id: int("id").autoincrement().primaryKey(),
+  productId: int("productId").notNull(),
+  discountPercent: int("discountPercent").notNull(), // Discount percentage (e.g., 10 for 10%)
+  discountedPrice: decimal("discountedPrice", { precision: 10, scale: 2 }).notNull(),
+  isActive: boolean("isActive").default(true).notNull(),
+  displayOrder: int("displayOrder").default(0),
+  startDate: timestamp("startDate"),
+  endDate: timestamp("endDate"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type HotPromo = typeof hotPromos.$inferSelect;
+export type InsertHotPromo = typeof hotPromos.$inferInsert;
+
+/**
  * Orders
  */
 export const orders = mysqlTable("orders", {

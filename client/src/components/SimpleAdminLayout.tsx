@@ -13,7 +13,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { useIsMobile } from "@/hooks/useMobile";
-import { LayoutDashboard, PanelLeft, Package, ShoppingCart, RefreshCw, Settings, Image, ImageIcon, MessageCircle, Star } from "lucide-react";
+import { LayoutDashboard, PanelLeft, Package, ShoppingCart, RefreshCw, Settings, Image, ImageIcon, MessageCircle, Star, Flame } from "lucide-react";
 import { CSSProperties, useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
 
@@ -22,6 +22,7 @@ const menuItems = [
   { icon: Package, label: "Products", path: "/admin/products" },
   { icon: Image, label: "Brands", path: "/admin/brands" },
   { icon: Star, label: "Featured Brands", path: "/admin/featured-brands" },
+  { icon: Flame, label: "Hot Promo", path: "/admin/hot-promo" },
   { icon: ImageIcon, label: "Banners", path: "/admin/banners" },
   { icon: ShoppingCart, label: "Orders", path: "/admin/orders" },
   { icon: MessageCircle, label: "Live Chat", path: "/admin/chat" },

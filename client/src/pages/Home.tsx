@@ -9,13 +9,15 @@ import { BannerCarousel } from "@/components/BannerCarousel";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { Loader2, Gamepad2, Gift, CreditCard, ChevronDown, ChevronUp } from "lucide-react";
+import { Loader2, Gamepad2, Gift, CreditCard, ChevronDown, ChevronUp, Flame } from "lucide-react";
 import { useState } from "react";
 
 export default function Home() {
   const { data: categories, isLoading: categoriesLoading } = trpc.categories.list.useQuery();
   const { data: allBrands, isLoading: brandsLoading } = trpc.brands.list.useQuery();
   const { data: featuredBrands } = trpc.brands.list.useQuery({ isFeatured: true });
+  const { data: hotPromos, isLoading: hotPromosLoading } = trpc.hotPromos.list.useQuery();
+  const { data: allProducts } = trpc.products.list.useQuery({});
   
   // Track which categories are expanded
   const [expandedCategories, setExpandedCategories] = useState<Record<number, boolean>>({});
@@ -117,11 +119,89 @@ export default function Home() {
           </section>
         )}
 
+        {/* Hot Promo Section */}
+        {hotPromos && hotPromos.length > 0 && (
+          <section className="py-12 bg-gradient-to-br from-orange-500/10 to-red-500/10">
+            <div className="container">
+              <div className="flex items-center gap-3 mb-8">
+                <Flame className="h-8 w-8 text-orange-500" />
+                <h2 className="text-3xl font-bold text-foreground">Hot Promo 🔥</h2>
+                <span className="text-sm text-muted-foreground ml-auto">
+                  {hotPromos.length} produk sedang promo
+                </span>
+              </div>
 
+              {hotPromosLoading ? (
+                <div className="flex justify-center py-12">
+                  <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                  {hotPromos.map((promo: any) => {
+                    // Find product details from allProducts
+                    const product = allProducts?.find((p: any) => p.id === promo.productId);
+                    if (!product) return null;
+
+                    const originalPrice = Number(product.sellingPrice);
+                    const discountedPrice = Number(promo.discountedPrice);
+                    const savings = originalPrice - discountedPrice;
+
+                    return (
+                      <Link key={promo.id} href={`/brand/${product.brandSlug}`}>
+                        <Card className="product-card-hover bg-card border-orange-500/50 overflow-hidden cursor-pointer relative">
+                          {/* Discount Badge */}
+                          <div className="absolute top-2 right-2 z-10">
+                            <div className="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-bold shadow-lg">
+                              -{promo.discountPercent}%
+                            </div>
+                          </div>
+
+                          <div className="aspect-square bg-secondary flex items-center justify-center p-4">
+                            {product.logoUrl ? (
+                              <img
+                                src={product.logoUrl}
+                                alt={product.name}
+                                className="w-full h-full object-contain"
+                              />
+                            ) : (
+                              <Gamepad2 className="h-16 w-16 text-muted-foreground" />
+                            )}
+                          </div>
+
+                          <CardContent className="p-4">
+                            <h3 className="font-semibold text-sm text-foreground mb-2 line-clamp-2">
+                              {product.name}
+                            </h3>
+                            
+                            <div className="space-y-1">
+                              <div className="flex items-center gap-2">
+                                <span className="text-xs text-muted-foreground line-through">
+                                  Rp {originalPrice.toLocaleString('id-ID')}
+                                </span>
+                              </div>
+                              <div className="flex items-center justify-between">
+                                <span className="text-lg font-bold text-orange-500">
+                                  Rp {discountedPrice.toLocaleString('id-ID')}
+                                </span>
+                              </div>
+                              <div className="text-xs text-green-500 font-medium">
+                                Hemat Rp {savings.toLocaleString('id-ID')}
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      </Link>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          </section>
+        )}
 
         {/* All Brands by Category */}
         {categories?.map((category) => {
-          const categoryBrands = allBrands?.filter(b => b.categoryId === category.id);
+          const categoryBrands = allBrands?.filter(b => b.categoryId === category.id).sort((a, b) => a.name.localeCompare(b.name));
           if (!categoryBrands || categoryBrands.length === 0) return null;
 
           const isExpanded = expandedCategories[category.id] || false;

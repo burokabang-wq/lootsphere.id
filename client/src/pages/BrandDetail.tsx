@@ -4,7 +4,7 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Loader2, Gamepad2, ShoppingCart } from "lucide-react";
+import { Loader2, Gamepad2, ShoppingCart, CheckCircle2 } from "lucide-react";
 import { Link } from "wouter";
 
 export default function BrandDetail() {
@@ -64,66 +64,132 @@ export default function BrandDetail() {
               </div>
               <div>
                 <h1 className="text-4xl font-bold text-foreground mb-2">{brand.name}</h1>
-                {brand.description && (
-                  <p className="text-muted-foreground">{brand.description}</p>
-                )}
+                <p className="text-muted-foreground">Top up {brand.name}</p>
               </div>
             </div>
           </div>
 
-          {/* Product Denominations */}
-          <div>
-            <h2 className="text-2xl font-bold text-foreground mb-6">Pilih Nominal</h2>
+          {/* Two Column Layout: Instructions (Left) + Denominations (Right) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            {/* Left Column: How to Top Up Instructions */}
+            <div className="lg:col-span-4">
+              <Card className="bg-card border-border sticky top-24">
+                <CardContent className="p-6">
+                  <h2 className="text-2xl font-bold text-foreground mb-6">Cara Top Up</h2>
+                  
+                  <div className="space-y-4">
+                    <div className="flex gap-3">
+                      <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
+                        <span className="text-primary font-bold">1</span>
+                      </div>
+                      <div>
+                        <h3 className="font-semibold text-foreground mb-1">Pilih Nominal</h3>
+                        <p className="text-sm text-muted-foreground">
+                          Pilih nominal atau paket yang kamu inginkan dari daftar di sebelah kanan. Kami menyediakan berbagai pilihan sesuai kebutuhanmu.
+                        </p>
+                      </div>
+                    </div>
 
-            {productsLoading ? (
-              <div className="flex justify-center py-12">
-                <Loader2 className="h-8 w-8 animate-spin text-primary" />
-              </div>
-            ) : products && products.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {products.map((product) => (
-                  <Link key={product.id} href={`/product/${product.slug}`}>
-                    <a>
-                      <Card className="product-card-hover bg-card border-border">
-                        <CardContent className="p-6">
-                          <div className="flex items-center justify-between mb-4">
-                            <div>
-                              <h3 className="font-bold text-lg text-foreground mb-1">
-                                {product.name}
-                              </h3>
-                              {product.description && (
-                                <p className="text-sm text-muted-foreground line-clamp-2">
-                                  {product.description}
-                                </p>
-                              )}
-                            </div>
-                          </div>
-                          
-                          <div className="flex items-center justify-between">
-                            <div>
-                              <div className="text-2xl font-bold text-primary">
-                                Rp {Number(product.sellingPrice).toLocaleString('id-ID')}
+                    <div className="flex gap-3">
+                      <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
+                        <span className="text-primary font-bold">2</span>
+                      </div>
+                      <div>
+                        <h3 className="font-semibold text-foreground mb-1">Masukkan Data</h3>
+                        <p className="text-sm text-muted-foreground">
+                          Isi data akun kamu dengan benar (User ID, Zone ID, atau nomor telepon sesuai produk). Pastikan data yang dimasukkan sudah tepat ya!
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex gap-3">
+                      <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
+                        <span className="text-primary font-bold">3</span>
+                      </div>
+                      <div>
+                        <h3 className="font-semibold text-foreground mb-1">Pilih Pembayaran</h3>
+                        <p className="text-sm text-muted-foreground">
+                          Pilih metode pembayaran favoritmu. Kami menerima berbagai metode pembayaran seperti E-Wallet, Transfer Bank, dan QRIS.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex gap-3">
+                      <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
+                        <span className="text-primary font-bold">4</span>
+                      </div>
+                      <div>
+                        <h3 className="font-semibold text-foreground mb-1">Selesai!</h3>
+                        <p className="text-sm text-muted-foreground">
+                          Setelah pembayaran berhasil, pesananmu akan diproses otomatis dalam hitungan detik. Cepat dan mudah!
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-6 p-4 bg-primary/10 rounded-lg border border-primary/20">
+                    <div className="flex items-start gap-2">
+                      <CheckCircle2 className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
+                      <div>
+                        <h4 className="font-semibold text-foreground text-sm mb-1">Kenapa Pilih Kami?</h4>
+                        <ul className="text-xs text-muted-foreground space-y-1">
+                          <li>✓ Proses otomatis & instan</li>
+                          <li>✓ Harga kompetitif & terpercaya</li>
+                          <li>✓ Customer service 24/7</li>
+                          <li>✓ Aman & terjamin</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Right Column: Product Denominations */}
+            <div className="lg:col-span-8">
+              <h2 className="text-2xl font-bold text-foreground mb-6">Pilih Nominal</h2>
+
+              {productsLoading ? (
+                <div className="flex justify-center py-12">
+                  <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                </div>
+              ) : products && products.length > 0 ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {products.sort((a, b) => Number(a.sellingPrice) - Number(b.sellingPrice)).map((product) => (
+                    <Link key={product.id} href={`/product/${product.slug}`}>
+                      <a>
+                        <Card className="product-card-hover bg-card border-border h-full">
+                          <CardContent className="p-6">
+                            <h3 className="font-bold text-lg text-foreground mb-4">
+                              {product.name}
+                            </h3>
+                            
+                            <div className="flex items-center justify-between">
+                              <div>
+                                <div className="text-2xl font-bold text-primary">
+                                  Rp {Number(product.sellingPrice).toLocaleString('id-ID')}
+                                </div>
+                                <div className="text-xs text-muted-foreground mt-1">
+                                  Stok: {(product.stock ?? 0) > 1000 ? 'Tersedia' : product.stock}
+                                </div>
                               </div>
-                              <div className="text-xs text-muted-foreground">
-                                Stok: {(product.stock ?? 0) > 1000 ? 'Tersedia' : product.stock}
-                              </div>
+                              <Button size="sm" className="bg-accent hover:bg-accent/90 text-accent-foreground">
+                                <ShoppingCart className="h-4 w-4 mr-2" />
+                                Beli
+                              </Button>
                             </div>
-                            <Button size="sm" className="bg-accent hover:bg-accent/90 text-accent-foreground">
-                              <ShoppingCart className="h-4 w-4 mr-2" />
-                              Beli
-                            </Button>
-                          </div>
-                        </CardContent>
-                      </Card>
-                    </a>
-                  </Link>
-                ))}
-              </div>
-            ) : (
-              <div className="text-center py-12">
-                <p className="text-muted-foreground">Belum ada produk tersedia untuk brand ini</p>
-              </div>
-            )}
+                          </CardContent>
+                        </Card>
+                      </a>
+                    </Link>
+                  ))}
+                </div>
+              ) : (
+                <div className="text-center py-12">
+                  <p className="text-muted-foreground">Belum ada produk tersedia untuk brand ini</p>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </main>
