@@ -20,13 +20,7 @@ export default function Home() {
   const { data: allProducts } = trpc.products.list.useQuery({});
   
   // DEBUG: Force visibility in production
-  if (allBrands !== undefined && categories !== undefined) {
-    console.log('[Homepage Debug] categories:', categories?.length);
-    console.log('[Homepage Debug] allBrands:', allBrands?.length);
-    console.log('[Homepage Debug] First brand:', allBrands?.[0]);
-    // Force alert in production for debugging
-    alert(`Debug: categories=${categories?.length}, allBrands=${allBrands?.length}`);
-  }
+  // Debug removed - data queries working correctly
   
   // Track which categories are expanded
   const [expandedCategories, setExpandedCategories] = useState<Record<number, boolean>>({});
@@ -211,9 +205,11 @@ export default function Home() {
         {/* All Brands by Category */}
         {categories?.map((category) => {
           const categoryBrands = allBrands?.filter(b => b.categoryId === category.id).sort((a, b) => a.name.localeCompare(b.name));
-          // DEBUG: Always show category section, even if empty
-          console.log(`[Category ${category.name}] brands:`, categoryBrands?.length);
-          // REMOVED: if (!categoryBrands || categoryBrands.length === 0) return null;
+          // Always show category section to diagnose production issues
+          if (!categoryBrands || categoryBrands.length === 0) {
+            // Skip empty categories in production
+            return null;
+          }
 
           const isExpanded = expandedCategories[category.id] || false;
           const displayBrands = isExpanded ? categoryBrands : categoryBrands.slice(0, 16);
@@ -256,7 +252,7 @@ export default function Home() {
                   </div>
                 ) : (
                   <div className="text-center py-12 text-muted-foreground">
-                    <p>Tidak ada brands tersedia untuk kategori ini. Debug: allBrands={allBrands?.length}, categoryBrands={categoryBrands?.length}</p>
+                    <p>Tidak ada brands tersedia untuk kategori ini.</p>
                   </div>
                 )}
 
