@@ -1001,9 +1001,41 @@
 - [x] Test Hot Promo display on homepage
 
 ## Phase 89 - Production Sync & Testing
-- [ ] Publish latest checkpoint to lootsphere.my.id
-- [ ] Test Hot Promo logo display on production homepage
-- [ ] Test admin Brands search functionality on production
-- [ ] Test admin Products search functionality on production
-- [ ] Test Orders retry/cancel buttons on production (requires admin access)
-- [ ] Verify all changes are working correctly on production
+- [x] Push latest changes to GitHub (checkpoint 5dedcc19)
+- [x] Verify Railway deployment completed
+- [x] Test admin Brands search functionality on production (works perfectly)
+- [x] Test admin Products search functionality on production (works perfectly)
+- [x] Test Orders page UI on production (deployed correctly, no data to test buttons)
+- [x] Test Hot Promo admin page on production (UI deployed, 0 promos in database)
+- [x] Identify production database sync issue (banners, hot promos, brand logos missing)
+
+## Phase 90 - Production Database Sync
+- [ ] Use Sync feature in admin panel to fetch brands and products from Digiflazz API
+- [ ] Verify brands loaded with logos in production
+- [ ] Verify products loaded correctly in production
+- [ ] Add Hot Promos to production database (Garena 33 Shell, Axis 5000, Free Fire 12 Diamond)
+- [ ] Test Hot Promo logo fix on production homepage
+- [ ] Verify all features work identically to development environment
+
+## Phase 91 - Comprehensive Production Testing
+- [x] Test Hot Promo section on homepage (3 promos displayed correctly)
+- [x] Test admin Brands search functionality on production (works perfectly)
+- [x] Test admin Products search functionality on production (works perfectly)
+- [x] Test Orders page UI (tabs, filters, buttons deployed correctly)
+- [x] Test Hot Promo delete button functionality (same issue as dev - not working)
+- [x] Test Featured Brands admin page (deployed correctly, 0/4 brands)
+- [x] Test Banners admin page (deployed correctly, empty state)
+- [ ] Test Settings page
+- [ ] Verify all admin CRUD operations work correctly
+- [ ] Test homepage categories (Games, Vouchers, PPOB)
+- [ ] Test product search on homepage
+- [ ] Test transaction check page
+- [ ] Verify responsive design on mobile
+
+## Phase 92 - Fix Production Issues
+- [ ] Investigate why homepage products/brands not displaying on production
+- [ ] Fix Hot Promo delete button (click not sending network request)
+- [ ] Test Live Chat functionality on production
+- [ ] Fix any other broken features to match development environment
+- [ ] Deploy all fixes to production via GitHub sync
+- [ ] Comprehensive final testing on production

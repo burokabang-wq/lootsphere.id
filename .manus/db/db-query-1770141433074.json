@@ -1,0 +1,70 @@
+{
+  "query": "SELECT id, name, slug, logoUrl FROM brands WHERE logoUrl IS NOT NULL LIMIT 10;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3YwhzD4WBVhoxxj.root --database TsfpQeBhvsiWm92FvRhwoU --execute SELECT id, name, slug, logoUrl FROM brands WHERE logoUrl IS NOT NULL LIMIT 10;",
+  "rows": [
+    {
+      "id": "1",
+      "name": "INDOSAT",
+      "slug": "indosat",
+      "logoUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/20/f0/89/20f089b9-4027-37fd-cda0-55ec4cfa76fb/myIM3AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg"
+    },
+    {
+      "id": "2",
+      "name": "ARENA OF VALOR",
+      "slug": "arena-of-valor",
+      "logoUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d2/09/f4/d209f4d9-a3fc-7bb7-3f77-01fc4f85593a/AppIcon-1x_U007emarketing-0-11-0-85-220-0.png/512x512bb.jpg"
+    },
+    {
+      "id": "3",
+      "name": "AU2 MOBILE",
+      "slug": "au2-mobile",
+      "logoUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6bNOqOJvDCL47xQbFPj9LhXEE3y3n6wCvug&s"
+    },
+    {
+      "id": "4",
+      "name": "AXIS",
+      "slug": "axis",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Axis_logo_2015.svg/1280px-Axis_logo_2015.svg.png"
+    },
+    {
+      "id": "5",
+      "name": "by.U",
+      "slug": "by-u",
+      "logoUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/11/77/0f/11770f3c-3869-e4ec-3fea-6d3afba931a4/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/512x512bb.jpg"
+    },
+    {
+      "id": "6",
+      "name": "Call of Duty MOBILE",
+      "slug": "call-of-duty-mobile",
+      "logoUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/01/d6/3e/01d63e8d-c3c0-e6f9-2da1-51b86fb17eb9/AppIcon-1x_U007emarketing-0-10-0-85-220-0.png/512x512bb.jpg"
+    },
+    {
+      "id": "7",
+      "name": "DANA",
+      "slug": "dana",
+      "logoUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/55/17/5a/55175a70-9080-5935-d917-84f8ecdfa827/AppIcon-0-0-1x_U007ephone-0-1-0-0-85-220.png/512x512bb.jpg"
+    },
+    {
+      "id": "8",
+      "name": "MANDIRI E-TOLL",
+      "slug": "mandiri-e-toll",
+      "logoUrl": "https://asset.kompas.com/crops/v0J3GdHJ9oIQm56lWKRbpaFK6vU=/0x0:750x500/1200x800/data/photo/2023/04/25/644802bca2a01.jpg"
+    },
+    {
+      "id": "9",
+      "name": "FC Mobile",
+      "slug": "fc-mobile",
+      "logoUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d0/fe/3b/d0fe3b35-7aa9-8969-beef-beb3b24bb325/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/512x512bb.jpg"
+    },
+    {
+      "id": "10",
+      "name": "FREE FIRE",
+      "slug": "free-fire",
+      "logoUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4b/8d/ba/4b8dba37-a240-f450-9f99-c3a611c96536/AppIcon-1767797054-1x_U007emarketing-0-8-0-85-220-0.png/512x512bb.jpg"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tname\tslug\tlogoUrl\n1\tINDOSAT\tindosat\thttps://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/20/f0/89/20f089b9-4027-37fd-cda0-55ec4cfa76fb/myIM3AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg\n2\tARENA OF VALOR\tarena-of-valor\thttps://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d2/09/f4/d209f4d9-a3fc-7bb7-3f77-01fc4f85593a/AppIcon-1x_U007emarketing-0-11-0-85-220-0.png/512x512bb.jpg\n3\tAU2 MOBILE\tau2-mobile\thttps://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6bNOqOJvDCL47xQbFPj9LhXEE3y3n6wCvug&s\n4\tAXIS\taxis\thttps://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Axis_logo_2015.svg/1280px-Axis_logo_2015.svg.png\n5\tby.U\tby-u\thttps://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/11/77/0f/11770f3c-3869-e4ec-3fea-6d3afba931a4/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/512x512bb.jpg\n6\tCall of Duty MOBILE\tcall-of-duty-mobile\thttps://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/01/d6/3e/01d63e8d-c3c0-e6f9-2da1-51b86fb17eb9/AppIcon-1x_U007emarketing-0-10-0-85-220-0.png/512x512bb.jpg\n7\tDANA\tdana\thttps://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/55/17/5a/55175a70-9080-5935-d917-84f8ecdfa827/AppIcon-0-0-1x_U007ephone-0-1-0-0-85-220.png/512x512bb.jpg\n8\tMANDIRI E-TOLL\tmandiri-e-toll\thttps://asset.kompas.com/crops/v0J3GdHJ9oIQm56lWKRbpaFK6vU=/0x0:750x500/1200x800/data/photo/2023/04/25/644802bca2a01.jpg\n9\tFC Mobile\tfc-mobile\thttps://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d0/fe/3b/d0fe3b35-7aa9-8969-beef-beb3b24bb325/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/512x512bb.jpg\n10\tFREE FIRE\tfree-fire\thttps://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4b/8d/ba/4b8dba37-a240-f450-9f99-c3a611c96536/AppIcon-1767797054-1x_U007emarketing-0-8-0-85-220-0.png/512x512bb.jpg\n",
+  "stderr": "",
+  "execution_time_ms": 346
+}
