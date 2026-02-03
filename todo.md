@@ -1336,3 +1336,7 @@
 - [x] Show only phone number field for non-game products (Pulsa, Voucher, PPOB)
 - [x] Test with game products (Mobile Legends, Free Fire, etc)
 - [x] Test with non-game products (Pulsa, Paket Data, Voucher)
+
+## Phase 142 - Move Testimonial Section to Bottom of Homepage
+- [x] Move TestimonialSection component to bottom of homepage (after all product sections)
+- [x] Verify layout and test on homepage

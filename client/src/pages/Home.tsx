@@ -228,9 +228,6 @@ export default function Home() {
           </section>
         )}
 
-        {/* Testimonials */}
-        <TestimonialSection />
-
         {/* All Brands by Category - Only show Games, Vouchers, PPOB */}
         {categories?.filter(cat => ['Games', 'Vouchers', 'PPOB'].includes(cat.name)).map((category) => {
           const categoryBrands = allBrands?.filter(b => b.categoryId === category.id).sort((a, b) => a.name.localeCompare(b.name)) || [];
@@ -306,6 +303,9 @@ export default function Home() {
             </section>
           );
         })}
+
+        {/* Testimonials - Moved to bottom after all products */}
+        <TestimonialSection />
       </main>
 
       <Footer />
