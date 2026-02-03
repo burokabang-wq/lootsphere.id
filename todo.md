@@ -1114,4 +1114,12 @@
 - [x] Update ThemeContext to load theme from database via tRPC
 - [x] Add theme settings link to admin navigation (DashboardLayout with Palette icon)
 - [x] Test admin-only theme control (verified Gaming theme applied, no switcher in public nav)
-- [ ] Deploy admin theme settings
+- [x] Deploy admin theme settings (checkpoint 00205364)
+
+## Phase 107 - Move Theme Settings into Settings Page
+- [x] Read current Settings page structure (Tabs with General, Secret Keys, Callbacks, Email, Server Info)
+- [x] Add Theme tab to Settings page with theme configuration UI (grid of 5 theme cards with previews)
+- [x] Remove /admin/theme route from App.tsx
+- [x] Remove Theme menu item from DashboardLayout sidebar
+- [x] Test theme settings accessible from Settings page (verified Tema tab works, Gaming theme active)
+- [ ] Deploy updated Settings page with theme configuration
