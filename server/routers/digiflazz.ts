@@ -158,21 +158,33 @@ export const digiflazzRouter = router({
               productsUpdated++;
             } else {
               // Create new product
-              await db.createProduct({
-                brandId: brand.id,
-                name: dgProduct.product_name,
-                slug: productSlug,
-                description: productDescription,
-                basePrice: basePrice.toString(),
-                sellingPrice: sellingPrice.toString(),
-                stock: dgProduct.unlimited_stock ? 999999 : dgProduct.stock,
-                digiflazzSku: dgProduct.buyer_sku_code,
-                digiflazzProductName: dgProduct.product_name,
-                digiflazzCategory: dgProduct.category,
-                digiflazzType: dgProduct.type,
-                isActive: dgProduct.buyer_product_status && dgProduct.seller_product_status,
-              });
-              productsAdded++;
+              try {
+                await db.createProduct({
+                  brandId: brand.id,
+                  name: dgProduct.product_name,
+                  slug: productSlug,
+                  description: productDescription,
+                  logoUrl: '', // Will be filled by bulk fetch
+                  basePrice: basePrice.toString(),
+                  sellingPrice: sellingPrice.toString(),
+                  stock: dgProduct.unlimited_stock ? 999999 : dgProduct.stock,
+                  digiflazzSku: dgProduct.buyer_sku_code,
+                  digiflazzProductName: dgProduct.product_name,
+                  digiflazzCategory: dgProduct.category,
+                  digiflazzType: dgProduct.type,
+                  displayOrder: 0,
+                  isActive: dgProduct.buyer_product_status && dgProduct.seller_product_status,
+                });
+                productsAdded++;
+              } catch (createError: any) {
+                // Handle duplicate slug error gracefully
+                if (createError.message?.includes('Duplicate entry') || createError.message?.includes('unique')) {
+                  console.log(`[Digiflazz Sync] Skipping duplicate product: ${productSlug}`);
+                } else {
+                  console.error(`[Digiflazz Sync] Failed to create product ${productSlug}:`, createError);
+                  throw createError;
+                }
+              }
             }
           }
         }
