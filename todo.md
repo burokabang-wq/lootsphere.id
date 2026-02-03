@@ -425,3 +425,10 @@
 - [x] Check password hashing and verification
 - [x] Test login endpoint with correct credentials
 - [x] Fix any authentication issues
+
+## Phase 49 - Remove Signup Redirect for Public Access
+- [x] Find signup redirect logic in codebase
+- [x] Remove redirect for regular users
+- [x] Allow public access to homepage and product pages
+- [x] Keep admin panel protected with login
+- [x] Test website access without authentication
