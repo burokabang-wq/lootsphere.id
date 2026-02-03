@@ -35,14 +35,30 @@ export const digiflazzRouter = router({
 
         // Fetch price list from Digiflazz
         console.log('[Digiflazz Sync] Fetching price list...');
-        const products = await digiflazz.getPriceList();
+        let products;
+        try {
+          products = await digiflazz.getPriceList();
+        } catch (error: any) {
+          // Check if it's a rate limit error
+          if (error.message && error.message.includes('limitasi pengecekan pricelist')) {
+            throw new TRPCError({ 
+              code: 'TOO_MANY_REQUESTS', 
+              message: 'Rate limit tercapai. Silakan tunggu beberapa menit sebelum sync lagi.' 
+            });
+          }
+          // Re-throw other errors
+          throw new TRPCError({ 
+            code: 'INTERNAL_SERVER_ERROR', 
+            message: error.message || 'Gagal mengambil data dari Digiflazz API' 
+          });
+        }
         
         // Defensive check: ensure products is an array
         if (!Array.isArray(products)) {
           console.error('[Digiflazz Sync] getPriceList returned non-array:', products);
           throw new TRPCError({ 
             code: 'INTERNAL_SERVER_ERROR', 
-            message: 'Failed to fetch products from Digiflazz API' 
+            message: 'Format data dari Digiflazz API tidak valid' 
           });
         }
         

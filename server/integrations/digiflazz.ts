@@ -70,6 +70,11 @@ export class DigiflazzClient {
         },
       });
 
+      // Check for API error responses
+      if (response.data.rc && response.data.rc !== '00') {
+        throw new Error(`Digiflazz API Error (${response.data.rc}): ${response.data.message || 'Unknown error'}`);
+      }
+
       return response.data.data || [];
     } catch (error) {
       console.error('[Digiflazz] Error fetching price list:', error);
