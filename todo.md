@@ -624,3 +624,15 @@
 - [ ] Add image optimization (resize, compress) before upload
 - [ ] Test image upload and verify S3 CDN loading speed
 - [ ] Deploy to Railway and test on lootsphere.my.id
+
+
+## Phase 80 - Complete Image Upload for All Components
+- [x] Create brand management admin page with logo upload
+- [x] Add auto-fetch brand logo from App Store/Google Play links
+- [x] Create banner management admin page with image upload and ordering
+- [ ] Integrate store logo to frontend header (auto-load from settings)
+- [ ] Integrate brand logos to frontend homepage (auto-load from database)
+- [ ] Integrate banners to frontend homepage carousel (auto-load from database)
+- [ ] Test all image uploads locally and verify S3 CDN URLs
+- [ ] Deploy to Railway and test on lootsphere.my.id
+- [ ] Verify all images load fast from S3 CDN on production

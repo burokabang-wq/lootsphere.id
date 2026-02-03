@@ -511,6 +511,27 @@ export const appRouter = router({
         await db.deleteBanner(input.id);
         return { success: true };
       }),
+
+    toggleActive: adminProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        const banner = await db.getBannerById(input.id);
+        if (!banner) {
+          throw new TRPCError({ code: 'NOT_FOUND', message: 'Banner not found' });
+        }
+        await db.updateBanner(input.id, { isActive: !banner.isActive });
+        return { success: true };
+      }),
+
+    reorder: adminProcedure
+      .input(z.object({
+        id: z.number(),
+        newDisplayOrder: z.number(),
+      }))
+      .mutation(async ({ input }) => {
+        await db.updateBanner(input.id, { displayOrder: input.newDisplayOrder });
+        return { success: true };
+      }),
   }),
 });
 
