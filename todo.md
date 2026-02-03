@@ -1295,3 +1295,9 @@
 - [x] When user returns to Live Chat via pre-chat modal, continue existing session
 - [x] Don't create new session if one already exists
 - [x] Test back navigation with active session
+
+## Phase 136 - Skip Form for Existing Session in Pre-Chat Modal
+- [x] Pass sessionId to PreChatModal component
+- [x] Detect if session exists when Live Chat button is clicked
+- [x] Skip name/purpose form and directly call onStartLiveChat with saved data
+- [x] Test flow: back button → Live Chat → should open chat directly

@@ -23,9 +23,19 @@ interface PreChatModalProps {
   isOpen: boolean;
   onClose: () => void;
   onStartLiveChat: (name: string, purpose: string) => void;
+  existingSessionId?: string | null;
+  existingCustomerName?: string;
+  existingCustomerPurpose?: string;
 }
 
-export function PreChatModal({ isOpen, onClose, onStartLiveChat }: PreChatModalProps) {
+export function PreChatModal({ 
+  isOpen, 
+  onClose, 
+  onStartLiveChat,
+  existingSessionId,
+  existingCustomerName,
+  existingCustomerPurpose
+}: PreChatModalProps) {
   const [showForm, setShowForm] = useState(false);
   const [name, setName] = useState("");
   const [purpose, setPurpose] = useState("");
@@ -40,7 +50,13 @@ export function PreChatModal({ isOpen, onClose, onStartLiveChat }: PreChatModalP
   };
 
   const handleLiveChatClick = () => {
-    setShowForm(true);
+    // If session already exists, directly open chat without form
+    if (existingSessionId && existingCustomerName && existingCustomerPurpose) {
+      onStartLiveChat(existingCustomerName, existingCustomerPurpose);
+      onClose();
+    } else {
+      setShowForm(true);
+    }
   };
 
   const handleSubmit = (e: React.FormEvent) => {

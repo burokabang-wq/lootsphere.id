@@ -143,6 +143,9 @@ export function ChatWidget() {
         isOpen={showPreChat}
         onClose={() => setShowPreChat(false)}
         onStartLiveChat={handleStartLiveChat}
+        existingSessionId={sessionId}
+        existingCustomerName={customerName}
+        existingCustomerPurpose={customerPurpose}
       />
 
       {/* Floating Button */}
