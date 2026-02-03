@@ -999,3 +999,11 @@
 - [x] Update Hot Promo to use brand logos instead of product logos
 - [x] Verify all Hot Promo products display correct brand logos
 - [x] Test Hot Promo display on homepage
+
+## Phase 89 - Production Sync & Testing
+- [ ] Publish latest checkpoint to lootsphere.my.id
+- [ ] Test Hot Promo logo display on production homepage
+- [ ] Test admin Brands search functionality on production
+- [ ] Test admin Products search functionality on production
+- [ ] Test Orders retry/cancel buttons on production (requires admin access)
+- [ ] Verify all changes are working correctly on production
