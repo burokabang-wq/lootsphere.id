@@ -197,7 +197,7 @@ export default function AdminProducts() {
                         <div>
                           <CardTitle className="text-lg">{brand.name}</CardTitle>
                           <CardDescription>
-                            {allProductsQuery.data?.filter(p => p.brandId === brand.id).length || 0} products
+                            {Array.isArray(allProductsQuery.data) ? allProductsQuery.data.filter(p => p.brandId === brand.id).length : 0} products
                           </CardDescription>
                         </div>
                       </div>
