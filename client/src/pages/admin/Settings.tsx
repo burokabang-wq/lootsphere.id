@@ -22,6 +22,9 @@ export default function AdminSettings() {
   const [digiflazzBalance, setDigiflazzBalance] = useState<number | null>(null);
   const [loadingBalance, setLoadingBalance] = useState(false);
   const [discordWebhookUrl, setDiscordWebhookUrl] = useState("");
+  const [discordWebhookAdminLogin, setDiscordWebhookAdminLogin] = useState("");
+  const [discordWebhookChat, setDiscordWebhookChat] = useState("");
+  const [discordWebhookOrders, setDiscordWebhookOrders] = useState("");
   const [whatsappNumber, setWhatsappNumber] = useState("");
   const [storeName, setStoreName] = useState("");
   const [popupBannerEnabled, setPopupBannerEnabled] = useState(false);
@@ -59,6 +62,9 @@ export default function AdminSettings() {
       setDigiflazzCallback(settings.find(s => s.key === 'digiflazz_callback_url')?.value || '');
       setTokopayCallback(settings.find(s => s.key === 'tokopay_callback_url')?.value || '');
       setDiscordWebhookUrl(settings.find(s => s.key === 'discord_webhook_url')?.value || '');
+      setDiscordWebhookAdminLogin(settings.find(s => s.key === 'discord_webhook_admin_login')?.value || '');
+      setDiscordWebhookChat(settings.find(s => s.key === 'discord_webhook_chat')?.value || '');
+      setDiscordWebhookOrders(settings.find(s => s.key === 'discord_webhook_orders')?.value || '');
       setWhatsappNumber(settings.find(s => s.key === 'whatsapp_number')?.value || '');
       setStoreName(settings.find(s => s.key === 'store_name')?.value || 'Lootsphere ID');
       setPopupBannerEnabled(settings.find(s => s.key === 'popup_banner_enabled')?.value === 'true');
@@ -386,12 +392,54 @@ export default function AdminSettings() {
 
             <Card>
               <CardHeader>
-                <CardTitle>Discord Webhook</CardTitle>
-                <CardDescription>Configure Discord webhook for sales notifications</CardDescription>
+                <CardTitle>Discord Webhooks</CardTitle>
+                <CardDescription>Configure separate Discord webhooks for different notification types</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div>
-                  <Label htmlFor="discord_webhook_url">Webhook URL</Label>
+                  <Label htmlFor="discord_webhook_admin_login">Admin Login Webhook URL</Label>
+                  <Input
+                    id="discord_webhook_admin_login"
+                    value={discordWebhookAdminLogin}
+                    onChange={(e) => setDiscordWebhookAdminLogin(e.target.value)}
+                    onBlur={() => handleSaveSetting('discord_webhook_admin_login', discordWebhookAdminLogin)}
+                    placeholder="https://discord.com/api/webhooks/..."
+                    className="font-mono text-sm"
+                  />
+                  <p className="text-sm text-muted-foreground mt-2">
+                    Notifications for admin login attempts with IP, location, device details
+                  </p>
+                </div>
+                <div>
+                  <Label htmlFor="discord_webhook_chat">Live Chat Webhook URL</Label>
+                  <Input
+                    id="discord_webhook_chat"
+                    value={discordWebhookChat}
+                    onChange={(e) => setDiscordWebhookChat(e.target.value)}
+                    onBlur={() => handleSaveSetting('discord_webhook_chat', discordWebhookChat)}
+                    placeholder="https://discord.com/api/webhooks/..."
+                    className="font-mono text-sm"
+                  />
+                  <p className="text-sm text-muted-foreground mt-2">
+                    Notifications for new customer chat sessions
+                  </p>
+                </div>
+                <div>
+                  <Label htmlFor="discord_webhook_orders">Orders Webhook URL</Label>
+                  <Input
+                    id="discord_webhook_orders"
+                    value={discordWebhookOrders}
+                    onChange={(e) => setDiscordWebhookOrders(e.target.value)}
+                    onBlur={() => handleSaveSetting('discord_webhook_orders', discordWebhookOrders)}
+                    placeholder="https://discord.com/api/webhooks/..."
+                    className="font-mono text-sm"
+                  />
+                  <p className="text-sm text-muted-foreground mt-2">
+                    Notifications for new orders, payments, and order status updates
+                  </p>
+                </div>
+                <div>
+                  <Label htmlFor="discord_webhook_url">Legacy Webhook URL (Fallback)</Label>
                   <Input
                     id="discord_webhook_url"
                     value={discordWebhookUrl}
@@ -401,10 +449,12 @@ export default function AdminSettings() {
                     className="font-mono text-sm"
                   />
                   <p className="text-sm text-muted-foreground mt-2">
-                    Get webhook URL from Discord Server Settings → Integrations → Webhooks
+                    Used as fallback if specific webhooks are not configured
                   </p>
-                  <p className="text-sm text-muted-foreground mt-1">
-                    Notifications will be sent for: New Orders, Payment Confirmed, Order Completed, New Chat
+                </div>
+                <div>
+                  <p className="text-sm text-muted-foreground">
+                    💡 Get webhook URLs from Discord Server Settings → Integrations → Webhooks
                   </p>
                 </div>
                 <div>

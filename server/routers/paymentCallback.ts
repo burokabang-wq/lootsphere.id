@@ -54,15 +54,17 @@ export const paymentCallbackRouter = router({
         await db.updateOrder(order.id, { status: 'processing' });
 
         // Send Discord notification for payment success
-        const discordWebhookSetting = await db.getSetting('discord_webhook_url');
-        if (discordWebhookSetting?.value) {
+        const ordersWebhook = await db.getSetting('discord_webhook_orders');
+        const fallbackWebhook = await db.getSetting('discord_webhook_url');
+        const webhookUrl = ordersWebhook?.value || fallbackWebhook?.value;
+        if (webhookUrl) {
           const embed = createPaymentSuccessEmbed({
             orderNumber: order.orderNumber,
             productName: order.productName,
             totalAmount: order.totalAmount,
             customerName: order.customerName || 'Unknown',
           });
-          await sendDiscordNotification(discordWebhookSetting.value, { embeds: [embed] });
+          await sendDiscordNotification(webhookUrl, { embeds: [embed] });
         }
 
         // Send email notification for payment confirmed
@@ -175,8 +177,10 @@ async function processTopUp(orderId: number) {
       });
 
       // Send Discord notification for completed order
-      const discordWebhookSetting = await db.getSetting('discord_webhook_url');
-      if (discordWebhookSetting?.value) {
+      const ordersWebhook = await db.getSetting('discord_webhook_orders');
+      const fallbackWebhook = await db.getSetting('discord_webhook_url');
+      const webhookUrl = ordersWebhook?.value || fallbackWebhook?.value;
+      if (webhookUrl) {
         const embed = createOrderCompletedEmbed({
           orderNumber: order.orderNumber,
           productName: order.productName,
@@ -184,7 +188,7 @@ async function processTopUp(orderId: number) {
           customerName: order.customerName || 'Unknown',
           digiflazzSn: result.data.sn,
         });
-        await sendDiscordNotification(discordWebhookSetting.value, { embeds: [embed] });
+        await sendDiscordNotification(webhookUrl, { embeds: [embed] });
       }
 
       // Send email notification for order completed

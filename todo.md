@@ -449,3 +449,20 @@
 - [x] Changed all adminProcedure from protectedProcedure to publicProcedure
 - [x] Test admin panel in browser without Manus login
 - [x] Verify all admin features work with admin credentials only (chat sessions now visible)
+
+
+## Phase 63 - Discord Webhook Settings & Admin Login Notifications
+- [x] Add 3 separate Discord webhook settings (admin_login, live_chat, orders)
+- [x] Save webhook URLs to database settings
+- [x] Add Discord webhook settings UI in admin panel Settings page
+- [x] Implement admin login Discord notification with details:
+  - [x] IP address detection
+  - [x] Geolocation (country, city) using IP API
+  - [x] Device type detection (mobile/desktop/tablet)
+  - [x] Browser and OS detection
+  - [x] Login timestamp
+  - [x] Login status (success/failed/2FA)
+- [x] Update chat notification to use new webhook URL
+- [x] Update order notification to use new webhook URL
+- [ ] Test all 3 Discord notifications
+- [ ] Add logout button in admin panel sidebar

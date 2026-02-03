@@ -47,8 +47,12 @@ export const chatRouter = router({
       
       // Send Discord notification for new chat
       try {
-        const discordWebhook = await db_module.getSetting("discord_webhook_url");
-        if (discordWebhook?.value) {
+        // Try specific chat webhook first, fallback to general webhook
+        const chatWebhook = await db_module.getSetting("discord_webhook_chat");
+        const fallbackWebhook = await db_module.getSetting("discord_webhook_url");
+        const webhookUrl = chatWebhook?.value || fallbackWebhook?.value;
+        
+        if (webhookUrl) {
           // Get Discord chat link URL from settings (prioritize this over general website URL)
           const chatLinkUrlSetting = await db_module.getSetting("discord_chat_link_url");
           const websiteUrlSetting = await db_module.getSetting("website_url");
@@ -60,7 +64,7 @@ export const chatRouter = router({
             timestamp: new Date().toISOString(),
             websiteUrl,
           });
-          await sendDiscordNotification(discordWebhook.value, { embeds: [embed] });
+          await sendDiscordNotification(webhookUrl, { embeds: [embed] });
         }
       } catch (error) {
         console.error("Failed to send Discord notification:", error);
