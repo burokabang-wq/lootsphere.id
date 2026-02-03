@@ -19,11 +19,14 @@ export default function Home() {
   const { data: hotPromos, isLoading: hotPromosLoading } = trpc.hotPromos.list.useQuery();
   const { data: allProducts } = trpc.products.list.useQuery({});
   
-  // DEBUG: Log data to check what's being returned
-  console.log('[Homepage Debug] categories:', categories?.length, categories);
-  console.log('[Homepage Debug] allBrands:', allBrands?.length, allBrands);
-  console.log('[Homepage Debug] featuredBrands:', featuredBrands?.length);
-  console.log('[Homepage Debug] hotPromos:', hotPromos?.length);
+  // DEBUG: Force visibility in production
+  if (allBrands !== undefined && categories !== undefined) {
+    console.log('[Homepage Debug] categories:', categories?.length);
+    console.log('[Homepage Debug] allBrands:', allBrands?.length);
+    console.log('[Homepage Debug] First brand:', allBrands?.[0]);
+    // Force alert in production for debugging
+    alert(`Debug: categories=${categories?.length}, allBrands=${allBrands?.length}`);
+  }
   
   // Track which categories are expanded
   const [expandedCategories, setExpandedCategories] = useState<Record<number, boolean>>({});
