@@ -25,12 +25,17 @@ export function ChatWidget() {
   const [isStarted, setIsStarted] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  // Get session ID from localStorage
+  // Get session ID and customer info from localStorage
   useEffect(() => {
     const savedSessionId = localStorage.getItem("chat_session_id");
+    const savedCustomerName = localStorage.getItem("chat_customer_name");
+    const savedCustomerPurpose = localStorage.getItem("chat_customer_purpose");
+    
     if (savedSessionId) {
       setSessionId(savedSessionId);
       setIsStarted(true);
+      if (savedCustomerName) setCustomerName(savedCustomerName);
+      if (savedCustomerPurpose) setCustomerPurpose(savedCustomerPurpose);
     }
   }, []);
 
@@ -46,6 +51,9 @@ export function ChatWidget() {
   const handleStartLiveChat = (name: string, purpose: string) => {
     setCustomerName(name);
     setCustomerPurpose(purpose);
+    // Save to localStorage
+    localStorage.setItem("chat_customer_name", name);
+    localStorage.setItem("chat_customer_purpose", purpose);
     setIsOpen(true); // Open chat window immediately
     createSession.mutate({ customerName: `${name} (${purpose})` });
   };
@@ -112,7 +120,14 @@ export function ChatWidget() {
       {/* Floating Button */}
       {!isOpen && (
         <button
-          onClick={() => setShowPreChat(true)}
+          onClick={() => {
+            // If session exists, open chat directly. Otherwise show pre-chat modal
+            if (sessionId && isStarted) {
+              setIsOpen(true);
+            } else {
+              setShowPreChat(true);
+            }
+          }}
           className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50 bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-full p-3 md:p-4 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110"
           aria-label="Open chat"
         >

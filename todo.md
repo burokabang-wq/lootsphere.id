@@ -1267,3 +1267,10 @@
 - [x] Fix session creation timing issue
 - [x] Ensure messages query works properly with new session
 - [x] Test sending messages and seeing them appear
+
+## Phase 132 - Skip Pre-Chat Modal for Returning Users
+- [x] Detect existing session from localStorage on component mount
+- [x] Skip pre-chat modal if session exists
+- [x] Directly open chat with previous conversation
+- [x] Auto-restore customer name and purpose from session
+- [x] Test returning user flow
