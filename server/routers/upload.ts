@@ -3,7 +3,7 @@ import { router, protectedProcedure } from '../_core/trpc';
 import { storagePut } from '../storage';
 import { randomBytes } from 'crypto';
 import { getDb } from '../db';
-import { products } from '../../drizzle/schema';
+import { products, brands } from '../../drizzle/schema';
 import { eq } from 'drizzle-orm';
 
 // Helper to generate random file suffix to prevent enumeration
@@ -156,18 +156,32 @@ export const uploadRouter = router({
       if (!db) throw new Error('Database not available');
       
       // Get all products without logoUrl
-      const allProducts = await db.select().from(products).where(eq(products.logoUrl, ''));
+      const productsWithoutLogo = await db.select().from(products).where(eq(products.logoUrl, ''));
       
       let successCount = 0;
       let failedCount = 0;
       
-      for (const product of allProducts) {
+      for (const product of productsWithoutLogo) {
         try {
-          // Try to fetch product image from brand logoUrl or generate placeholder
-          // For now, we'll skip products without images
-          // In future, integrate with external API to fetch product images
-          failedCount++;
+          // Get brand logo for this product
+          const [brand] = await db.select().from(brands).where(eq(brands.id, product.brandId)).limit(1);
+          
+          if (brand && brand.logoUrl) {
+            // Use brand logo as product image
+            await db.update(products)
+              .set({ logoUrl: brand.logoUrl })
+              .where(eq(products.id, product.id));
+            
+            successCount++;
+          } else {
+            // No brand logo available
+            failedCount++;
+          }
+          
+          // Add small delay to avoid overwhelming database
+          await new Promise(resolve => setTimeout(resolve, 100));
         } catch (error) {
+          console.error(`Failed to fetch image for product ${product.id}:`, error);
           failedCount++;
         }
       }
@@ -175,7 +189,7 @@ export const uploadRouter = router({
       return {
         success: successCount,
         failed: failedCount,
-        total: allProducts.length,
+        total: productsWithoutLogo.length,
         message: `Fetched ${successCount} product images, ${failedCount} failed`
       };
     }),
