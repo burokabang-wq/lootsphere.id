@@ -204,12 +204,7 @@ export default function Home() {
 
         {/* All Brands by Category */}
         {categories?.map((category) => {
-          const categoryBrands = allBrands?.filter(b => b.categoryId === category.id).sort((a, b) => a.name.localeCompare(b.name));
-          // Always show category section to diagnose production issues
-          if (!categoryBrands || categoryBrands.length === 0) {
-            // Skip empty categories in production
-            return null;
-          }
+          const categoryBrands = allBrands?.filter(b => b.categoryId === category.id).sort((a, b) => a.name.localeCompare(b.name)) || [];
 
           const isExpanded = expandedCategories[category.id] || false;
           const displayBrands = isExpanded ? categoryBrands : categoryBrands.slice(0, 16);

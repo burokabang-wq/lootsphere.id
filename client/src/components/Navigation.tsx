@@ -8,12 +8,13 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Calculator, Menu, X } from "lucide-react";
+import { Calculator, Menu, X, Search } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { SearchWithSuggestions } from "@/components/SearchWithSuggestions";
 
 export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
   const { data: settings } = trpc.settings.getAll.useQuery();
   const logoUrl = settings?.find(s => s.key === 'logo_url')?.value || '';
 
