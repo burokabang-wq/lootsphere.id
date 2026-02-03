@@ -10,7 +10,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { Loader2, Gamepad2, Gift, CreditCard, ChevronDown, ChevronUp, Flame } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export default function Home() {
   const { data: categories, isLoading: categoriesLoading } = trpc.categories.list.useQuery();
@@ -19,8 +19,22 @@ export default function Home() {
   const { data: hotPromos, isLoading: hotPromosLoading } = trpc.hotPromos.list.useQuery();
   const { data: allProducts } = trpc.products.list.useQuery({});
   
-  // DEBUG: Force visibility in production
-  // Debug removed - data queries working correctly
+  // DEBUG: Log data to diagnose production issue
+  useEffect(() => {
+    console.log('=== HOME PAGE DEBUG ===');
+    console.log('Categories:', categories);
+    console.log('All Brands:', allBrands);
+    console.log('Categories Loading:', categoriesLoading);
+    console.log('Brands Loading:', brandsLoading);
+    
+    if (categories && allBrands) {
+      categories.forEach(cat => {
+        const categoryBrands = allBrands.filter(b => b.categoryId === cat.id);
+        console.log(`Category "${cat.name}" (ID: ${cat.id}):`, categoryBrands.length, 'brands');
+        console.log('Sample brands:', categoryBrands.slice(0, 3).map(b => ({ name: b.name, categoryId: b.categoryId })));
+      });
+    }
+  }, [categories, allBrands, categoriesLoading, brandsLoading]);
   
   // Track which categories are expanded
   const [expandedCategories, setExpandedCategories] = useState<Record<number, boolean>>({});
