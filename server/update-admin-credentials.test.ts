@@ -31,11 +31,11 @@ describe("Update Admin Credentials", () => {
       .update(adminAccounts)
       .set({
         username: newUsername,
-        password: hashedPassword,
+        passwordHash: hashedPassword,
         totpSecret: secret.base32,
         updatedAt: new Date(),
       })
-      .where(eq(adminAccounts.username, "admin"));
+      .where(eq(adminAccounts.id, 1));
 
     console.log("\n=== Admin Credentials Updated ===");
     console.log("New Username:", newUsername);
