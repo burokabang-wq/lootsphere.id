@@ -1,0 +1,34 @@
+{
+  "query": "SELECT sessionId, username, ipAddress, createdAt, expiresAt, TIMESTAMPDIFF(HOUR, NOW(), expiresAt) as hoursUntilExpiry FROM adminSessions ORDER BY createdAt DESC LIMIT 3;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3YwhzD4WBVhoxxj.root --database TsfpQeBhvsiWm92FvRhwoU --execute SELECT sessionId, username, ipAddress, createdAt, expiresAt, TIMESTAMPDIFF(HOUR, NOW(), expiresAt) as hoursUntilExpiry FROM adminSessions ORDER BY createdAt DESC LIMIT 3;",
+  "rows": [
+    {
+      "sessionId": "8fcf1362491b550d4576b465847a2a7e488e0004d17ce41879df38a36e119715",
+      "username": "yamta12vip",
+      "ipAddress": "180.254.67.98,34.110.191.241, 35.191.42.178",
+      "createdAt": "2026-02-03 02:20:55",
+      "expiresAt": "2026-02-04 02:20:55",
+      "hoursUntilExpiry": "23"
+    },
+    {
+      "sessionId": "67177a8b3698033867a82b11358d6b8a794330ad4f22a2aae4e4645656e20434",
+      "username": "yamta12vip",
+      "ipAddress": "Unknown",
+      "createdAt": "2026-02-03 02:17:42",
+      "expiresAt": "2026-02-04 02:17:42",
+      "hoursUntilExpiry": "23"
+    },
+    {
+      "sessionId": "0f223f6f0d41412f02e9848b7420caedc4b1ba283e51ffe25badc76c1e4b8542",
+      "username": "yamta12vip",
+      "ipAddress": "Unknown",
+      "createdAt": "2026-02-03 02:17:09",
+      "expiresAt": "2026-02-04 02:17:09",
+      "hoursUntilExpiry": "23"
+    }
+  ],
+  "messages": [],
+  "stdout": "sessionId\tusername\tipAddress\tcreatedAt\texpiresAt\thoursUntilExpiry\n8fcf1362491b550d4576b465847a2a7e488e0004d17ce41879df38a36e119715\tyamta12vip\t180.254.67.98,34.110.191.241, 35.191.42.178\t2026-02-03 02:20:55\t2026-02-04 02:20:55\t23\n67177a8b3698033867a82b11358d6b8a794330ad4f22a2aae4e4645656e20434\tyamta12vip\tUnknown\t2026-02-03 02:17:42\t2026-02-04 02:17:42\t23\n0f223f6f0d41412f02e9848b7420caedc4b1ba283e51ffe25badc76c1e4b8542\tyamta12vip\tUnknown\t2026-02-03 02:17:09\t2026-02-04 02:17:09\t23\n",
+  "stderr": "",
+  "execution_time_ms": 353
+}

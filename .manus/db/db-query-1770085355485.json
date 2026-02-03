@@ -1,0 +1,13 @@
+{
+  "query": "SELECT sessionId FROM adminSessions ORDER BY createdAt DESC LIMIT 1;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3YwhzD4WBVhoxxj.root --database TsfpQeBhvsiWm92FvRhwoU --execute SELECT sessionId FROM adminSessions ORDER BY createdAt DESC LIMIT 1;",
+  "rows": [
+    {
+      "sessionId": "8fcf1362491b550d4576b465847a2a7e488e0004d17ce41879df38a36e119715"
+    }
+  ],
+  "messages": [],
+  "stdout": "sessionId\n8fcf1362491b550d4576b465847a2a7e488e0004d17ce41879df38a36e119715\n",
+  "stderr": "",
+  "execution_time_ms": 355
+}

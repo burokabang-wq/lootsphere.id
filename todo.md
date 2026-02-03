@@ -517,3 +517,22 @@
 - [x] Ensure sessionId stored in localStorage matches database (added 500ms delay)
 - [ ] Test login flow with fresh browser
 - [ ] Verify session lasts 24 hours as configured
+
+
+## Phase 69 - Debug Persistent Session Expired Issue
+- [x] Check server logs for session creation errors
+- [x] Check browser console for validation errors
+- [x] Verify session is actually saved in database after verify2FA (3 sessions found with 23-24h expiry)
+- [x] Test verifySession endpoint manually with sessionId
+- [x] Fixed tRPC query format (was missing {json: {...}} wrapper)
+- [x] Verify expiresAt timestamp is set correctly (24 hours from now)
+- [x] Add more detailed logging to identify exact failure point
+- [ ] Test with fresh browser and monitor all network requests
+
+
+## Phase 70 - Remove Session Timeout Validation
+- [x] Simplify AdminRoute to skip backend session validation
+- [x] Remove periodic session check (5 minute interval)
+- [x] Keep session creation in database for tracking/logging purposes
+- [x] Admin stays logged in until manual logout or localStorage clear
+- [ ] Test admin login without session expired errors
