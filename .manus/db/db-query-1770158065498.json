@@ -1,0 +1,9 @@
+{
+  "query": "INSERT INTO settings (`key`, value, description, category) \nVALUES ('whatsapp_number', '6281234567890', 'WhatsApp number for customer contact', 'contact')\nON DUPLICATE KEY UPDATE description = 'WhatsApp number for customer contact';",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3YwhzD4WBVhoxxj.root --database TsfpQeBhvsiWm92FvRhwoU --execute INSERT INTO settings (`key`, value, description, category) \nVALUES ('whatsapp_number', '6281234567890', 'WhatsApp number for customer contact', 'contact')\nON DUPLICATE KEY UPDATE description = 'WhatsApp number for customer contact';",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 385
+}

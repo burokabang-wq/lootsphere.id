@@ -1,0 +1,10 @@
+{
+  "query": "SELECT * FROM settings WHERE `key` = 'whatsapp_number';\nINSERT INTO settings (`key`, value, description, category, is_public) \nVALUES ('whatsapp_number', '6281234567890', 'WhatsApp number for customer contact', 'contact', true)\nON DUPLICATE KEY UPDATE description = 'WhatsApp number for customer contact';",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3YwhzD4WBVhoxxj.root --database TsfpQeBhvsiWm92FvRhwoU --execute SELECT * FROM settings WHERE `key` = 'whatsapp_number';\nINSERT INTO settings (`key`, value, description, category, is_public) \nVALUES ('whatsapp_number', '6281234567890', 'WhatsApp number for customer contact', 'contact', true)\nON DUPLICATE KEY UPDATE description = 'WhatsApp number for customer contact';",
+  "returncode": 1,
+  "logs": [
+    "id\tkey\tvalue\tdescription\tcategory\tisPublic\tcreatedAt\tupdatedAt",
+    "3\twhatsapp_number\t6285121037031\tNULL\tNULL\t0\t2026-02-03 14:43:20\t2026-02-03 14:43:20",
+    "ERROR 1054 (42S22) at line 2: Unknown column 'is_public' in 'field list'"
+  ]
+}

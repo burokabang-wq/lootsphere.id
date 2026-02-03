@@ -1240,3 +1240,11 @@
 ## Phase 127 - Fix Hot Promo Title Alignment on Mobile
 - [x] Fix Hot Promo section title to display icon and text horizontally
 - [x] Test on mobile devices
+
+## Phase 128 - Pre-Chat Selection Modal with WhatsApp & Live Chat Form
+- [x] Create pre-chat selection modal component
+- [x] Add WhatsApp contact button with redirect to WA
+- [x] Create live chat form with name input field
+- [x] Add purpose dropdown (Seputar Orderan, Pertanyaan Produk, Keluhan/Komplain, Lainnya)
+- [x] Integrate pre-chat modal with existing live chat system
+- [x] Test WhatsApp redirect and live chat form submission

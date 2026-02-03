@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { PreChatModal } from "@/components/PreChatModal";
 
 interface Message {
   id: number;
@@ -16,8 +17,10 @@ interface Message {
 
 export function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
+  const [showPreChat, setShowPreChat] = useState(false);
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [customerName, setCustomerName] = useState("");
+  const [customerPurpose, setCustomerPurpose] = useState("");
   const [message, setMessage] = useState("");
   const [isStarted, setIsStarted] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -37,8 +40,15 @@ export function ChatWidget() {
       setSessionId(data.sessionId);
       localStorage.setItem("chat_session_id", data.sessionId);
       setIsStarted(true);
+      setIsOpen(true);
     },
   });
+
+  const handleStartLiveChat = (name: string, purpose: string) => {
+    setCustomerName(name);
+    setCustomerPurpose(purpose);
+    createSession.mutate({ customerName: `${name} (${purpose})` });
+  };
 
   // Send message mutation
   const sendMessage = trpc.chat.sendMessage.useMutation({
@@ -92,10 +102,17 @@ export function ChatWidget() {
 
   return (
     <>
+      {/* Pre-Chat Modal */}
+      <PreChatModal
+        isOpen={showPreChat}
+        onClose={() => setShowPreChat(false)}
+        onStartLiveChat={handleStartLiveChat}
+      />
+
       {/* Floating Button */}
       {!isOpen && (
         <button
-          onClick={() => setIsOpen(true)}
+          onClick={() => setShowPreChat(true)}
           className="fixed bottom-6 right-6 z-50 bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-full p-4 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110"
           aria-label="Open chat"
         >
