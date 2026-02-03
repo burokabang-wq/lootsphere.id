@@ -115,10 +115,10 @@ export default function Home() {
                           </div>
 
                           <div className="aspect-square bg-secondary flex items-center justify-center p-4">
-                            {product.logoUrl ? (
+                            {promo.brand?.logoUrl ? (
                               <img
-                                src={product.logoUrl}
-                                alt={product.name}
+                                src={promo.brand.logoUrl}
+                                alt={promo.brand.name}
                                 className="w-full h-full object-contain"
                               />
                             ) : (

@@ -505,7 +505,7 @@ export async function deleteBanner(id: number): Promise<void> {
 
 // ==================== Hot Promos ====================
 
-export async function getAllHotPromos(): Promise<(HotPromo & { product: Product & { brandSlug: string } })[]> {
+export async function getAllHotPromos(): Promise<(HotPromo & { product: Product & { brandSlug: string }; brand: Brand })[]> {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
   const results = await db
@@ -526,6 +526,7 @@ export async function getAllHotPromos(): Promise<(HotPromo & { product: Product 
       ...r.product,
       brandSlug: r.brand.slug,
     },
+    brand: r.brand,
   }));
 }
 

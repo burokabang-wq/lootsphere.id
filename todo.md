@@ -993,3 +993,9 @@
 - ✅ Products search: Typing "garena" correctly filters to show only GARENA brand
 - ❌ Hot Promo delete: Button exists but click event not triggering network request (needs investigation)
 - ⏸️ Order retry/cancel: Cannot test without failed/pending orders in database
+
+## Phase 88 - Fix Hot Promo Logo Display
+- [x] Investigate why Hot Promo shows wrong product logos
+- [x] Update Hot Promo to use brand logos instead of product logos
+- [x] Verify all Hot Promo products display correct brand logos
+- [x] Test Hot Promo display on homepage
