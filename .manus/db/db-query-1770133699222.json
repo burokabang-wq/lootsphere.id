@@ -1,0 +1,150 @@
+{
+  "query": "SELECT * FROM categories ORDER BY displayOrder;\nSELECT id, name, slug, categoryId, logoUrl FROM brands ORDER BY categoryId, displayOrder LIMIT 20;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3YwhzD4WBVhoxxj.root --database TsfpQeBhvsiWm92FvRhwoU --execute SELECT * FROM categories ORDER BY displayOrder;\nSELECT id, name, slug, categoryId, logoUrl FROM brands ORDER BY categoryId, displayOrder LIMIT 20;",
+  "rows": [
+    {
+      "id": "31",
+      "name": "Sausage Man",
+      "slug": "sausage-man",
+      "categoryId": "1",
+      "logoUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/cf/78/f6/cf78f6cd-4cdc-c70f-af72-6b69f0ee3929/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg"
+    },
+    {
+      "id": "27",
+      "name": "PUBG MOBILE",
+      "slug": "pubg-mobile",
+      "categoryId": "1",
+      "logoUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ca/e5/2f/cae52f82-4e0d-b5c7-91c1-384d83e1d742/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/512x512bb.jpg"
+    },
+    {
+      "id": "30",
+      "name": "Stumble Guys",
+      "slug": "stumble-guys",
+      "categoryId": "1",
+      "logoUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e6/19/cd/e619cd22-594b-2a59-7576-1a57d2c7932b/AppIcon-0-0-1x_U007emarketing-0-5-0-85-220.png/512x512bb.jpg"
+    },
+    {
+      "id": "22",
+      "name": "Metal Slug Awakening",
+      "slug": "metal-slug-awakening",
+      "categoryId": "1",
+      "logoUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/05/80/46/05804660-2127-cddc-f702-958612ea1712/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/512x512bb.jpg"
+    },
+    {
+      "id": "3",
+      "name": "AU2 MOBILE",
+      "slug": "au2-mobile",
+      "categoryId": "1",
+      "logoUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6bNOqOJvDCL47xQbFPj9LhXEE3y3n6wCvug&s"
+    },
+    {
+      "id": "7",
+      "name": "DANA",
+      "slug": "dana",
+      "categoryId": "1",
+      "logoUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/55/17/5a/55175a70-9080-5935-d917-84f8ecdfa827/AppIcon-0-0-1x_U007ephone-0-1-0-0-85-220.png/512x512bb.jpg"
+    },
+    {
+      "id": "2",
+      "name": "ARENA OF VALOR",
+      "slug": "arena-of-valor",
+      "categoryId": "1",
+      "logoUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d2/09/f4/d209f4d9-a3fc-7bb7-3f77-01fc4f85593a/AppIcon-1x_U007emarketing-0-11-0-85-220-0.png/512x512bb.jpg"
+    },
+    {
+      "id": "24",
+      "name": "OVO",
+      "slug": "ovo",
+      "categoryId": "1",
+      "logoUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/bd/cc/93/bdcc9374-c12c-2f28-1696-59ebc721ea7f/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/512x512bb.jpg"
+    },
+    {
+      "id": "10",
+      "name": "FREE FIRE",
+      "slug": "free-fire",
+      "categoryId": "1",
+      "logoUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4b/8d/ba/4b8dba37-a240-f450-9f99-c3a611c96536/AppIcon-1767797054-1x_U007emarketing-0-8-0-85-220-0.png/512x512bb.jpg"
+    },
+    {
+      "id": "11",
+      "name": "Football Master 2",
+      "slug": "football-master-2",
+      "categoryId": "1",
+      "logoUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ee/7a/9a/ee7a9aa9-56ec-deff-7c4a-924d462aaf8e/AppIcon-0-0-1x_U007emarketing-0-8-0-0-85-220.png/512x512bb.jpg"
+    },
+    {
+      "id": "12",
+      "name": "Genshin Impact",
+      "slug": "genshin-impact",
+      "categoryId": "1",
+      "logoUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d3/f5/2a/d3f52a60-8dd5-e433-226a-5468f9bcfd0f/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg"
+    },
+    {
+      "id": "6",
+      "name": "Call of Duty MOBILE",
+      "slug": "call-of-duty-mobile",
+      "categoryId": "1",
+      "logoUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/01/d6/3e/01d63e8d-c3c0-e6f9-2da1-51b86fb17eb9/AppIcon-1x_U007emarketing-0-10-0-85-220-0.png/512x512bb.jpg"
+    },
+    {
+      "id": "14",
+      "name": "Growtopia",
+      "slug": "growtopia",
+      "categoryId": "1",
+      "logoUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/4a/6a/49/4a6a491d-742e-9c99-8ef1-8c731ecab686/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg"
+    },
+    {
+      "id": "15",
+      "name": "Honkai Impact 3",
+      "slug": "honkai-impact-3",
+      "categoryId": "1",
+      "logoUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b9/b3/4d/b9b34d96-0830-1f4b-b066-42a4bc5436d5/AppIcon-1x_U007emarketing-0-10-0-85-220-0.png/512x512bb.jpg"
+    },
+    {
+      "id": "16",
+      "name": "Honkai Star Rail",
+      "slug": "honkai-star-rail",
+      "categoryId": "1",
+      "logoUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/05/f2/ec/05f2ecd7-5eb2-73d9-4730-d59cbd4a4c6c/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/512x512bb.jpg"
+    },
+    {
+      "id": "8",
+      "name": "MANDIRI E-TOLL",
+      "slug": "mandiri-e-toll",
+      "categoryId": "1",
+      "logoUrl": "https://asset.kompas.com/crops/v0J3GdHJ9oIQm56lWKRbpaFK6vU=/0x0:750x500/1200x800/data/photo/2023/04/25/644802bca2a01.jpg"
+    },
+    {
+      "id": "9",
+      "name": "FC Mobile",
+      "slug": "fc-mobile",
+      "categoryId": "1",
+      "logoUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d0/fe/3b/d0fe3b35-7aa9-8969-beef-beb3b24bb325/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/512x512bb.jpg"
+    },
+    {
+      "id": "23",
+      "name": "One Punch Man",
+      "slug": "one-punch-man",
+      "categoryId": "1",
+      "logoUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/bc/13/bd/bc13bdef-4223-42c2-b0e9-ecae82ae7811/AppIcon-1x_U007emarketing-0-11-0-85-220-0.png/512x512bb.jpg"
+    },
+    {
+      "id": "20",
+      "name": "MOBILE LEGENDS",
+      "slug": "mobile-legends",
+      "categoryId": "1",
+      "logoUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQf8Nd_t-goiTMb9piIKbt8MwubxvGgCY3QyQ&s"
+    },
+    {
+      "id": "32",
+      "name": "Super Sus",
+      "slug": "super-sus",
+      "categoryId": "1",
+      "logoUrl": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/66/72/f4/6672f4a8-1147-13d8-3fda-949e0d1e55cd/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tname\tslug\tcategoryId\tlogoUrl\n31\tSausage Man\tsausage-man\t1\thttps://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/cf/78/f6/cf78f6cd-4cdc-c70f-af72-6b69f0ee3929/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg\n27\tPUBG MOBILE\tpubg-mobile\t1\thttps://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ca/e5/2f/cae52f82-4e0d-b5c7-91c1-384d83e1d742/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/512x512bb.jpg\n30\tStumble Guys\tstumble-guys\t1\thttps://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e6/19/cd/e619cd22-594b-2a59-7576-1a57d2c7932b/AppIcon-0-0-1x_U007emarketing-0-5-0-85-220.png/512x512bb.jpg\n22\tMetal Slug Awakening\tmetal-slug-awakening\t1\thttps://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/05/80/46/05804660-2127-cddc-f702-958612ea1712/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/512x512bb.jpg\n3\tAU2 MOBILE\tau2-mobile\t1\thttps://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6bNOqOJvDCL47xQbFPj9LhXEE3y3n6wCvug&s\n7\tDANA\tdana\t1\thttps://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/55/17/5a/55175a70-9080-5935-d917-84f8ecdfa827/AppIcon-0-0-1x_U007ephone-0-1-0-0-85-220.png/512x512bb.jpg\n2\tARENA OF VALOR\tarena-of-valor\t1\thttps://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d2/09/f4/d209f4d9-a3fc-7bb7-3f77-01fc4f85593a/AppIcon-1x_U007emarketing-0-11-0-85-220-0.png/512x512bb.jpg\n24\tOVO\tovo\t1\thttps://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/bd/cc/93/bdcc9374-c12c-2f28-1696-59ebc721ea7f/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/512x512bb.jpg\n10\tFREE FIRE\tfree-fire\t1\thttps://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4b/8d/ba/4b8dba37-a240-f450-9f99-c3a611c96536/AppIcon-1767797054-1x_U007emarketing-0-8-0-85-220-0.png/512x512bb.jpg\n11\tFootball Master 2\tfootball-master-2\t1\thttps://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ee/7a/9a/ee7a9aa9-56ec-deff-7c4a-924d462aaf8e/AppIcon-0-0-1x_U007emarketing-0-8-0-0-85-220.png/512x512bb.jpg\n12\tGenshin Impact\tgenshin-impact\t1\thttps://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d3/f5/2a/d3f52a60-8dd5-e433-226a-5468f9bcfd0f/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg\n6\tCall of Duty MOBILE\tcall-of-duty-mobile\t1\thttps://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/01/d6/3e/01d63e8d-c3c0-e6f9-2da1-51b86fb17eb9/AppIcon-1x_U007emarketing-0-10-0-85-220-0.png/512x512bb.jpg\n14\tGrowtopia\tgrowtopia\t1\thttps://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/4a/6a/49/4a6a491d-742e-9c99-8ef1-8c731ecab686/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg\n15\tHonkai Impact 3\thonkai-impact-3\t1\thttps://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b9/b3/4d/b9b34d96-0830-1f4b-b066-42a4bc5436d5/AppIcon-1x_U007emarketing-0-10-0-85-220-0.png/512x512bb.jpg\n16\tHonkai Star Rail\thonkai-star-rail\t1\thttps://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/05/f2/ec/05f2ecd7-5eb2-73d9-4730-d59cbd4a4c6c/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/512x512bb.jpg\n8\tMANDIRI E-TOLL\tmandiri-e-toll\t1\thttps://asset.kompas.com/crops/v0J3GdHJ9oIQm56lWKRbpaFK6vU=/0x0:750x500/1200x800/data/photo/2023/04/25/644802bca2a01.jpg\n9\tFC Mobile\tfc-mobile\t1\thttps://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d0/fe/3b/d0fe3b35-7aa9-8969-beef-beb3b24bb325/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/512x512bb.jpg\n23\tOne Punch Man\tone-punch-man\t1\thttps://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/bc/13/bd/bc13bdef-4223-42c2-b0e9-ecae82ae7811/AppIcon-1x_U007emarketing-0-11-0-85-220-0.png/512x512bb.jpg\n20\tMOBILE LEGENDS\tmobile-legends\t1\thttps://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQf8Nd_t-goiTMb9piIKbt8MwubxvGgCY3QyQ&s\n32\tSuper Sus\tsuper-sus\t1\thttps://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/66/72/f4/6672f4a8-1147-13d8-3fda-949e0d1e55cd/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg\n",
+  "stderr": "",
+  "execution_time_ms": 411
+}

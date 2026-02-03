@@ -110,7 +110,7 @@ export default function Home() {
 
         {/* All Brands by Category */}
         {categories?.map((category) => {
-          const categoryBrands = allBrands?.filter(b => b.categoryId === category.id).slice(0, 10);
+          const categoryBrands = allBrands?.filter(b => b.categoryId === category.id);
           if (!categoryBrands || categoryBrands.length === 0) return null;
 
           return (

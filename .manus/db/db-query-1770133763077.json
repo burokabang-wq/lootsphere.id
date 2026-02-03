@@ -1,0 +1,9 @@
+{
+  "query": "-- Update Vouchers (categoryId = 2)\nUPDATE brands SET categoryId = 2 WHERE name IN ('Razer Gold', 'Steam Wallet (IDR)');\n\n-- Update PPOB (categoryId = 3)\nUPDATE brands SET categoryId = 3 WHERE name IN ('AXIS', 'by.U', 'DANA', 'INDOSAT', 'LinkAja', 'MANDIRI E-TOLL', 'OVO', 'PLN', 'SMARTFREN', 'TELKOMSEL', 'TRI', 'i.saku');",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3YwhzD4WBVhoxxj.root --database TsfpQeBhvsiWm92FvRhwoU --execute -- Update Vouchers (categoryId = 2)\nUPDATE brands SET categoryId = 2 WHERE name IN ('Razer Gold', 'Steam Wallet (IDR)');\n\n-- Update PPOB (categoryId = 3)\nUPDATE brands SET categoryId = 3 WHERE name IN ('AXIS', 'by.U', 'DANA', 'INDOSAT', 'LinkAja', 'MANDIRI E-TOLL', 'OVO', 'PLN', 'SMARTFREN', 'TELKOMSEL', 'TRI', 'i.saku');",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 417
+}

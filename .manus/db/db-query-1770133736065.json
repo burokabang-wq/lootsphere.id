@@ -1,0 +1,9 @@
+{
+  "query": "INSERT INTO categories (name, slug, description, displayOrder, createdAt, updatedAt) \nVALUES \n  ('Games', 'games', '100+ Game Populer', 1, NOW(), NOW()),\n  ('Vouchers', 'vouchers', 'Gift Card & Voucher', 2, NOW(), NOW()),\n  ('PPOB', 'ppob', 'Pulsa, Token, & Tagihan', 3, NOW(), NOW())\nON DUPLICATE KEY UPDATE name=name;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3YwhzD4WBVhoxxj.root --database TsfpQeBhvsiWm92FvRhwoU --execute INSERT INTO categories (name, slug, description, displayOrder, createdAt, updatedAt) \nVALUES \n  ('Games', 'games', '100+ Game Populer', 1, NOW(), NOW()),\n  ('Vouchers', 'vouchers', 'Gift Card & Voucher', 2, NOW(), NOW()),\n  ('PPOB', 'ppob', 'Pulsa, Token, & Tagihan', 3, NOW(), NOW())\nON DUPLICATE KEY UPDATE name=name;",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 366
+}
