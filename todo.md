@@ -789,3 +789,10 @@
 - [x] Fix the identified issue
 - [x] Test and verify button completes successfully
 - [x] Deploy to Railway
+
+## Phase 78 - Fix Bulk Fetch to Update Both Brands and Products
+- [x] Update bulk fetch to also update brands.logoUrl
+- [x] Ensure both brands and products get the same S3 logo URL
+- [x] Test and verify logos display in Brand Management
+- [x] Test and verify logos display in homepage
+- [x] Deploy to Railway

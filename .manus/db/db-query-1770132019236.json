@@ -1,0 +1,15 @@
+{
+  "query": "SELECT \n  COUNT(*) as total_products,\n  SUM(CASE WHEN logoUrl IS NOT NULL THEN 1 ELSE 0 END) as with_logos,\n  SUM(CASE WHEN logoUrl IS NULL THEN 1 ELSE 0 END) as without_logos\nFROM products;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3YwhzD4WBVhoxxj.root --database TsfpQeBhvsiWm92FvRhwoU --execute SELECT \n  COUNT(*) as total_products,\n  SUM(CASE WHEN logoUrl IS NOT NULL THEN 1 ELSE 0 END) as with_logos,\n  SUM(CASE WHEN logoUrl IS NULL THEN 1 ELSE 0 END) as without_logos\nFROM products;",
+  "rows": [
+    {
+      "total_products": "279",
+      "with_logos": "279",
+      "without_logos": "0"
+    }
+  ],
+  "messages": [],
+  "stdout": "total_products\twith_logos\twithout_logos\n279\t279\t0\n",
+  "stderr": "",
+  "execution_time_ms": 347
+}

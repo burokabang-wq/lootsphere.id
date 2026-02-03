@@ -1,0 +1,40 @@
+{
+  "query": "SELECT id, name, logoUrl, brandId \nFROM products \nWHERE logoUrl IS NOT NULL \nLIMIT 5;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3YwhzD4WBVhoxxj.root --database TsfpQeBhvsiWm92FvRhwoU --execute SELECT id, name, logoUrl, brandId \nFROM products \nWHERE logoUrl IS NOT NULL \nLIMIT 5;",
+  "rows": [
+    {
+      "id": "1",
+      "name": "Indosat 50 MB 30 Hari",
+      "logoUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310519663330970657/TsfpQeBhvsiWm92FvRhwoU/brands/indosat-4912debbdaa6276c.png",
+      "brandId": "1"
+    },
+    {
+      "id": "2",
+      "name": "Indosat 2 GB 3 Hari",
+      "logoUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310519663330970657/TsfpQeBhvsiWm92FvRhwoU/brands/indosat-4912debbdaa6276c.png",
+      "brandId": "1"
+    },
+    {
+      "id": "3",
+      "name": "Indosat 1 GB 30 Hari",
+      "logoUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310519663330970657/TsfpQeBhvsiWm92FvRhwoU/brands/indosat-4912debbdaa6276c.png",
+      "brandId": "1"
+    },
+    {
+      "id": "4",
+      "name": "Indosat 5.5 GB 30 Hari",
+      "logoUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310519663330970657/TsfpQeBhvsiWm92FvRhwoU/brands/indosat-4912debbdaa6276c.png",
+      "brandId": "1"
+    },
+    {
+      "id": "5",
+      "name": "Indosat 6.5 GB 30 Hari",
+      "logoUrl": "https://d2xsxph8kpxj0f.cloudfront.net/310519663330970657/TsfpQeBhvsiWm92FvRhwoU/brands/indosat-4912debbdaa6276c.png",
+      "brandId": "1"
+    }
+  ],
+  "messages": [],
+  "stdout": "id\tname\tlogoUrl\tbrandId\n1\tIndosat 50 MB 30 Hari\thttps://d2xsxph8kpxj0f.cloudfront.net/310519663330970657/TsfpQeBhvsiWm92FvRhwoU/brands/indosat-4912debbdaa6276c.png\t1\n2\tIndosat 2 GB 3 Hari\thttps://d2xsxph8kpxj0f.cloudfront.net/310519663330970657/TsfpQeBhvsiWm92FvRhwoU/brands/indosat-4912debbdaa6276c.png\t1\n3\tIndosat 1 GB 30 Hari\thttps://d2xsxph8kpxj0f.cloudfront.net/310519663330970657/TsfpQeBhvsiWm92FvRhwoU/brands/indosat-4912debbdaa6276c.png\t1\n4\tIndosat 5.5 GB 30 Hari\thttps://d2xsxph8kpxj0f.cloudfront.net/310519663330970657/TsfpQeBhvsiWm92FvRhwoU/brands/indosat-4912debbdaa6276c.png\t1\n5\tIndosat 6.5 GB 30 Hari\thttps://d2xsxph8kpxj0f.cloudfront.net/310519663330970657/TsfpQeBhvsiWm92FvRhwoU/brands/indosat-4912debbdaa6276c.png\t1\n",
+  "stderr": "",
+  "execution_time_ms": 357
+}

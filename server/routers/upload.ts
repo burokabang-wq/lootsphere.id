@@ -204,6 +204,13 @@ export const uploadRouter = router({
             
             console.log(`[Bulk Fetch] Uploaded logo to S3: ${s3Url}`);
             
+            // Update brand logo
+            await db.update(brands)
+              .set({ logoUrl: s3Url })
+              .where(eq(brands.id, brand.id));
+            
+            console.log(`[Bulk Fetch] Updated brand logo for ${brand.name}`);
+            
             // Update all products under this brand
             for (const product of productsWithoutLogo) {
               await db.update(products)
