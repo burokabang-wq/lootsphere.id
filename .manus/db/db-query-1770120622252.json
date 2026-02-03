@@ -1,0 +1,9 @@
+{
+  "query": "DELETE FROM adminUsers WHERE username='yamta12vip';\n\nINSERT INTO adminUsers (\n  id,\n  username,\n  passwordHash,\n  twoFactorSecret,\n  twoFactorEnabled,\n  isActive,\n  createdAt,\n  updatedAt\n) VALUES (\n  1,\n  'yamta12vip',\n  '$2b$10$Y3GIdnV36s8scEbdi97fD.ZbuWp6OgYUjmdq6SsnxO6K/m57eK1Qm',\n  'JBSWY3DPEHPK3PXP',\n  1,\n  1,\n  NOW(),\n  NOW()\n);",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3YwhzD4WBVhoxxj.root --database TsfpQeBhvsiWm92FvRhwoU --execute DELETE FROM adminUsers WHERE username='yamta12vip';\n\nINSERT INTO adminUsers (\n  id,\n  username,\n  passwordHash,\n  twoFactorSecret,\n  twoFactorEnabled,\n  isActive,\n  createdAt,\n  updatedAt\n) VALUES (\n  1,\n  'yamta12vip',\n  '$2b$10$Y3GIdnV36s8scEbdi97fD.ZbuWp6OgYUjmdq6SsnxO6K/m57eK1Qm',\n  'JBSWY3DPEHPK3PXP',\n  1,\n  1,\n  NOW(),\n  NOW()\n);",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 413
+}

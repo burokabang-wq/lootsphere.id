@@ -86,7 +86,36 @@ async function runMigrations() {
       console.log(`✅ Migration ${file} completed`);
     }
 
-    console.log('\n🎉 All migrations completed successfully!');
+    console.log('\n✅ All migrations completed successfully!');
+
+    // Seed admin account if not exists
+    console.log('\n🌱 Seeding admin account...');
+    const [adminRows] = await connection.query('SELECT id FROM adminUsers WHERE username = ?', ['yamta12vip']);
+    
+    if (adminRows.length === 0) {
+      await connection.query(`
+        INSERT INTO adminUsers (
+          id,
+          username,
+          passwordHash,
+          twoFactorSecret,
+          twoFactorEnabled,
+          isActive,
+          createdAt,
+          updatedAt
+        ) VALUES (?, ?, ?, ?, ?, ?, NOW(), NOW())
+      `, [
+        1,
+        'yamta12vip',
+        '$2b$10$Y3GIdnV36s8scEbdi97fD.ZbuWp6OgYUjmdq6SsnxO6K/m57eK1Qm',
+        'JBSWY3DPEHPK3PXP',
+        1,
+        1
+      ]);
+      console.log('✅ Admin account created: yamta12vip');
+    } else {
+      console.log('ℹ️  Admin account already exists, skipping seed');
+    }
 
     // Verify tables
     const [tables] = await connection.query('SHOW TABLES');
