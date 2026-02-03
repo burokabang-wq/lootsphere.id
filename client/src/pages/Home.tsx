@@ -61,6 +61,9 @@ export default function Home() {
           </div>
         </section>
 
+        {/* SEO H1 Heading - Hidden but readable by search engines */}
+        <h1 className="sr-only">Lootsphere ID - Top Up Game & Voucher Digital Termurah Indonesia</h1>
+
 
 
         {/* Categories Quick Access */}

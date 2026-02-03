@@ -1139,4 +1139,21 @@
 - [x] Fix callback signature verification (md5(merchant_id:secret:ref_id))
 - [x] Update response field mapping to match documentation (trx_id, pay_url, total_bayar)
 - [ ] Test payment creation and callback processing (will test after deploy)
-- [ ] Deploy corrected Tokopay integration
+- [x] Deploy corrected Tokopay integration (checkpoint 4bc7aea6)
+
+## Phase 110 - Debug "Failed to Create Payment" Error
+- [x] Check server logs for payment creation errors
+- [x] Verify Tokopay credentials configured in admin Settings
+- [x] Identify issue: Using GET method for create order (should be POST)
+- [ ] Fix Tokopay client to use POST method for order creation
+- [ ] Keep GET method only for checking order status
+- [ ] Test payment creation and verify fix works
+- [ ] Deploy fix to production
+
+## Phase 111 - Fix Homepage SEO Issues
+- [x] Add keywords meta tag to index.html
+- [x] Update page title to 30-60 characters ("Lootsphere ID - Top Up Game & Voucher Digital Termurah" = 54 chars)
+- [x] Add meta description (50-160 characters, 155 chars)
+- [x] Add H1 heading to Home.tsx (sr-only for SEO without affecting design)
+- [ ] Test SEO improvements
+- [ ] Deploy SEO fixes
