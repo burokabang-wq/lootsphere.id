@@ -42,15 +42,39 @@ async function runMigrations() {
         const statement = statements[i];
         if (statement) {
           try {
+            // Check if this is an ALTER TABLE ADD COLUMN statement
+            const addColumnMatch = statement.match(/ALTER TABLE `(\w+)` ADD `(\w+)`/i);
+            
+            if (addColumnMatch) {
+              const [, tableName, columnName] = addColumnMatch;
+              
+              // Check if column already exists
+              const [columns] = await connection.query(
+                `SHOW COLUMNS FROM \`${tableName}\` LIKE '${columnName}'`
+              );
+              
+              if (columns.length > 0) {
+                console.log(`  ⚠️  Column ${columnName} already exists in ${tableName}, dropping old column first...`);
+                // Drop the old column to use the latest definition
+                await connection.query(`ALTER TABLE \`${tableName}\` DROP COLUMN \`${columnName}\``);
+                console.log(`  ✅ Dropped old column ${columnName}`);
+              }
+            }
+            
+            // Execute the statement
             await connection.query(statement);
             console.log(`  ✅ Statement ${i + 1}/${statements.length} executed`);
           } catch (error) {
-            // Ignore "table already exists" and "duplicate column" errors
-            if (error.code === 'ER_TABLE_EXISTS_ERROR' || 
-                error.code === 'ER_DUP_FIELDNAME' || 
-                error.code === 'ER_DUP_KEYNAME' ||
-                error.message.includes('already exists')) {
+            // Ignore "table already exists" errors
+            if (error.code === 'ER_TABLE_EXISTS_ERROR' || error.message.includes('already exists')) {
               console.log(`  ⚠️  Statement ${i + 1}/${statements.length} skipped (already exists)`);
+            } else if (error.code === 'ER_DUP_FIELDNAME') {
+              // This shouldn't happen now, but keep as fallback
+              console.log(`  ⚠️  Statement ${i + 1}/${statements.length} skipped (duplicate column)`);
+            } else if (error.code === 'ER_DUP_KEYNAME') {
+              console.log(`  ⚠️  Statement ${i + 1}/${statements.length} skipped (duplicate key)`);
+            } else if (error.code === 'ER_CANT_DROP_FIELD_OR_KEY') {
+              console.log(`  ⚠️  Statement ${i + 1}/${statements.length} skipped (column/key doesn't exist)`);
             } else {
               console.error(`  ❌ Error executing statement ${i + 1}:`, error.message);
               throw error;

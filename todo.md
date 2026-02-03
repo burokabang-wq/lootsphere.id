@@ -591,3 +591,10 @@
 - [ ] Verify Railway MySQL has admin data
 - [ ] Debug admin login authentication failure
 - [ ] Fix admin login and test on Railway
+
+
+## Phase 76 - Improve Migration Script for Duplicate Handling
+- [ ] Update migration script to drop duplicate columns before adding new ones
+- [ ] Ensure latest schema definition is always used
+- [ ] Test migration with Railway MySQL
+- [ ] Deploy and verify Railway deployment works
