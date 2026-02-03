@@ -1,0 +1,55 @@
+{
+  "query": "SHOW TABLES;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3YwhzD4WBVhoxxj.root --database TsfpQeBhvsiWm92FvRhwoU --execute SHOW TABLES;",
+  "rows": [
+    {
+      "Tables_in_TsfpQeBhvsiWm92FvRhwoU": "__drizzle_migrations"
+    },
+    {
+      "Tables_in_TsfpQeBhvsiWm92FvRhwoU": "adminLoginAttempts"
+    },
+    {
+      "Tables_in_TsfpQeBhvsiWm92FvRhwoU": "adminSessions"
+    },
+    {
+      "Tables_in_TsfpQeBhvsiWm92FvRhwoU": "adminUsers"
+    },
+    {
+      "Tables_in_TsfpQeBhvsiWm92FvRhwoU": "admin_accounts"
+    },
+    {
+      "Tables_in_TsfpQeBhvsiWm92FvRhwoU": "banners"
+    },
+    {
+      "Tables_in_TsfpQeBhvsiWm92FvRhwoU": "brands"
+    },
+    {
+      "Tables_in_TsfpQeBhvsiWm92FvRhwoU": "categories"
+    },
+    {
+      "Tables_in_TsfpQeBhvsiWm92FvRhwoU": "chatMessages"
+    },
+    {
+      "Tables_in_TsfpQeBhvsiWm92FvRhwoU": "orders"
+    },
+    {
+      "Tables_in_TsfpQeBhvsiWm92FvRhwoU": "products"
+    },
+    {
+      "Tables_in_TsfpQeBhvsiWm92FvRhwoU": "settings"
+    },
+    {
+      "Tables_in_TsfpQeBhvsiWm92FvRhwoU": "syncLogs"
+    },
+    {
+      "Tables_in_TsfpQeBhvsiWm92FvRhwoU": "transactions"
+    },
+    {
+      "Tables_in_TsfpQeBhvsiWm92FvRhwoU": "users"
+    }
+  ],
+  "messages": [],
+  "stdout": "Tables_in_TsfpQeBhvsiWm92FvRhwoU\n__drizzle_migrations\nadminLoginAttempts\nadminSessions\nadminUsers\nadmin_accounts\nbanners\nbrands\ncategories\nchatMessages\norders\nproducts\nsettings\nsyncLogs\ntransactions\nusers\n",
+  "stderr": "",
+  "execution_time_ms": 341
+}

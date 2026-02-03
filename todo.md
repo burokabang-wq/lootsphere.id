@@ -536,3 +536,42 @@
 - [x] Keep session creation in database for tracking/logging purposes
 - [x] Admin stays logged in until manual logout or localStorage clear
 - [ ] Test admin login without session expired errors
+
+
+## Phase 71 - Railway.app Deployment Preparation
+- [ ] Create comprehensive Railway deployment guide
+- [ ] Export project code to GitHub repository
+- [ ] Create environment variables template (.env.example)
+- [ ] Create Railway configuration files (railway.json, nixpacks.toml)
+- [ ] Document database setup process (MySQL/PlanetScale)
+- [ ] Create deployment checklist
+- [ ] Document custom domain setup (lootsphere.my.id)
+- [ ] Document cron job setup for auto-sync
+- [ ] Test deployment process
+
+
+## Phase 72 - Complete Deployment Package Preparation
+- [x] Export full database to SQL file
+- [x] Create project archive (tar.gz) with all source code
+- [x] Create VPS requirements specification
+- [x] Create comprehensive VPS deployment tutorial
+- [x] Create environment variables template and guide
+- [x] Create deployment checklist (README-FIRST.md)
+- [x] Document cron job setup for auto-sync
+- [x] Document SSL certificate setup
+- [x] Document domain configuration
+- [x] Package everything for download (LOOTSPHERE_DEPLOYMENT_PACKAGE.tar.gz)
+
+
+## Phase 73 - Railway.app Deployment
+- [ ] Export project code to GitHub repository (via Management UI)
+- [ ] Create Railway.app account
+- [x] Create nixpacks.toml configuration file
+- [x] Create railway.json for service configuration
+- [ ] Setup MySQL database on Railway
+- [ ] Configure environment variables on Railway
+- [ ] Deploy application to Railway
+- [ ] Configure custom domain (lootsphere.my.id)
+- [ ] Setup cron jobs for auto-sync
+- [ ] Test all features on Railway deployment
+- [x] Create comprehensive Railway deployment guide (RAILWAY-DEPLOYMENT-GUIDE.md)
