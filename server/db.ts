@@ -135,7 +135,10 @@ export async function getAllBrands(filters?: { categoryId?: number; isFeatured?:
   const db = await getDb();
   if (!db) return [];
   
-  let conditions = [eq(brands.isActive, true)];
+  let conditions: any[] = [];
+  
+  // Temporarily removed isActive filter to show all brands on homepage
+  // let conditions = [eq(brands.isActive, true)];
   
   if (filters?.categoryId) {
     conditions.push(eq(brands.categoryId, filters.categoryId));
@@ -143,6 +146,10 @@ export async function getAllBrands(filters?: { categoryId?: number; isFeatured?:
   
   if (filters?.isFeatured !== undefined) {
     conditions.push(eq(brands.isFeatured, filters.isFeatured));
+  }
+  
+  if (conditions.length === 0) {
+    return db.select().from(brands).orderBy(brands.displayOrder, desc(brands.createdAt));
   }
   
   return db.select().from(brands).where(and(...conditions)).orderBy(brands.displayOrder, desc(brands.createdAt));
