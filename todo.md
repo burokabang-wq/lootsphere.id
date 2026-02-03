@@ -1199,3 +1199,9 @@
 - [x] Remove other categories (Data, Pulsa, etc.) from homepage
 - [x] Ensure no new categories appear during auto-sync or manual sync
 - [x] Test homepage display
+
+## Phase 120 - Adjust Homepage Product Grid
+- [x] Limit each category to show only 4 products on homepage
+- [x] Update grid layout: 2 columns on mobile, 4 columns on desktop
+- [x] Remove "Lihat Selengkapnya" button since only 4 products shown
+- [x] Test on different devices
