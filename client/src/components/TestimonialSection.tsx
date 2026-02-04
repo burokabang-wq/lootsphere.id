@@ -60,7 +60,7 @@ export default function TestimonialSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-3 gap-3 md:gap-6">
           {testimonials
             .slice(currentPage * 6, currentPage * 6 + 6)
             .map((testimonial) => (

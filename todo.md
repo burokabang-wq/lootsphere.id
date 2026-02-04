@@ -1387,3 +1387,8 @@
 - [x] Implement homepage testimonial limit to 6 items (2 rows × 3 columns)
 - [x] Implement auto-rotation every 5 minutes to show different testimonials
 - [x] Test rotation functionality
+
+## Phase 149 - Fix Mobile Testimonial Layout
+- [x] Change testimonial grid from 1 column on mobile to 3 columns
+- [x] Ensure consistent 3-column layout across all devices (mobile, tablet, desktop)
+- [x] Test on mobile viewport
