@@ -64,24 +64,46 @@ export function RecentTransactions() {
               {recentOrders.map((order) => (
                 <div
                   key={order.id}
-                  className="flex items-center justify-between p-4 rounded-lg bg-background/50 border border-border hover:border-primary/50 transition-colors"
+                  className="p-3 md:p-4 rounded-lg bg-background/50 border border-border hover:border-primary/50 transition-colors"
                 >
-                  <div className="flex-1">
-                    <div className="flex items-center gap-3 mb-1">
-                      <span className="font-mono text-sm text-primary font-semibold">
+                  {/* Mobile: Stacked layout */}
+                  <div className="flex flex-col gap-2 md:hidden">
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-xs text-primary font-semibold truncate max-w-[60%]">
                         {censorOrderNumber(order.orderNumber)}
                       </span>
-                      <span className="text-xs text-muted-foreground">
-                        {formatDate(order.createdAt)}
-                      </span>
+                      <div className="flex items-center gap-1">
+                        <CheckCircle2 className="h-3 w-3 text-green-500" />
+                        <span className="text-[10px] font-semibold text-green-500">BERHASIL</span>
+                      </div>
                     </div>
-                    <div className="text-sm text-foreground font-medium">
+                    <div className="text-xs text-muted-foreground">
+                      {formatDate(order.createdAt)}
+                    </div>
+                    <div className="text-xs text-foreground font-medium line-clamp-2">
                       {order.brandName ? `${order.brandName} - ${order.productName}` : order.productName}
                     </div>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-green-500" />
-                    <span className="text-xs font-semibold text-green-500">BERHASIL</span>
+                  
+                  {/* Desktop: Horizontal layout */}
+                  <div className="hidden md:flex items-center justify-between">
+                    <div className="flex-1">
+                      <div className="flex items-center gap-3 mb-1">
+                        <span className="font-mono text-sm text-primary font-semibold">
+                          {censorOrderNumber(order.orderNumber)}
+                        </span>
+                        <span className="text-xs text-muted-foreground">
+                          {formatDate(order.createdAt)}
+                        </span>
+                      </div>
+                      <div className="text-sm text-foreground font-medium">
+                        {order.brandName ? `${order.brandName} - ${order.productName}` : order.productName}
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <CheckCircle2 className="h-4 w-4 text-green-500" />
+                      <span className="text-xs font-semibold text-green-500">BERHASIL</span>
+                    </div>
                   </div>
                 </div>
               ))}

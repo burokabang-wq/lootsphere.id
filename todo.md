@@ -1401,3 +1401,10 @@
 - [x] Add 20 completed orders with varied timestamps (last 7 days)
 - [x] Use different products and customer names for orders
 - [x] Test mobile testimonial display and admin orders panel
+
+## Phase 151 - Fix Order Tracking Mobile Layout
+- [x] Redesign order card layout for better mobile display
+- [x] Fix order number display (truncate with max-w-[60%])
+- [x] Organize date, status, and product info with proper spacing (stacked layout for mobile)
+- [x] Improve typography and readability (smaller fonts: text-xs, text-[10px])
+- [x] Test on mobile viewport
