@@ -1381,3 +1381,9 @@
 - [x] Display calculated percentage badge on Hot Promo cards (e.g., "6.67% OFF")
 - [x] Wrap Testimonials admin page with SimpleAdminLayout for sidebar navigation
 - [x] Test both changes
+
+## Phase 148 - Testimonial Content & Auto-Rotation
+- [x] Add 10 diverse positive testimonials via database (different names, products, positive reviews)
+- [x] Implement homepage testimonial limit to 6 items (2 rows × 3 columns)
+- [x] Implement auto-rotation every 5 minutes to show different testimonials
+- [x] Test rotation functionality

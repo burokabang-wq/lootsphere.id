@@ -1,9 +1,23 @@
 import { trpc } from "@/lib/trpc";
 import { Card, CardContent } from "@/components/ui/card";
 import { Star, Quote, Loader2 } from "lucide-react";
+import { useState, useEffect } from "react";
 
 export default function TestimonialSection() {
   const { data: testimonials, isLoading } = trpc.testimonials.list.useQuery();
+  const [currentPage, setCurrentPage] = useState(0);
+  
+  // Auto-rotate every 5 minutes (300000ms)
+  useEffect(() => {
+    if (!testimonials || testimonials.length <= 6) return;
+    
+    const totalPages = Math.ceil(testimonials.length / 6);
+    const interval = setInterval(() => {
+      setCurrentPage((prev) => (prev + 1) % totalPages);
+    }, 300000); // 5 minutes
+    
+    return () => clearInterval(interval);
+  }, [testimonials]);
 
   const renderStars = (rating: number) => {
     return (
@@ -47,7 +61,9 @@ export default function TestimonialSection() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {testimonials.slice(0, 6).map((testimonial) => (
+          {testimonials
+            .slice(currentPage * 6, currentPage * 6 + 6)
+            .map((testimonial) => (
             <Card
               key={testimonial.id}
               className="bg-card border-border hover:border-primary/50 transition-all relative overflow-hidden"
