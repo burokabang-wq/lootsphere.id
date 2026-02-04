@@ -1392,3 +1392,12 @@
 - [x] Change testimonial grid from 1 column on mobile to 3 columns
 - [x] Ensure consistent 3-column layout across all devices (mobile, tablet, desktop)
 - [x] Test on mobile viewport
+
+## Phase 150 - Fix Mobile Testimonial Cards & Add Sample Orders
+- [x] Reduce font sizes in testimonial cards for mobile
+- [x] Adjust padding and spacing for better mobile fit
+- [x] Shorten text line-clamp to prevent vertical stretching (2 lines mobile, 4 lines desktop)
+- [x] Make card heights more consistent
+- [x] Add 20 completed orders with varied timestamps (last 7 days)
+- [x] Use different products and customer names for orders
+- [x] Test mobile testimonial display and admin orders panel

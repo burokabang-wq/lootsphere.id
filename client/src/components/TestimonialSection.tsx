@@ -68,29 +68,31 @@ export default function TestimonialSection() {
               key={testimonial.id}
               className="bg-card border-border hover:border-primary/50 transition-all relative overflow-hidden"
             >
-              <div className="absolute top-4 right-4 text-primary/20">
-                <Quote className="h-12 w-12" />
+              <div className="absolute top-2 right-2 text-primary/20 md:top-4 md:right-4">
+                <Quote className="h-6 w-6 md:h-12 md:w-12" />
               </div>
-              <CardContent className="p-6 relative z-10">
-                <div className="flex items-start gap-4 mb-4">
+              <CardContent className="p-2 md:p-6 relative z-10">
+                <div className="flex items-start gap-2 mb-2 md:gap-4 md:mb-4">
                   <div className="flex-shrink-0">
-                    <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold text-lg">
+                    <div className="w-8 h-8 md:w-12 md:h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold text-xs md:text-lg">
                       {testimonial.customerName.charAt(0).toUpperCase()}
                     </div>
                   </div>
-                  <div className="flex-1">
-                    <h3 className="font-bold text-foreground mb-1">
+                  <div className="flex-1 min-w-0">
+                    <h3 className="font-bold text-foreground mb-1 text-[10px] md:text-base truncate">
                       {testimonial.customerName}
                     </h3>
-                    {renderStars(testimonial.rating)}
+                    <div className="scale-75 md:scale-100 origin-left">
+                      {renderStars(testimonial.rating)}
+                    </div>
                   </div>
                 </div>
-                <p className="text-muted-foreground text-sm mb-3 line-clamp-4">
+                <p className="text-muted-foreground text-[9px] md:text-sm mb-2 md:mb-3 line-clamp-2 md:line-clamp-4">
                   "{testimonial.reviewText}"
                 </p>
                 {testimonial.productName && (
-                  <div className="text-xs text-muted-foreground/70 border-t border-border pt-3">
-                    Produk: <span className="text-primary">{testimonial.productName}</span>
+                  <div className="text-[8px] md:text-xs text-muted-foreground/70 border-t border-border pt-1 md:pt-3 truncate">
+                    <span className="text-primary">{testimonial.productName}</span>
                   </div>
                 )}
               </CardContent>
