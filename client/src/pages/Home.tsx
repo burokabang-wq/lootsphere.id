@@ -132,6 +132,10 @@ export default function Home() {
                     const originalPrice = Number(product.sellingPrice);
                     const discountedPrice = Number(promo.discountedPrice);
                     const savings = originalPrice - discountedPrice;
+                    // Calculate actual discount percentage from price difference
+                    const actualDiscountPercent = originalPrice > 0 
+                      ? ((savings / originalPrice) * 100).toFixed(2)
+                      : '0';
 
                     return (
                       <Link key={promo.id} href={`/brand/${product.brandSlug}`}>
@@ -139,7 +143,7 @@ export default function Home() {
                           {/* Discount Badge */}
                           <div className="absolute top-1 right-1 z-10">
                             <div className="bg-red-500 text-white px-2 py-0.5 rounded-full text-xs font-bold shadow-lg">
-                              -{promo.discountPercent}%
+                              -{actualDiscountPercent}%
                             </div>
                           </div>
 

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
+import SimpleAdminLayout from "@/components/SimpleAdminLayout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Dialog,
@@ -105,7 +106,8 @@ export default function AdminTestimonials() {
   }
 
   return (
-    <div className="container mx-auto p-6">
+    <SimpleAdminLayout>
+      <div className="space-y-6">
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-3xl font-bold">Kelola Testimoni</h1>
         <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
@@ -281,6 +283,7 @@ export default function AdminTestimonials() {
           <p className="text-muted-foreground">Belum ada testimoni. Tambahkan yang pertama!</p>
         </div>
       )}
-    </div>
+      </div>
+    </SimpleAdminLayout>
   );
 }

@@ -1375,3 +1375,9 @@
 - [x] Add Product Promo and Testimonials menu links to admin sidebar navigation
 - [x] Add routes for /admin/product-promos and /admin/testimonials in App.tsx
 - [x] Test all changes
+
+## Phase 147 - Hot Promo Display Fix & Testimonials Layout
+- [x] Calculate actual discount percentage on Hot Promo cards (from original price vs discounted price)
+- [x] Display calculated percentage badge on Hot Promo cards (e.g., "6.67% OFF")
+- [x] Wrap Testimonials admin page with SimpleAdminLayout for sidebar navigation
+- [x] Test both changes
