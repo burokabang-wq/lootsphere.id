@@ -461,16 +461,6 @@ export const appRouter = router({
         return await db.upsertSetting(input.key, input.value);
       }),
     
-    upsert: adminProcedure
-      .input(z.object({
-        key: z.string(),
-        value: z.string(),
-        description: z.string().optional(),
-      }))
-      .mutation(async ({ input }) => {
-        return await db.upsertSetting(input.key, input.value, input.description);
-      }),
-    
     getServerInfo: publicProcedure.query(async ({ ctx }) => {
       // Get server IP from request headers
       const ip = ctx.req.headers['x-forwarded-for'] || 

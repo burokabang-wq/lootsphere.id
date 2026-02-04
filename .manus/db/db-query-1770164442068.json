@@ -1,0 +1,9 @@
+{
+  "query": "SELECT digiflazzSku, COUNT(*) as count FROM products WHERE digiflazzSku IS NOT NULL GROUP BY digiflazzSku HAVING count > 1 LIMIT 10;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3YwhzD4WBVhoxxj.root --database TsfpQeBhvsiWm92FvRhwoU --execute SELECT digiflazzSku, COUNT(*) as count FROM products WHERE digiflazzSku IS NOT NULL GROUP BY digiflazzSku HAVING count > 1 LIMIT 10;",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1708
+}

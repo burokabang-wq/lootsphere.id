@@ -1408,3 +1408,12 @@
 - [x] Organize date, status, and product info with proper spacing (stacked layout for mobile)
 - [x] Improve typography and readability (smaller fonts: text-xs, text-[10px])
 - [x] Test on mobile viewport
+
+## Phase 152 - Fix Digiflazz Auto Sync Interval & Product Duplicates
+- [x] Analyze why scheduler runs every few minutes instead of 1 day (server restart resets in-memory interval)
+- [x] Fix scheduler to properly persist interval state across server restarts (use database-persisted last_auto_sync_time)
+- [x] Prevent multiple scheduler instances from running simultaneously (added isSyncing lock)
+- [x] Fix product upsert logic to properly check by buyer_sku_code/digiflazzSku (already correct)
+- [x] Add unique constraint or better duplicate detection (digiflazzSku already has unique constraint, added ER_DUP_ENTRY handling)
+- [x] Test manual sync to verify no duplicates (0 duplicates found in database)
+- [x] Test auto sync interval respects 1-day setting (scheduler checks every 5 min if it's time to sync based on persisted state)

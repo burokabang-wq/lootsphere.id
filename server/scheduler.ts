@@ -1,52 +1,92 @@
 import * as db from './db';
 import { createDigiflazzClient } from './integrations/digiflazz';
 
-let syncInterval: NodeJS.Timeout | null = null;
-let currentIntervalMs: number = 3600000; // default 1 hour
+let syncCheckInterval: NodeJS.Timeout | null = null;
+let isSyncing = false; // Lock to prevent concurrent syncs
 
 /**
  * Start the auto-sync scheduler
- * Syncs products from Digiflazz based on configurable interval
+ * Uses database-persisted last sync time to determine when to sync
  */
 export async function startScheduler() {
   // Stop existing scheduler if running
-  if (syncInterval) {
-    clearInterval(syncInterval);
-    syncInterval = null;
+  if (syncCheckInterval) {
+    clearInterval(syncCheckInterval);
+    syncCheckInterval = null;
   }
 
-  // Get interval from settings (in milliseconds)
-  const intervalSetting = await db.getSetting('auto_sync_interval');
-  currentIntervalMs = parseInt(intervalSetting?.value || '86400000', 10); // default 24 hours
+  console.log('[Scheduler] Starting auto-sync scheduler with database-persisted state');
 
-  const intervalMinutes = currentIntervalMs / 1000 / 60;
-  const intervalHours = intervalMinutes / 60;
+  // Check every 5 minutes if it's time to sync
+  // This is just a check interval, not the actual sync interval
+  const CHECK_INTERVAL_MS = 5 * 60 * 1000; // 5 minutes
   
-  console.log(`[Scheduler] Starting auto-sync scheduler with interval: ${currentIntervalMs}ms (${intervalHours.toFixed(2)} hours)`);
-
-  // Skip initial sync on server start to prevent duplicate syncs on every reload
-  // Initial sync will run on first scheduled interval
-  console.log(`[Scheduler] Scheduler started. First sync will run after ${intervalHours.toFixed(2)} hours`);
-
-  // Set up recurring sync
-  syncInterval = setInterval(async () => {
+  syncCheckInterval = setInterval(async () => {
     try {
-      console.log('[Scheduler] Running scheduled sync...');
-      const result = await syncProducts();
-      console.log(`[Scheduler] Scheduled sync completed: ${result.syncedCount} products synced, ${result.errorCount} errors`);
+      await checkAndSync();
     } catch (error) {
-      console.error('[Scheduler] Scheduled sync failed:', error);
+      console.error('[Scheduler] Error in sync check:', error);
     }
-  }, currentIntervalMs);
+  }, CHECK_INTERVAL_MS);
+  
+  // Also do an initial check (but don't sync immediately)
+  setTimeout(() => checkAndSync(), 10000); // Check after 10 seconds
+  
+  console.log('[Scheduler] Scheduler started. Will check every 5 minutes if sync is needed.');
+}
+
+/**
+ * Check if it's time to sync based on last sync time and configured interval
+ */
+async function checkAndSync() {
+  // Prevent concurrent syncs
+  if (isSyncing) {
+    console.log('[Scheduler] Sync already in progress, skipping check');
+    return;
+  }
+  
+  try {
+    // Get configured interval from settings
+    const intervalSetting = await db.getSetting('auto_sync_interval');
+    const intervalMs = parseInt(intervalSetting?.value || '86400000', 10); // default 24 hours
+    
+    // Get last sync time from settings
+    const lastSyncSetting = await db.getSetting('last_auto_sync_time');
+    const lastSyncTime = lastSyncSetting?.value ? parseInt(lastSyncSetting.value, 10) : 0;
+    
+    const now = Date.now();
+    const timeSinceLastSync = now - lastSyncTime;
+    
+    // Check if it's time to sync
+    if (timeSinceLastSync >= intervalMs) {
+      const hoursSinceSync = (timeSinceLastSync / 1000 / 60 / 60).toFixed(2);
+      console.log(`[Scheduler] Time to sync! Last sync was ${hoursSinceSync} hours ago`);
+      
+      isSyncing = true;
+      const result = await syncProducts();
+      console.log(`[Scheduler] Sync completed: ${result.syncedCount} products synced, ${result.errorCount} errors`);
+      
+      // Update last sync time
+      await db.upsertSetting('last_auto_sync_time', now.toString());
+      
+      isSyncing = false;
+    } else {
+      const hoursUntilSync = ((intervalMs - timeSinceLastSync) / 1000 / 60 / 60).toFixed(2);
+      console.log(`[Scheduler] No sync needed. Next sync in ${hoursUntilSync} hours`);
+    }
+  } catch (error) {
+    isSyncing = false;
+    throw error;
+  }
 }
 
 /**
  * Stop the scheduler
  */
 export function stopScheduler() {
-  if (syncInterval) {
-    clearInterval(syncInterval);
-    syncInterval = null;
+  if (syncCheckInterval) {
+    clearInterval(syncCheckInterval);
+    syncCheckInterval = null;
     console.log('[Scheduler] Stopped');
   }
 }
@@ -62,12 +102,20 @@ export async function restartScheduler() {
 /**
  * Get current scheduler status
  */
-export function getSchedulerStatus() {
+export async function getSchedulerStatus() {
+  const intervalSetting = await db.getSetting('auto_sync_interval');
+  const intervalMs = parseInt(intervalSetting?.value || '86400000', 10);
+  const lastSyncSetting = await db.getSetting('last_auto_sync_time');
+  const lastSyncTime = lastSyncSetting?.value ? parseInt(lastSyncSetting.value, 10) : 0;
+  
   return {
-    isRunning: syncInterval !== null,
-    intervalMs: currentIntervalMs,
-    intervalMinutes: currentIntervalMs / 1000 / 60,
-    intervalHours: currentIntervalMs / 1000 / 60 / 60,
+    isRunning: syncCheckInterval !== null,
+    isSyncing,
+    intervalMs,
+    intervalMinutes: intervalMs / 1000 / 60,
+    intervalHours: intervalMs / 1000 / 60 / 60,
+    lastSyncTime: lastSyncTime > 0 ? new Date(lastSyncTime) : null,
+    nextSyncTime: lastSyncTime > 0 ? new Date(lastSyncTime + intervalMs) : null,
   };
 }
 
@@ -143,14 +191,14 @@ async function syncProducts() {
       const basePrice = product.price;
       const sellingPrice = basePrice + (basePrice * markupPercentage / 100);
 
-      // Check if product exists
+      // Check if product exists by digiflazzSku (unique identifier)
       const existingProduct = await db.getProductByDigiflazzSku(product.buyer_sku_code);
 
       // Auto-generate product description
       const autoDescription = `Top up ${brand.name} ${product.product_name} dengan harga termurah dan proses tercepat. Dapatkan ${product.product_name} secara instan setelah pembayaran berhasil. Aman, terpercaya, dan tersedia 24/7.`;
 
       if (existingProduct) {
-        // Update existing product
+        // Update existing product (upsert)
         await db.updateProduct(existingProduct.id, {
           name: product.product_name,
           basePrice: basePrice.toString(),
@@ -159,21 +207,31 @@ async function syncProducts() {
           isActive: product.buyer_product_status && product.seller_product_status,
           description: autoDescription,
         });
+        // console.log(`[Scheduler] Updated product: ${brand.name} - ${product.product_name}`);
       } else {
-        // Create new product
-        await db.createProduct({
-          brandId: brand.id,
-          name: product.product_name,
-          slug: `${brand.slug}-${product.buyer_sku_code.toLowerCase()}`,
-          description: autoDescription,
-          basePrice: basePrice.toString(),
-          sellingPrice: sellingPrice.toString(),
-          stock: product.unlimited_stock ? 999999 : product.stock,
-          digiflazzSku: product.buyer_sku_code,
-          isActive: true,
-        });
-        
-        console.log(`[Scheduler] New product created: ${brand.name} - ${product.product_name}`);
+        // Create new product only if it doesn't exist
+        try {
+          await db.createProduct({
+            brandId: brand.id,
+            name: product.product_name,
+            slug: `${brand.slug}-${product.buyer_sku_code.toLowerCase()}`,
+            description: autoDescription,
+            basePrice: basePrice.toString(),
+            sellingPrice: sellingPrice.toString(),
+            stock: product.unlimited_stock ? 999999 : product.stock,
+            digiflazzSku: product.buyer_sku_code,
+            isActive: true,
+          });
+          
+          console.log(`[Scheduler] New product created: ${brand.name} - ${product.product_name} (SKU: ${product.buyer_sku_code})`);
+        } catch (createError: any) {
+          // If duplicate key error (unique constraint violation), skip
+          if (createError.code === 'ER_DUP_ENTRY' || createError.message?.includes('Duplicate entry')) {
+            console.log(`[Scheduler] Product already exists (duplicate SKU detected): ${product.buyer_sku_code}, skipping...`);
+          } else {
+            throw createError; // Re-throw other errors
+          }
+        }
       }
 
       syncedCount++;
