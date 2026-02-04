@@ -1417,3 +1417,8 @@
 - [x] Add unique constraint or better duplicate detection (digiflazzSku already has unique constraint, added ER_DUP_ENTRY handling)
 - [x] Test manual sync to verify no duplicates (0 duplicates found in database)
 - [x] Test auto sync interval respects 1-day setting (scheduler checks every 5 min if it's time to sync based on persisted state)
+
+## Phase 153 - Fix Nested Anchor Tag Error on Homepage
+- [x] Find components with nested <a> or <Link> tags (Footer.tsx lines 84-103)
+- [x] Remove or restructure nested anchor elements (removed manual <a> tags inside <Link>)
+- [x] Test homepage to verify error is resolved

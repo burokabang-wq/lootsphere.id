@@ -81,25 +81,17 @@ export default function Footer() {
 
         {/* Links */}
         <div className="flex flex-wrap justify-center gap-6 mb-6 text-sm">
-          <Link href="/terms">
-            <a className="text-muted-foreground hover:text-primary transition-colors">
-              Syarat & Ketentuan
-            </a>
+          <Link href="/terms" className="text-muted-foreground hover:text-primary transition-colors">
+            Syarat & Ketentuan
           </Link>
-          <Link href="/privacy">
-            <a className="text-muted-foreground hover:text-primary transition-colors">
-              Kebijakan Privasi
-            </a>
+          <Link href="/privacy" className="text-muted-foreground hover:text-primary transition-colors">
+            Kebijakan Privasi
           </Link>
-          <Link href="/contact">
-            <a className="text-muted-foreground hover:text-primary transition-colors">
-              Hubungi Kami
-            </a>
+          <Link href="/contact" className="text-muted-foreground hover:text-primary transition-colors">
+            Hubungi Kami
           </Link>
-          <Link href="/faq">
-            <a className="text-muted-foreground hover:text-primary transition-colors">
-              FAQ
-            </a>
+          <Link href="/faq" className="text-muted-foreground hover:text-primary transition-colors">
+            FAQ
           </Link>
         </div>
 
